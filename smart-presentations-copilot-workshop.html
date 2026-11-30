@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מצגות חכמות עם AI · Copilot — סיכום סדנה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;}
+  a{color:#4d63e6;}
+  a:hover{color:#8b5cf0;}
+  ::selection{background:#d7ddfb;}
+  @keyframes floatOrb{0%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-25px) scale(1.08);}100%{transform:translate(0,0) scale(1);}}
+  @media (max-width:999px){#toc{display:none!important;}}
+  @media (hover:none) and (pointer:coarse){#toc{display:none!important;}}
+  @media (max-width:760px){.heroTitle{font-size:44px!important;}.chTitle{font-size:32px!important;}.watermark{font-size:118px!important;}.bigNum{font-size:40px!important;}.flowArrow{transform:rotate(-90deg);}}
+  @media (max-width:620px){.grid2{grid-template-columns:1fr!important;}.grid3{grid-template-columns:1fr!important;}.flowRow{flex-direction:column!important;}
+    .heroCard{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:14px!important;width:100%;}
+    .heroCard .vdiv{display:none!important;}
+    .heroCard .heroLinks{flex-direction:column;align-items:flex-start;gap:8px!important;}}
+  input::placeholder,textarea::placeholder{color:#9aa3ba;}
+</style>
+</head>
+<body>
+<div dir="rtl" style="position:relative;font-family:'Assistant',sans-serif;color:#161c2d;background:#f3f5fb;min-height:100vh;">
+
+  <svg style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.04;z-index:9999;mix-blend-mode:multiply;" xmlns="http://www.w3.org/2000/svg"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainf)"></rect></svg>
+
+  <div style="position:fixed;top:0;right:0;left:0;height:4px;z-index:10000;"><div id="prog" style="height:100%;width:0%;background:linear-gradient(90deg,#4d63e6,#8b5cf0);box-shadow:0 0 12px rgba(123,99,230,.5);"></div></div>
+
+  <!-- TOC -->
+  <nav id="toc" style="position:fixed;top:50%;transform:translateY(-50%);right:18px;z-index:9000;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid #e6e9f2;border-radius:18px;padding:10px 8px;box-shadow:0 18px 44px -28px rgba(28,35,64,.5);">
+    <ul id="toclist" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;"></ul>
+  </nav>
+
+  <!-- HERO -->
+  <header style="position:relative;overflow:hidden;padding:96px 24px 80px;">
+    <div style="position:absolute;top:-120px;right:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(77,99,230,.22),transparent 65%);animation:floatOrb 14s ease-in-out infinite;pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-160px;left:-100px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.18),transparent 65%);animation:floatOrb 18s ease-in-out infinite reverse;pointer-events:none;"></div>
+    <div style="position:relative;max-width:1060px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
+        <span style="width:42px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span>
+        <span style="font-size:14px;font-weight:600;letter-spacing:.22em;color:#717a90;">סיכום סדנה</span>
+      </div>
+      <h1 class="heroTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:68px;line-height:1.08;margin:0 0 20px;color:#1c2340;">מצגות חכמות עם AI<br><span style="background:linear-gradient(135deg,#4d63e6,#8b5cf0);-webkit-background-clip:text;background-clip:text;color:transparent;">עם Copilot</span></h1>
+      <p style="font-size:20px;line-height:1.65;color:#4a5468;max-width:680px;margin:0 0 30px;">בונים מצגת שמספרת סיפור — הנחיה מדויקת, שלד שעובר עריכה, ועיצוב בתוך PowerPoint. כל התחנות בתוך Copilot.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:38px;">
+        <span style="background:#fff;border:1px solid #e6e9f2;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:#4a5468;">Copilot ב-PowerPoint</span>
+        <span style="background:#fff;border:1px solid #e6e9f2;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:#4a5468;">Copilot Chat ו-Pages</span>
+        <span style="background:#fff;border:1px solid #e6e9f2;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:#4a5468;">הנחיה מדויקת</span>
+        <span style="background:#fff;border:1px solid #e6e9f2;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:#4a5468;">דיאגרמות ותמונות</span>
+        <span style="background:#fff;border:1px solid #e6e9f2;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:#4a5468;">שימוש אחראי</span>
+      </div>
+      <div class="lift heroCard" style="display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:100%;background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:16px 22px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+        <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#4d63e6,#8b5cf0);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:22px;flex:none;">י</div>
+        <div>
+          <div style="font-size:12px;letter-spacing:.14em;color:#9aa3ba;font-weight:600;margin-bottom:2px;">מנחה הסדנה</div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:19px;color:#1c2340;white-space:nowrap;">יפתח גפן</div>
+        </div>
+        <div class="vdiv" style="width:1px;height:38px;background:#e6e9f2;"></div>
+        <div class="heroLinks" style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a id="heroEmail" href="#" style="display:flex;align-items:center;gap:6px;text-decoration:none;color:#4d63e6;font-size:14px;font-weight:600;">✉<span data-email-text></span></a>
+          <a href="tel:0524663221" style="display:flex;align-items:center;gap:6px;text-decoration:none;color:#4d63e6;font-size:14px;font-weight:600;" dir="ltr">✆ 052-466-3221</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width:1060px;margin:0 auto;padding:0 24px 40px;">
+
+    <!-- WHAT YOU GET -->
+    <section data-reveal style="margin-bottom:30px;">
+      <div class="grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:26px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+          <div class="bigNum" style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:40px;line-height:1;background:linear-gradient(135deg,#4d63e6,#8b5cf0);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px;">01</div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:19px;color:#1c2340;margin-bottom:8px;">חיסכון דרמטי בזמן</div>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">משימות של יומיים הופכות למשימות של שעה וחצי.</p>
+        </div>
+        <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:26px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+          <div class="bigNum" style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:40px;line-height:1;background:linear-gradient(135deg,#4d63e6,#8b5cf0);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px;">02</div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:19px;color:#1c2340;margin-bottom:8px;">סוף ל׳תסמונת הדף הריק׳</div>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">אין יותר בהייה במסך לבן. ה-AI תמיד יזרוק לכם את הטיוטה הראשונה, ומשם רק משפרים.</p>
+        </div>
+        <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:26px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+          <div class="bigNum" style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:40px;line-height:1;background:linear-gradient(135deg,#4d63e6,#8b5cf0);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px;">03</div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:19px;color:#1c2340;margin-bottom:8px;">נראות של סטודיו לעיצוב</div>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">גם עם אפס חוש עיצובי, התוצרים ייראו כאילו עברה עליהם מחלקת קריאייטיב.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CH 1 ===== -->
+    <section id="ch1" data-reveal style="position:relative;padding:56px 0 40px;">
+      <div class="watermark" style="position:absolute;top:10px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:170px;line-height:1;color:rgba(28,35,64,.04);pointer-events:none;user-select:none;">01</div>
+      <div style="position:relative;">
+        <div style="font-size:13px;letter-spacing:.2em;color:#8b5cf0;font-weight:700;margin-bottom:10px;">המיינדסט</div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:40px;color:#1c2340;margin:0 0 18px;">קודם סיפור, אחר כך שקפים</h2>
+        <p style="font-size:18px;line-height:1.7;color:#4a5468;max-width:720px;margin:0 0 30px;">מה אם במקום לעצב שקפים, היינו בונים סיפור? הכוח האמיתי של מצגת הוא לא בעיצוב אלא במסר. ה-AI לוקח את העבודה השחורה ומחזיר אתכם להיות מספרי הסיפור.</p>
+
+        <div class="grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px;">
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:18px;color:#4d63e6;margin-bottom:6px;">הרעיון תחילה</div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">המסר שלכם הוא מה שמוביל. לא מתחילים משקף ריק, מתחילים מ״מה אני רוצה שיזכרו״.</p>
+          </div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:18px;color:#4d63e6;margin-bottom:6px;">העיצוב משרת</div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">ה-AI ישבור את הראש על הוויזואליה, כדי להגביר את הסיפור ולא כדי להחליף אותו.</p>
+          </div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:18px;color:#4d63e6;margin-bottom:6px;">החוויה מדברת</div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">אתם בעמדת הפיקוד: איזה שינוי אני רוצה להשיג, ומה המטרה של הפרזנטציה הזאת.</p>
+          </div>
+        </div>
+
+        <div data-reveal style="background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:26px;padding:38px;box-shadow:0 26px 60px -30px rgba(28,35,64,.7);margin-bottom:20px;">
+          <div style="font-size:13px;letter-spacing:.18em;color:#aeb6d8;font-weight:600;margin-bottom:12px;">אז למה בכל זאת יוצא לנו זבל?</div>
+          <div style="display:inline-block;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.3);border-radius:14px;padding:14px 20px;font-size:19px;font-weight:600;margin-bottom:18px;">״תכין לי מצגת על דאטה״</div>
+          <p style="margin:0;font-size:16px;line-height:1.75;color:#dfe2f6;">הסיפור נמצא לנו בראש, אבל אנחנו לא יודעים לתרגם אותו לשפה שה-AI מבין. אנחנו עדיין מתנהגים אליו כמו לגוגל וזורקים לו שורות קצרות. התוצאה: משהו גנרי, שלא תופס את הקהל שלכם.</p>
+        </div>
+
+        <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:32px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:24px;color:#1c2340;margin-bottom:10px;">האסיסטנט הגאון שלכם</div>
+          <p style="margin:0;font-size:17px;line-height:1.75;color:#4a5468;">אל תזרקו לו פקודות — <b style="color:#4d63e6;">תנו לו בריף</b>. דמיינו שקלטתם למשרד מתמחה גאון וסופר-מהיר, שאין לו מושג מי אתם ומי הקהל שלכם. לא תזרקו לו חצי משפט במסדרון: תשבו איתו, תתנו רקע, תסבירו מה מטרת המצגת. ככל שתדברו אליו יותר כמו לקולגה, כך הוא יגיש יצירת מופת.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CH 2 ===== -->
+    <section id="ch2" data-reveal style="position:relative;padding:56px 0 40px;">
+      <div class="watermark" style="position:absolute;top:10px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:170px;line-height:1;color:rgba(28,35,64,.04);pointer-events:none;user-select:none;">02</div>
+      <div style="position:relative;">
+        <div style="font-size:13px;letter-spacing:.2em;color:#8b5cf0;font-weight:700;margin-bottom:10px;">הכלי</div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:40px;color:#1c2340;margin:0 0 18px;">Copilot בתוך PowerPoint</h2>
+        <p style="font-size:18px;line-height:1.7;color:#4a5468;max-width:760px;margin:0 0 28px;">עד היום קפצנו בין כלים: אחד שחושב, אחד שמעצב, ואז מייצאים, מתקנים ומייבאים. היום Copilot יושב בתוך PowerPoint עצמו — אותו קובץ, אותה תבנית של הארגון, ובצד חלונית אחת שמדברים איתה.</p>
+
+        <div class="grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px;">
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-size:26px;margin-bottom:10px;">📝</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:18px;color:#1c2340;margin-bottom:6px;">מצגת שלמה מהנחיה</div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">כותבים בחלונית מה צריך, והוא בונה את המצגת מאפס.</p>
+          </div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-size:26px;margin-bottom:10px;">📎</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:18px;color:#1c2340;margin-bottom:6px;">מצגת מקובץ</div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">Word, PDF או אקסל — מצרפים את החומר, והוא קורא ובונה ממנו.</p>
+          </div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-size:26px;margin-bottom:10px;">✏️</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:18px;color:#1c2340;margin-bottom:6px;">עריכה בשיחה</div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">להוסיף שקף, לקצר, לסדר מחדש — בלי לגעת בתיבות טקסט.</p>
+          </div>
+        </div>
+
+        <div style="background:#eef1fb;border:1px solid #dbe1f6;border-radius:18px;padding:18px 22px;margin-bottom:34px;font-size:15px;line-height:1.65;color:#3b4461;">
+          <b style="color:#4d63e6;">אין רישיון Copilot?</b> ייתכן שהחלונית בתוך PowerPoint לא תופיע. הגיבוי: אותה הנחיה בדיוק בסוכן PowerPoint שב-Copilot Chat, והמצגת נשמרת ב-OneDrive.
+        </div>
+
+        <!-- ANATOMY -->
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:26px;color:#1c2340;margin:0 0 8px;">אנטומיה של הנחיה טובה</h3>
+        <p style="font-size:16px;line-height:1.7;color:#4a5468;margin:0 0 20px;">אלה השאלות שההנחיה עונה עליהן. לחצו על כל רכיב כדי לראות איפה הוא יושב בדוגמה.</p>
+        <div id="anatChips" style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px;"></div>
+        <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:26px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;margin-bottom:34px;">
+          <div id="anatDesc" style="font-size:15px;line-height:1.65;color:#8b5cf0;font-weight:600;margin-bottom:16px;min-height:44px;">בחרו רכיב למעלה.</div>
+          <div id="anatText" style="font-size:15px;line-height:1.85;color:#2a3350;"></div>
+        </div>
+
+        <!-- PROMPT BUILDER -->
+        <div data-reveal style="background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:28px;padding:38px;box-shadow:0 26px 60px -30px rgba(28,35,64,.7);">
+          <div style="font-size:12px;letter-spacing:.2em;color:#aeb6d8;font-weight:700;margin-bottom:8px;">תרגול חי</div>
+          <h3 style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:28px;margin:0 0 10px;color:#fff;">בנו הנחיה מנצחת</h3>
+          <p style="margin:0 0 24px;font-size:16px;line-height:1.7;color:#dfe2f6;">אין חובה למלא הכול. מלאו את מה שמתאים למצגת שלכם, וההנחיה תיבנה למטה.</p>
+          <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">
+            <div><label style="display:block;font-size:13px;font-weight:700;color:#aeb6d8;margin-bottom:6px;">קהל היעד</label><textarea id="pb_aud" rows="2" placeholder="מי יושב באולם, ומה הם כבר יודעים?" style="width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;color:#fff;font-family:inherit;font-size:15px;resize:vertical;"></textarea></div>
+            <div><label style="display:block;font-size:13px;font-weight:700;color:#aeb6d8;margin-bottom:6px;">ההקשר</label><textarea id="pb_ctx" rows="2" placeholder="באיזו מסגרת מציגים, וכמה זמן יש?" style="width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;color:#fff;font-family:inherit;font-size:15px;resize:vertical;"></textarea></div>
+            <div><label style="display:block;font-size:13px;font-weight:700;color:#aeb6d8;margin-bottom:6px;">המסר</label><textarea id="pb_msg" rows="2" placeholder="המשפט האחד שהקהל צריך לצאת איתו" style="width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;color:#fff;font-family:inherit;font-size:15px;resize:vertical;"></textarea></div>
+            <div><label style="display:block;font-size:13px;font-weight:700;color:#aeb6d8;margin-bottom:6px;">חומר גולמי</label><textarea id="pb_src" rows="2" placeholder="על מה המצגת נשענת, ומה אסור להמציא" style="width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;color:#fff;font-family:inherit;font-size:15px;resize:vertical;"></textarea></div>
+            <div><label style="display:block;font-size:13px;font-weight:700;color:#aeb6d8;margin-bottom:6px;">מבנה</label><textarea id="pb_struct" rows="2" placeholder="סדר ההצגה ואורך, או ״תבחר בעצמך״" style="width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;color:#fff;font-family:inherit;font-size:15px;resize:vertical;"></textarea></div>
+            <div><label style="display:block;font-size:13px;font-weight:700;color:#aeb6d8;margin-bottom:6px;">סגנון ונראות</label><textarea id="pb_style" rows="2" placeholder="טון, צבעים, סוג תמונות, לוגו" style="width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;color:#fff;font-family:inherit;font-size:15px;resize:vertical;"></textarea></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#dfe2f6;margin-bottom:18px;cursor:pointer;"><input type="checkbox" id="pb_role" style="width:18px;height:18px;accent-color:#8b5cf0;cursor:pointer;">הוסיפו שכבת <b style="color:#c9a5ff;">תפקיד</b> — להנחיה שמייצרת שלד טקסטואלי (פרק 03)</label>
+          <div style="font-size:12px;letter-spacing:.18em;color:#aeb6d8;font-weight:700;margin-bottom:8px;">ההנחיה שלכם</div>
+          <div id="pb_out" style="background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;font-size:15px;line-height:1.8;color:#e8ebfb;white-space:pre-wrap;min-height:70px;">מלאו את השדות כדי לבנות את ההנחיה…</div>
+          <button id="pb_copy" style="margin-top:14px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;border:none;border-radius:14px;padding:12px 24px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;">העתקה</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CH 3 ===== -->
+    <section id="ch3" data-reveal style="position:relative;padding:56px 0 40px;">
+      <div class="watermark" style="position:absolute;top:10px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:170px;line-height:1;color:rgba(28,35,64,.04);pointer-events:none;user-select:none;">03</div>
+      <div style="position:relative;">
+        <div style="font-size:13px;letter-spacing:.2em;color:#8b5cf0;font-weight:700;margin-bottom:10px;">הזרימה</div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:40px;color:#1c2340;margin:0 0 18px;">שלד תחילה, עיצוב אחר כך</h2>
+        <p style="font-size:18px;line-height:1.7;color:#4a5468;max-width:760px;margin:0 0 30px;">בסבב הראשון חזרנו ל-PowerPoint עם מצגת מעוצבת — וכל תיקון נעשה על עיצוב קיים. אז עושים סיבוב נוסף, הפעם בשלוש תחנות, כולן בתוך Copilot.</p>
+
+        <div class="flowRow" style="display:flex;align-items:stretch;gap:12px;margin-bottom:26px;">
+          <div class="lift" style="flex:1;background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-size:12px;letter-spacing:.16em;color:#9aa3ba;font-weight:700;margin-bottom:8px;">תחנה 1</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:20px;color:#4d63e6;margin-bottom:8px;">Copilot Chat</div>
+            <div style="font-size:14px;font-weight:700;color:#1c2340;margin-bottom:6px;">שלד טקסטואלי</div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">מודל השפה כותב שקף אחר שקף: כותרת, נקודות, ואיזו תמונה.</p>
+          </div>
+          <div class="flowArrow" style="align-self:center;font-size:26px;color:#c3cae6;">←</div>
+          <div class="lift" style="flex:1;background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-size:12px;letter-spacing:.16em;color:#9aa3ba;font-weight:700;margin-bottom:8px;">תחנה 2</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:20px;color:#4d63e6;margin-bottom:8px;">Copilot Pages</div>
+            <div style="font-size:14px;font-weight:700;color:#1c2340;margin-bottom:6px;">עריכה ודיוק</div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">פותחים את התשובה בדף עבודה ועורכים כמו מסמך: מוחקים, מוסיפים, משייפים.</p>
+          </div>
+          <div class="flowArrow" style="align-self:center;font-size:26px;color:#c3cae6;">←</div>
+          <div class="lift" style="flex:1;background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-size:12px;letter-spacing:.16em;color:#9aa3ba;font-weight:700;margin-bottom:8px;">תחנה 3</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:20px;color:#4d63e6;margin-bottom:8px;">Copilot ב-PowerPoint</div>
+            <div style="font-size:14px;font-weight:700;color:#1c2340;margin-bottom:6px;">עיצוב</div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#4a5468;">מעבירים את כל הדף כספר הוראות, והוא בונה את המצגת.</p>
+          </div>
+        </div>
+
+        <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px;">
+          <div style="background:#eef1fb;border:1px solid #dbe1f6;border-radius:20px;padding:24px;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:19px;color:#1c2340;margin-bottom:8px;">למה לא ישר ל-PowerPoint?</div>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#3b4461;">כי לתקן שלד בטקסט זה עניין של שנייה, ולתקן מצגת מעוצבת זה כבר לשחק עם תיבות טקסט. מדייקים את המבנה לפני שיש בכלל עיצוב.</p>
+          </div>
+          <div style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:19px;color:#1c2340;margin-bottom:8px;">השכבה הנוספת: תפקיד</div>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#4a5468;">לאותו בריף מוסיפים תפקיד למודל, ומגדירים שהמשימה היא <b>שלד טקסטואלי</b> ולא מצגת. סמנו את התיבה בפרק 02 כדי לראות איך זה נראה.</p>
+          </div>
+        </div>
+
+        <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:28px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+          <div style="font-size:12px;letter-spacing:.18em;color:#9aa3ba;font-weight:700;margin-bottom:10px;">המשפט שמעבירים ל-PowerPoint</div>
+          <div style="background:#f5f7fd;border:1px solid #e3e8f7;border-radius:14px;padding:16px 20px;font-size:16px;line-height:1.7;color:#2a3350;">״בנה מצגת לפי ספר ההוראות הבא, שקף אחר שקף. אל תשנה את הטקסט.״</div>
+          <p style="margin:14px 0 0;font-size:15px;line-height:1.7;color:#4a5468;">מדביקים אחריו את כל הדף מ-Pages. אם מופיע בדף כפתור PowerPoint, אפשר ליצור את המצגת גם ישירות משם.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CH 4 ===== -->
+    <section id="ch4" data-reveal style="position:relative;padding:56px 0 40px;">
+      <div class="watermark" style="position:absolute;top:10px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:170px;line-height:1;color:rgba(28,35,64,.04);pointer-events:none;user-select:none;">04</div>
+      <div style="position:relative;">
+        <div style="font-size:13px;letter-spacing:.2em;color:#8b5cf0;font-weight:700;margin-bottom:10px;">העשרת השקפים</div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:40px;color:#1c2340;margin:0 0 18px;">דיאגרמות ותמונות</h2>
+        <p style="font-size:18px;line-height:1.7;color:#4a5468;max-width:760px;margin:0 0 30px;">במקום לגרור מלבנים וחצים, ובמקום לחפש תמונת סטוק שכמעט מתאימה — מתארים במילים ומקבלים תוצר מותאם.</p>
+
+        <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:30px;">
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:26px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:22px;color:#1c2340;margin-bottom:10px;">כלי AI ליצירת דיאגרמות</div>
+            <ul style="margin:0 0 16px;padding-right:20px;font-size:15px;line-height:1.75;color:#4a5468;">
+              <li>מקלידים רעיון מורכב, ומקבלים דיאגרמה חזותית.</li>
+              <li>הופך מחשבות לארגון ויזואלי שקל להבין ולשתף.</li>
+              <li>מתאים לזרימה, שלבים, היררכיות וקשרים בין גורמים.</li>
+            </ul>
+            <a href="https://www.napkin.ai/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;">Napkin ↗</a>
+          </div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:26px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:all .25s;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:22px;color:#1c2340;margin-bottom:10px;">מחוללי תמונות</div>
+            <ul style="margin:0 0 16px;padding-right:20px;font-size:15px;line-height:1.75;color:#4a5468;">
+              <li>יוצרים תמונות חדשות על בסיס תיאור טקסטואלי.</li>
+              <li>לא שולפים תמונה קיימת — בונים אותה מאפס, צעד אחר צעד.</li>
+              <li>מרחיבים את גבולות היצירתיות לדימויים שלא היו אפשריים.</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="https://chatgpt.com/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700;font-size:15px;">DALL·E ↗</a>
+              <span style="color:#c3cae6;">·</span>
+              <a href="https://ideogram.ai/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700;font-size:15px;">Ideogram ↗</a>
+              <span style="color:#c3cae6;">·</span>
+              <a href="https://www.imagine.art/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700;font-size:15px;">Imagine.art ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:26px;color:#1c2340;margin:0 0 18px;">איך מוציאים מהם את המיטב</h3>
+        <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px;">
+          <div style="background:#fff;border:1px solid #e6e9f2;border-radius:18px;padding:20px;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;color:#8b5cf0;margin-bottom:4px;">01</div><div style="font-weight:700;font-size:16px;color:#1c2340;margin-bottom:4px;">תיאור מפורט ומדויק</div><p style="margin:0;font-size:14px;line-height:1.6;color:#4a5468;">״ציור של כלב״ יחזיר משהו רנדומלי. ״גולדן רטריבר פרוותי, יושב ליד אגם, אור שמש רך ברקע״ — כבר קרוב.</p></div>
+          <div style="background:#fff;border:1px solid #e6e9f2;border-radius:18px;padding:20px;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;color:#8b5cf0;margin-bottom:4px;">02</div><div style="font-weight:700;font-size:16px;color:#1c2340;margin-bottom:4px;">סגנון והנחיות טכניות</div><p style="margin:0;font-size:14px;line-height:1.6;color:#4a5468;">״בצבעי מים״, ״ריאליסטי, תאורה קולנועית״, ״מבט מלמעלה״. ברוב הכלים אפשר גם לצרף תמונת רפרנס.</p></div>
+          <div style="background:#fff;border:1px solid #e6e9f2;border-radius:18px;padding:20px;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;color:#8b5cf0;margin-bottom:4px;">03</div><div style="font-weight:700;font-size:16px;color:#1c2340;margin-bottom:4px;">שימוש במחזורים</div><p style="margin:0;font-size:14px;line-height:1.6;color:#4a5468;">התמונה הראשונה לא מושלמת? משפרים בסבבים במקום להתחיל מחדש.</p></div>
+          <div style="background:#fff;border:1px solid #e6e9f2;border-radius:18px;padding:20px;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;color:#8b5cf0;margin-bottom:4px;">04</div><div style="font-weight:700;font-size:16px;color:#1c2340;margin-bottom:4px;">כמה גרסאות</div><p style="margin:0;font-size:14px;line-height:1.6;color:#4a5468;">יוצרים כמה ובוחרים את הטובה. לרוב זמין בגרסאות בתשלום.</p></div>
+        </div>
+
+        <!-- IMAGE PROMPT -->
+        <div data-reveal style="background:#fff;border:1px solid #e6e9f2;border-radius:26px;padding:32px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);">
+          <div style="font-size:12px;letter-spacing:.2em;color:#9aa3ba;font-weight:700;margin-bottom:8px;">תרגול חי</div>
+          <h3 style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:24px;margin:0 0 16px;color:#1c2340;">נסו את טיפ 02</h3>
+          <label style="display:block;font-size:13px;font-weight:700;color:#717a90;margin-bottom:6px;">התיאור שלכם</label>
+          <textarea id="ig_base" rows="2" placeholder="למשל: מרכז שירות לתושב, עמדות דיגיטליות, אווירה מזמינה" style="width:100%;background:#f7f9fe;border:1px solid #e3e8f7;border-radius:14px;padding:12px 14px;color:#2a3350;font-family:inherit;font-size:15px;resize:vertical;margin-bottom:14px;"></textarea>
+          <div style="font-size:13px;font-weight:700;color:#717a90;margin-bottom:8px;">הוסיפו סגנון בלחיצה</div>
+          <div id="ig_chips" style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px;"></div>
+          <div id="ig_out" style="background:#f5f7fd;border:1px solid #e3e8f7;border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.75;color:#2a3350;min-height:54px;">כתבו תיאור ובחרו סגנון…</div>
+          <button id="ig_copy" style="margin-top:14px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;border:none;border-radius:14px;padding:11px 22px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;">העתקה</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CH 5 ===== -->
+    <section id="ch5" data-reveal style="position:relative;padding:56px 0 40px;">
+      <div class="watermark" style="position:absolute;top:10px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:170px;line-height:1;color:rgba(28,35,64,.04);pointer-events:none;user-select:none;">05</div>
+      <div style="position:relative;">
+        <div style="font-size:13px;letter-spacing:.2em;color:#8b5cf0;font-weight:700;margin-bottom:10px;">אתיקה ואתגרים</div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:40px;color:#1c2340;margin:0 0 18px;">שימוש אחראי ב-AI</h2>
+        <p style="font-size:18px;line-height:1.7;color:#4a5468;max-width:760px;margin:0 0 26px;">שלושה סיכונים אפשריים בשימוש בבינה מלאכותית. לחצו על כל אחד לפירוט.</p>
+
+        <div id="risks" style="display:flex;flex-direction:column;gap:12px;margin-bottom:34px;"></div>
+
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:24px;color:#1c2340;margin:0 0 16px;">עקרונות לשימוש אחראי</h3>
+        <div class="grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px;">
+          <div style="background:#fff;border:1px solid #e6e9f2;border-radius:18px;padding:22px;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;color:#8b5cf0;margin-bottom:6px;">01</div><p style="margin:0;font-size:15px;line-height:1.6;color:#2a3350;font-weight:600;">לשמור על איזון ולא להיות תלויים יתר על המידה</p></div>
+          <div style="background:#fff;border:1px solid #e6e9f2;border-radius:18px;padding:22px;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;color:#8b5cf0;margin-bottom:6px;">02</div><p style="margin:0;font-size:15px;line-height:1.6;color:#2a3350;font-weight:600;">לשים לב לפרטיות המידע שלנו</p></div>
+          <div style="background:#fff;border:1px solid #e6e9f2;border-radius:18px;padding:22px;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;color:#8b5cf0;margin-bottom:6px;">03</div><p style="margin:0;font-size:15px;line-height:1.6;color:#2a3350;font-weight:600;">לבדוק תמיד את אמינות המידע שמתקבל</p></div>
+        </div>
+
+        <div style="background:#eef1fb;border:1px solid #dbe1f6;border-radius:20px;padding:26px;">
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:20px;color:#1c2340;margin-bottom:10px;">חקיקה ודיונים ציבוריים</div>
+          <ul style="margin:0;padding-right:20px;font-size:15px;line-height:1.8;color:#3b4461;">
+            <li>רגולציה עולמית מתפתחת: אין עדיין חקיקה אחידה, אך מדינות פועלות להסדרת השימוש ב-AI.</li>
+            <li>דיונים ציבוריים על שקיפות, פרטיות, אחריות משפטית והשפעה על שוק העבודה.</li>
+            <li>בישראל: חקיקה בשלבים ראשוניים.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools" data-reveal style="padding:40px 0 20px;">
+      <div style="font-size:13px;letter-spacing:.2em;color:#8b5cf0;font-weight:700;margin-bottom:10px;">קישורים</div>
+      <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:36px;color:#1c2340;margin:0 0 24px;">ארגז הכלים של הסדנה</h2>
+      <div class="grid3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        <div style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;">
+          <div style="font-size:12px;letter-spacing:.16em;color:#9aa3ba;font-weight:700;margin-bottom:14px;">מצגת</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="https://www.microsoft365.com/launch/powerpoint" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700;font-size:15px;">Copilot ב-PowerPoint ↗</a>
+            <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700;font-size:15px;">Copilot Chat ↗</a>
+            <a href="https://copilot.microsoft.com/pages" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700;font-size:15px;">Copilot Pages ↗</a>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;">
+          <div style="font-size:12px;letter-spacing:.16em;color:#9aa3ba;font-weight:700;margin-bottom:14px;">דיאגרמות</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="https://www.napkin.ai/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700;font-size:15px;">Napkin ↗</a>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;padding:24px;">
+          <div style="font-size:12px;letter-spacing:.16em;color:#9aa3ba;font-weight:700;margin-bottom:14px;">מחוללי תמונות</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700;font-size:15px;">DALL·E (ב-ChatGPT) ↗</a>
+            <a href="https://ideogram.ai/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700;font-size:15px;">Ideogram ↗</a>
+            <a href="https://www.imagine.art/" target="_blank" rel="noopener" style="text-decoration:none;font-weight:700;font-size:15px;">Imagine.art ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;margin-top:40px;padding:60px 24px;">
+    <div style="max-width:1060px;margin:0 auto;text-align:center;">
+      <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:30px;margin-bottom:10px;">תודה רבה · מוזמנים להיות בקשר</div>
+      <div style="font-size:17px;color:#aeb6d8;margin-bottom:22px;">יפתח גפן</div>
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:18px;">
+        <a id="footEmail" href="#" style="color:#c9a5ff;text-decoration:none;font-weight:700;font-size:16px;">✉ <span data-email-text></span></a>
+        <a href="tel:0524663221" style="color:#c9a5ff;text-decoration:none;font-weight:700;font-size:16px;" dir="ltr">✆ 052-466-3221</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  let _onScroll;
+
+  const root = document;
+  const $ = (s, c) => (c || root).querySelector(s);
+  const $$ = (s, c) => Array.from((c || root).querySelectorAll(s));
+  const LS = 'smartDecksCopilot_v1_';
+  const flash = (btn) => { const o = btn.textContent; btn.textContent = 'הועתק ✓'; setTimeout(() => btn.textContent = o, 1600); };
+  const copy = (txt, btn) => { if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {}); flash(btn); };
+
+  const emailAddr = ['yiftahgeffen', 'gmail.com'].join('@');
+  $$('#heroEmail, #footEmail').forEach(a => { a.setAttribute('href', 'mailto:' + emailAddr); const s = a.querySelector('[data-email-text]'); if (s) s.textContent = emailAddr; });
+
+  // ---------- TOC ----------
+  const chapters = [
+    { id: 'ch1', n: '01', t: 'קודם סיפור' },
+    { id: 'ch2', n: '02', t: 'Copilot ב-PowerPoint' },
+    { id: 'ch3', n: '03', t: 'שלד תחילה' },
+    { id: 'ch4', n: '04', t: 'דיאגרמות ותמונות' },
+    { id: 'ch5', n: '05', t: 'שימוש אחראי' },
+    { id: 'tools', n: '↗', t: 'ארגז הכלים' },
+  ];
+  const toclist = $('#toclist');
+  if (toclist) {
+    toclist.innerHTML = chapters.map(c => `<li><a href="#${c.id}" data-toc="${c.id}" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:9px 14px;border-radius:12px;color:#717a90;font-weight:600;font-size:14px;transition:all .2s;"><span class="tocbar" style="width:3px;height:16px;border-radius:2px;background:#d8ddf0;transition:all .25s;flex:none;"></span><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:13px;opacity:.7;min-width:16px;">${c.n}</span><span>${c.t}</span></a></li>`).join('');
+    $$('#toclist a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = $('#' + a.dataset.toc); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); }));
+  }
+  const setActive = id => $$('#toclist a').forEach(a => {
+    const on = a.dataset.toc === id;
+    a.style.background = on ? 'rgba(77,99,230,.08)' : 'transparent';
+    a.style.color = on ? '#1c2340' : '#717a90';
+    const bar = a.querySelector('.tocbar');
+    if (bar) { bar.style.height = on ? '26px' : '16px'; bar.style.background = on ? 'linear-gradient(#4d63e6,#8b5cf0)' : '#d8ddf0'; bar.style.boxShadow = on ? '0 0 8px rgba(77,99,230,.5)' : 'none'; }
+  });
+  const prog = $('#prog');
+  _onScroll = () => {
+    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    if (prog) prog.style.width = (max > 0 ? (h.scrollTop || window.scrollY) / max * 100 : 0) + '%';
+    let cur = chapters[0].id;
+    for (const c of chapters) { const el = $('#' + c.id); if (el && el.getBoundingClientRect().top <= 140) cur = c.id; }
+    setActive(cur);
+  };
+  window.addEventListener('scroll', _onScroll, { passive: true });
+  _onScroll();
+
+  // ---------- reveal ----------
+  const reveals = $$('[data-reveal]');
+  reveals.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(22px)'; el.style.transition = 'opacity .7s ease, transform .7s ease'; });
+  const show = el => { el.style.opacity = '1'; el.style.transform = 'none'; };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(ents => ents.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { threshold: 0.06 });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(show);
+  setTimeout(() => reveals.forEach(show), 2500);
+
+  // ---------- lift ----------
+  $$('.lift').forEach(el => {
+    el.addEventListener('mouseenter', () => { el.style.transform = 'translateY(-4px)'; el.style.boxShadow = '0 22px 44px -22px rgba(28,35,64,.45)'; });
+    el.addEventListener('mouseleave', () => { el.style.transform = 'none'; el.style.boxShadow = '0 10px 30px -18px rgba(28,35,64,.25)'; });
+  });
+
+  // ---------- anatomy of a brief ----------
+  const anat = [
+    { k: 'aud', chip: 'קהל היעד', desc: 'מי יושב באולם, ומה הם כבר יודעים. קהל שלא רגיל לנתונים לא יקבל שקפים עמוסים.', line: 'קהל היעד: ראשי אגפים במשרדי ממשלה, שאינם אנשי נתונים — חשוב שלא יהיה עומס בשקפים.' },
+    { k: 'ctx', chip: 'ההקשר', desc: 'באיזו מסגרת המצגת תוצג, וכמה זמן יש לה.', line: 'ההקשר: מצגת באורך כחצי שעה; תעריך בעצמך את מספר השקפים המתאים.' },
+    { k: 'msg', chip: 'המסר', desc: 'המשפט האחד שהקהל צריך לצאת איתו. כל שקף משרת אותו.', line: 'המסר: במקום לזרוק דאטה גולמי על הציבור, תנו ליחידת הדאטה להפוך את הדוחות היבשים לסיפור נגיש ומובן לפני הפרסום.' },
+    { k: 'src', chip: 'חומר גולמי', desc: 'על מה המצגת נשענת: נתונים, מסמכים, סיכומים. ומה אסור להמציא.', line: 'חומר גולמי: הקובץ המצורף. השתמש בו כמקרה בוחן ל״לפני/אחרי״, ואל תמציא נתונים — שלוף אך ורק מהקובץ.' },
+    { k: 'struct', chip: 'מבנה', desc: 'סדר ההצגה. יש לכם מבנה? כתבו אותו. אין? תנו לו לבחור.', line: 'מבנה: תבחר בעצמך את המבנה שישרת את העברת המסר בצורה הטובה ביותר.' },
+    { k: 'style', chip: 'סגנון ונראות', desc: 'טון, צבעים, סוג התמונות, והלוגו של הארגון.', line: 'סגנון: נקי ונעים לעין, מקצועי-ממלכתי וחדשני. טקסט גדול וברור. תמונות ריאליסטיות ומגוונות. הטמע את הלוגו המצורף בפינה העליונה של כל שקף, ללא רקע.' },
+    { k: 'role', chip: 'תפקיד (לשלד)', desc: 'השכבה שמוסיפים כשרוצים שלד טקסטואלי ולא מצגת מעוצבת. זה פרק 03.', line: 'תפקיד: אתה מומחה לבניית מצגות. כתוב עבורי הנחיה מפורטת בעברית, שקף אחר שקף, שאותה אעתיק לכלי העיצוב — טקסט בלבד, לא מצגת.' },
+  ];
+  const anatChips = $('#anatChips'), anatDesc = $('#anatDesc'), anatText = $('#anatText');
+  if (anatChips && anatText) {
+    anatChips.innerHTML = anat.map((a, i) => `<button data-anat="${i}" style="background:#fff;border:1px solid #e6e9f2;border-radius:999px;padding:9px 17px;font-family:inherit;font-size:14px;font-weight:600;color:#4a5468;cursor:pointer;transition:all .2s;">${a.chip}</button>`).join('');
+    anatText.innerHTML = anat.map((a, i) => `<div data-anatline="${i}" style="padding:7px 12px;border-radius:10px;transition:all .25s;">${a.line}</div>`).join('');
+    const selAnat = i => {
+      $$('#anatChips button').forEach((b, j) => {
+        const on = j === i;
+        b.style.background = on ? 'linear-gradient(135deg,#4d63e6,#8b5cf0)' : '#fff';
+        b.style.color = on ? '#fff' : '#4a5468';
+        b.style.borderColor = on ? 'transparent' : '#e6e9f2';
+      });
+      $$('#anatText [data-anatline]').forEach((l, j) => {
+        const on = j === i;
+        l.style.background = on ? '#eef1fb' : 'transparent';
+        l.style.opacity = on ? '1' : '.45';
+        l.style.fontWeight = on ? '600' : '400';
+      });
+      if (anatDesc) anatDesc.textContent = anat[i].desc;
+    };
+    $$('#anatChips button').forEach(b => b.addEventListener('click', () => selAnat(Number(b.dataset.anat))));
+    selAnat(0);
+  }
+
+  // ---------- prompt builder ----------
+  const pbFields = [
+    { id: 'pb_aud', label: 'קהל היעד' },
+    { id: 'pb_ctx', label: 'ההקשר' },
+    { id: 'pb_msg', label: 'המסר' },
+    { id: 'pb_src', label: 'חומר גולמי' },
+    { id: 'pb_struct', label: 'מבנה' },
+    { id: 'pb_style', label: 'סגנון ונראות' },
+  ];
+  const ROLE_LINE = 'תפקיד: אתה מומחה לבניית מצגות. כתוב עבורי הנחיה מפורטת ומדויקת בעברית, בנויה שקף אחר שקף, שאותה אעתיק לכלי העיצוב. טקסט בלבד.';
+  const pbOut = $('#pb_out'), pbRole = $('#pb_role');
+  const pbBuild = () => {
+    const lines = [];
+    if (pbRole && pbRole.checked) lines.push(ROLE_LINE);
+    for (const f of pbFields) {
+      const el = $('#' + f.id);
+      if (el && el.value.trim()) lines.push(f.label + ': ' + el.value.trim());
+    }
+    if (pbOut) pbOut.textContent = lines.length ? lines.join('\n') : 'מלאו את השדות כדי לבנות את ההנחיה…';
+  };
+  pbFields.forEach(f => {
+    const el = $('#' + f.id);
+    if (!el) return;
+    el.value = localStorage.getItem(LS + f.id) || '';
+    el.addEventListener('input', () => { localStorage.setItem(LS + f.id, el.value); pbBuild(); });
+  });
+  if (pbRole) {
+    pbRole.checked = localStorage.getItem(LS + 'role') === '1';
+    pbRole.addEventListener('change', () => { localStorage.setItem(LS + 'role', pbRole.checked ? '1' : '0'); pbBuild(); });
+  }
+  pbBuild();
+  const pbCopy = $('#pb_copy');
+  if (pbCopy) pbCopy.addEventListener('click', () => copy(pbOut.textContent, pbCopy));
+
+  // ---------- image prompt ----------
+  const igStyles = ['בצבעי מים', 'בסגנון ריאליסטי', 'מבט מלמעלה'];
+  const igChips = $('#ig_chips'), igBase = $('#ig_base'), igOut = $('#ig_out'), igCopy = $('#ig_copy');
+  const igOn = new Set();
+  if (igChips && igBase && igOut) {
+    igChips.innerHTML = igStyles.map((s, i) => `<button data-ig="${i}" style="background:#f7f9fe;border:1px solid #e3e8f7;border-radius:999px;padding:9px 17px;font-family:inherit;font-size:14px;font-weight:600;color:#4a5468;cursor:pointer;transition:all .2s;">${s}</button>`).join('');
+    const igBuild = () => {
+      const base = igBase.value.trim();
+      const picked = igStyles.filter((_, i) => igOn.has(i));
+      igOut.textContent = base || picked.length ? [base, ...picked].filter(Boolean).join(', ') : 'כתבו תיאור ובחרו סגנון…';
+    };
+    $$('#ig_chips button').forEach(b => b.addEventListener('click', () => {
+      const i = Number(b.dataset.ig);
+      if (igOn.has(i)) igOn.delete(i); else igOn.add(i);
+      const on = igOn.has(i);
+      b.style.background = on ? 'linear-gradient(135deg,#4d63e6,#8b5cf0)' : '#f7f9fe';
+      b.style.color = on ? '#fff' : '#4a5468';
+      b.style.borderColor = on ? 'transparent' : '#e3e8f7';
+      igBuild();
+    }));
+    igBase.value = localStorage.getItem(LS + 'ig_base') || '';
+    igBase.addEventListener('input', () => { localStorage.setItem(LS + 'ig_base', igBase.value); igBuild(); });
+    igBuild();
+    if (igCopy) igCopy.addEventListener('click', () => copy(igOut.textContent, igCopy));
+  }
+
+  // ---------- risks accordion ----------
+  const risks = [
+    { n: '01', t: 'פרטיות המידע', sub: 'איך המידע שלנו נאסף, מאוחסן, ואיך משתמשים בו.', body: ['AI דורש כמויות אדירות של מידע כדי לפעול, מה שמעלה שאלות קריטיות:', 'האם המשתמשים יודעים אילו נתונים נאספים עליהם?', 'איך המידע הזה משמש, והאם הוא נחשף לצדדים שלישיים?'] },
+    { n: '02', t: 'תלות', sub: 'הסכנה שבבניית מערכות חיים שלמות סביב AI.', body: ['״AI הופך לנוח כל כך, שאנחנו עלולים לשכוח איך לחשוב או לפעול בלעדיו.״', 'האם אנחנו מסתמכים יותר מדי על AI בקבלת החלטות?', 'מה יקרה אם הכלי ייכשל פתאום?'] },
+    { n: '03', t: 'אמינות המידע', sub: 'האם תמיד אפשר לסמוך על התשובות שמתקבלות?', body: ['למרות היכולות המרשימות, AI לא תמיד מדייק:', 'AI מבוסס על נתונים, ולעיתים הנתונים יכולים להיות מוטים או שגויים.', 'ישנם מקרי ״המצאות״ שבהם AI פשוט ממציא מידע.'] },
+  ];
+  const risksEl = $('#risks');
+  if (risksEl) {
+    risksEl.innerHTML = risks.map((r, i) => `
+      <div style="background:#fff;border:1px solid #e6e9f2;border-radius:20px;overflow:hidden;">
+        <button data-acc-btn="${i}" style="display:flex;align-items:center;gap:16px;width:100%;text-align:right;background:none;border:none;padding:22px 24px;cursor:pointer;font-family:inherit;">
+          <span style="font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:22px;color:#c3cae6;flex:none;">${r.n}</span>
+          <span style="flex:1;">
+            <span style="display:block;font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:19px;color:#1c2340;margin-bottom:3px;">${r.t}</span>
+            <span style="display:block;font-size:14px;color:#717a90;">${r.sub}</span>
+          </span>
+          <span data-chev="${i}" style="flex:none;font-size:22px;color:#8b5cf0;transition:transform .3s;">+</span>
+        </button>
+        <div data-acc-body="${i}" style="max-height:0;overflow:hidden;transition:max-height .35s ease;">
+          <div style="padding:0 24px 22px 24px;">
+            <ul style="margin:0;padding-right:20px;font-size:15px;line-height:1.8;color:#4a5468;">${r.body.map(b => `<li>${b}</li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>`).join('');
+    $$('#risks [data-acc-btn]').forEach(btn => btn.addEventListener('click', () => {
+      const i = btn.dataset.accBtn;
+      const body = $('#risks [data-acc-body="' + i + '"]');
+      const chev = $('#risks [data-chev="' + i + '"]');
+      const open = body.style.maxHeight && body.style.maxHeight !== '0px';
+      body.style.maxHeight = open ? '0px' : body.scrollHeight + 'px';
+      if (chev) chev.style.transform = open ? 'none' : 'rotate(45deg)';
+    }));
+  }
+})();
+</script>
+</body>
+</html>
