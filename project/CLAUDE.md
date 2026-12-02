@@ -83,6 +83,20 @@
   האלמנט "נתקע" ולא עוקב. אל תשים overflow על העוטף הראשי; אם צריך לחתוך "אורבים"
   מטושטשים, תן `overflow:hidden` רק על ה-hero/פוטר עצמם, לא על העוטף שמכיל את ה-TOC.
   ודא שאין אב כזה (אפשר לבדוק: לולאה על `parentElement` עד ה-body, ש-overflow=visible).
+- ⚠ **ה-TOC הוא עמודה נפרדת, אף פעם לא שכבה שצפה מעל התוכן.** אסור `position:fixed`
+  (או absolute) על התפריט — הוא עולה על גבי המלל. המבנה היחיד המותר, זהה בכל הדפים:
+  ```html
+  <div style="max-width:1320px;margin:0 auto;padding:0 24px 40px;display:flex;gap:34px;align-items:flex-start;">
+    <main style="flex:1 1 auto;min-width:0;max-width:1060px;">…הפרקים…</main>
+    <nav id="toc" style="flex:0 0 210px;width:210px;position:sticky;top:80px;align-self:flex-start;order:-1;">
+      <div …>תוכן הסדנה</div><ul id="toclist" …></ul>
+    </nav>
+  </div>
+  ```
+  `order:-1` שם את התפריט מימין בשורת RTL. בלי `flex-direction:row-reverse` ובלי
+  `margin:auto` על ה-main. הסתרה רק לפי רוחב (`@media (max-width:999px)`), לא לפי
+  `hover:none/pointer:coarse` (זה מעלים את התפריט במחשבים עם מסך מגע).
+  לפני מסירה: לבדוק ברוחב 1000–1440px שמלבן ה-TOC לא חותך את מלבן ה-main.
 - בכל מקרה: פס התקדמות גלילה דק בראש העמוד.
 
 ## אינטראקטיביות (חובה)
