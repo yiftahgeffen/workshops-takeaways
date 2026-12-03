@@ -30,6 +30,9 @@
   .fld:focus{border-color:#8b5cf0!important;box-shadow:0 0 0 4px rgba(139,92,240,.12);}
   input::placeholder,textarea::placeholder{color:#9aa3ba;}
   .word{cursor:pointer;border-radius:10px;padding:0 6px;transition:all .25s;}
+  /* no single orphan word on the last line */
+  h1,h2,h3,h4{text-wrap:balance;}
+  p,li,div,span,label,button{text-wrap:pretty;}
   @media (max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
   @media (max-width:760px){
     .g2,.g3{grid-template-columns:1fr!important;}
@@ -144,7 +147,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:56px;">
           <div class="lift pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:26px;padding:32px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
             <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin-bottom:10px;">איך זה עובד · למידת מכונה</div>
-            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(26px,3.2vw,32px);line-height:1.2;margin-bottom:12px;">״מכונה שלומדת<br>מדוגמאות״</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(26px,3.2vw,32px);line-height:1.2;margin-bottom:12px;">״מכונה שלומדת מדוגמאות״</div>
             <p style="margin:0 0 16px;color:#4a5468;font-size:16px;line-height:1.75;">בכל פעם שאנחנו כותבים לה ״לא לזה התכוונתי״ ומדייקים, היא מפרקת את המשפט, מנתחת את המילים, ומבינה טיפה טוב יותר מה לעשות בפעם הבאה שתקבל הנחיה דומה.</p>
             <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:#f5f6fd;border:1px solid #e6e9f2;">
               <span style="flex:none;width:3px;align-self:stretch;border-radius:2px;background:linear-gradient(#4d63e6,#8b5cf0);"></span>
@@ -232,27 +235,29 @@
             <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:25px;margin-bottom:10px;">פשטות ובהירות, עם מספיק הקשר</div>
             <p style="margin:0;color:#4a5468;font-size:15.5px;line-height:1.7;">כותבים פשוט וברור, ונותנים לו את ההקשר שהוא צריך כדי להבין מה אתם מחפשים. הוא קורא את הנתונים, לא את המחשבות.</p>
           </div>
-          <!-- P3 insights -->
+          <!-- P3 actions -->
           <div class="lift pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:26px;padding:30px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
             <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;letter-spacing:.06em;color:#7350e2;margin-bottom:6px;">עיקרון 03</div>
-            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:25px;margin-bottom:10px;">התייחסו לתובנות, לא רק לנתונים</div>
-            <p style="margin:0 0 14px;color:#4a5468;font-size:15.5px;line-height:1.7;">אל תכוונו רק לעמודה או לטווח. כוונו למשמעות שמאחורי הנתונים, לתובנה שאתם מחפשים, ולא לאמצעי החישוב.</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;line-height:1.5;">
-              <div style="padding:10px 12px;border-radius:12px;background:#fbf3f5;color:#9a6070;text-decoration:line-through;text-decoration-color:rgba(214,90,120,.5);">״סכם את עמודה <span dir="ltr">L</span>״</div>
-              <div style="padding:10px 12px;border-radius:12px;background:#eef7f1;color:#2c5e44;font-weight:600;">״הראה אילו אזורים צומחים מהר ביותר״</div>
-              <div style="padding:10px 12px;border-radius:12px;background:#fbf3f5;color:#9a6070;text-decoration:line-through;text-decoration-color:rgba(214,90,120,.5);">״השוואה בין עמודות מחוז מרכז וצפון״</div>
-              <div style="padding:10px 12px;border-radius:12px;background:#eef7f1;color:#2c5e44;font-weight:600;">״תחקור איזה מחוז מציג ביצועים טובים יותר, ולמה?״</div>
-            </div>
-          </div>
-          <!-- P4 actions -->
-          <div class="lift pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:26px;padding:30px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
-            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;letter-spacing:.06em;color:#8b5cf0;margin-bottom:6px;">עיקרון 04</div>
             <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:25px;margin-bottom:10px;">בקשו פעולות</div>
             <p style="margin:0 0 14px;color:#4a5468;font-size:15.5px;line-height:1.7;">אפשר לבקש ממנו לבצע פעולות ישירות על הנתונים:</p>
             <div style="display:flex;flex-direction:column;gap:8px;">
               <span style="padding:9px 14px;border-radius:12px;background:#f5f3fe;color:#4b3aa8;font-weight:600;font-size:14.5px;">״סכם את הנתונים לפי שנה.״</span>
               <span style="padding:9px 14px;border-radius:12px;background:#f5f3fe;color:#4b3aa8;font-weight:600;font-size:14.5px;">״השווה בין שני טווחים.״</span>
               <span style="padding:9px 14px;border-radius:12px;background:#f5f3fe;color:#4b3aa8;font-weight:600;font-size:14.5px;">״צור תרשים עמודות שמציג את שיעור שימור התורמים בכל אזור.״</span>
+            </div>
+          </div>
+          <!-- P4 insights: a layer above actions -->
+          <div class="lift pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:26px;padding:30px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;letter-spacing:.06em;color:#8b5cf0;margin-bottom:6px;">עיקרון 04 · שכבה נוספת</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:25px;margin-bottom:10px;">התייחסו לתובנות, לא&nbsp;רק לנתונים</div>
+            <p style="margin:0 0 14px;color:#4a5468;font-size:15.5px;line-height:1.7;">מעבר לפעולות, אפשר לבקש ממנו לחשוב. במקום לכוון רק לעמודה, לטווח או לחישוב, מכוונים למשמעות שמאחורי הנתונים ולתובנה שאתם מחפשים.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;line-height:1.5;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#717a90;padding:0 4px;">פעולה</div>
+              <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#2c5e44;padding:0 4px;">תובנה</div>
+              <div style="padding:10px 12px;border-radius:12px;background:#f5f3fe;color:#4b3aa8;">״סכם את עמודה <span dir="ltr">L</span>״</div>
+              <div style="padding:10px 12px;border-radius:12px;background:#eef7f1;color:#2c5e44;font-weight:600;">״הראה אילו אזורים צומחים מהר ביותר״</div>
+              <div style="padding:10px 12px;border-radius:12px;background:#f5f3fe;color:#4b3aa8;">״השוואה בין עמודות מחוז מרכז וצפון״</div>
+              <div style="padding:10px 12px;border-radius:12px;background:#eef7f1;color:#2c5e44;font-weight:600;">״תחקור איזה מחוז מציג ביצועים טובים יותר, ולמה?״</div>
             </div>
           </div>
         </div>
@@ -266,9 +271,9 @@
           <p style="color:#4a5468;margin:0 0 20px;font-size:16px;">השדות עוזרים לכלול את העקרונות. לא חייבים למלא את כולם: לא כל עיקרון מתאים לכל הנחיה.</p>
 
           <div style="background:#f3f5fb;border:1px dashed #c8cfeb;border-radius:18px;padding:18px 20px;margin-bottom:24px;">
-            <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#717a90;margin-bottom:6px;">דוגמה מההדגמה בסדנה</div>
-            <p style="margin:0;color:#2a3350;font-size:15.5px;line-height:1.75;">״צור טבלה חדשה ובה הצג עבור כל יישוב כמה שמות רחוב שונים יש בו, אך ורק של תושבים במצב משפחתי ׳גרוש׳ או ׳גרושה׳ ועם לפחות 3 ילדים.״</p>
-            <p style="margin:10px 0 0;color:#717a90;font-size:14.5px;line-height:1.6;">ההקשר: המועצה רוצה לשלוח משלוח מנות תמיכה לתושבים גרושים עם שלושה ילדים ומעלה, ורוצה לדעת איזה יישוב הכי מורכב לוגיסטית. במקום למיין, לסנן ולבנות טבלת ציר בעצמכם, כותבים משפט אחד.</p>
+            <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#717a90;margin-bottom:6px;">דוגמה</div>
+            <p style="margin:0;color:#2a3350;font-size:15.5px;line-height:1.75;">״אני רוצה להבין איפה יש עומס, כדי להחליט לאן להעביר כוח אדם. צור טבלה שמסכמת לכל מחלקה כמה בקשות פתוחות יש לה, וכמה זמן בממוצע לוקח לסגור אותן. אחר כך הצג את זה בגרף עמודות, מהגבוה לנמוך.״</p>
+            <p style="margin:10px 0 0;color:#717a90;font-size:14.5px;line-height:1.6;">יש בה הקשר, תובנה שמחפשים, פעולה ושלב הבא. במקום למיין, לסנן ולבנות טבלת ציר בעצמכם, כותבים כמה משפטים.</p>
           </div>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;">
@@ -280,21 +285,17 @@
 
           <div style="margin-top:22px;background:linear-gradient(135deg,#1c2340,#2a2f5c);border-radius:18px;padding:22px 24px;color:#fff;">
             <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#aeb6e0;margin-bottom:8px;">הפרומפט שלכם</div>
-            <div id="pb_out" style="font-size:16px;line-height:1.8;white-space:pre-wrap;min-height:28px;color:#8f97bd;">מלאו את השדות כדי לבנות את הפרומפט…</div>
+            <div id="pb_out" style="font-size:16px;line-height:1.8;white-space:pre-wrap;min-height:28px;color:#8f97bd;">מלאו את השדות כדי לבנות את&nbsp;הפרומפט…</div>
             <button id="pb_copy" style="margin-top:16px;padding:10px 20px;border:none;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">העתקה</button>
           </div>
         </div>
 
-        <!-- prompt library from the demo -->
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">חוזרים על ההדגמה</span></div>
-        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 8px;line-height:1.2;">ההנחיות מהסדנה, מוכנות להעתקה</h3>
-        <p style="color:#717a90;margin:0 0 20px;font-size:16.5px;max-width:720px;">שלושה קובצי תרגול, ובכל אחד ההנחיות לפי הסדר: פעולה, ויזואליזציה, תובנה. פתחו קובץ משלכם עם נתונים דומים ונסו.</p>
+        <!-- prompt library by use type -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">ספריית הנחיות</span></div>
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 8px;line-height:1.2;">מה אפשר לבקש מ-<span dir="ltr">Copilot</span> באקסל</h3>
+        <p style="color:#717a90;margin:0 0 20px;font-size:16.5px;max-width:720px;">שמונה סוגי בקשות, ולכל אחד הנחיות לדוגמה. מחליפים את שמות העמודות והנושאים במה שיש בטבלה שלכם.</p>
         <div id="libTabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;"></div>
-        <div id="libPanel" class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:30px 32px;box-shadow:0 16px 44px -28px rgba(28,35,64,.4);margin-bottom:22px;"></div>
-        <div class="pad" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:#fff;border:1px dashed #c8cfeb;border-radius:22px;padding:20px 26px;margin-bottom:40px;">
-          <span style="flex:none;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-weight:700;font-size:13px;">שימו לב</span>
-          <span style="flex:1;min-width:240px;font-size:17px;color:#2a3350;font-weight:500;line-height:1.6;">נכון שאפשר היה לעשות את ההסתכלות הזאת גם לבד. אבל זה מקצר לנו תהליכים.</span>
-        </div>
+        <div id="libPanel" class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:30px 32px;box-shadow:0 16px 44px -28px rgba(28,35,64,.4);margin-bottom:40px;"></div>
 
         <div data-checklist="p1"></div>
       </div>
@@ -465,7 +466,7 @@
   $$('.word').forEach(w => w.addEventListener('click', () => {
     const d = WORDS[w.dataset.word];
     $$('.word').forEach(x => { const on = x === w; x.style.background = on ? WORDS[x.dataset.word].c : LIGHT[x.dataset.word]; x.style.color = on ? '#fff' : 'inherit'; });
-    wordOut.textContent = d.t; wordOut.style.boxShadow = 'inset -4px 0 0 ' + d.c;
+    wordOut.textContent = d.t; wordOut.style.boxShadow = 'inset -4px 0 0 ' + d.c; glue(wordOut);
   }));
 
   // accordion cards
@@ -483,56 +484,72 @@
   let pbText = '';
   const pbBuild = () => {
     pbText = pbFields.map(([id, lab]) => { const v = ($('#' + id).value || '').trim(); return v ? lab + ': ' + v : ''; }).filter(Boolean).join('\n');
-    pbOut.textContent = pbText || 'מלאו את השדות כדי לבנות את הפרומפט…';
+    pbOut.textContent = pbText || 'מלאו את השדות כדי לבנות את\u00A0הפרומפט…';
     pbOut.style.color = pbText ? '#e8ebfb' : '#8f97bd';
   };
   pbFields.forEach(([id]) => { const el = $('#' + id); el.value = store.get(id) || ''; el.addEventListener('input', () => { store.set(id, el.value); pbBuild(); }); });
   pbBuild();
   const pbc = $('#pb_copy'); pbc.addEventListener('click', () => copy(pbText, pbc));
 
-  // prompt library (demo files)
+  // prompt library by use type (generic, not tied to a specific practice file)
   const LIB = [
-    { key: 'committees', tab: 'ועדות המועצה', file: 'קובץ ״מליאת מועצה 2024–2029 — תרגול״, גיליון ״התפלגות מגדרית בוועדות המועצה״', groups: [
-      { k: 'פעולה', items: ['הוסף 2 עמודות שמתארות מה שיעור הגברים ומה שיעור הנשים בתוך כל ועדה, ועמודה נוספת שמציינת מה גודל כל ועדה מתוך סך החברים בכל הוועדות'] },
-      { k: 'ויזואליזציה', items: ['צור גרף פאי שמציג את גודל הוועדות, אבל אני רוצה שתחבר אותן לקבוצות: כל הוועדות בגודל עד 3% (ייקראו ועדות קטנות), כל הוועדות בין 3% ל-5% (ייקראו ועדות בינוניות), וכל הוועדות מעל 5% (ייקראו ועדות גדולות)'] },
-      { k: 'תובנה', items: ['קיבלתי הנחיה לצמצם את מספר הוועדות הכולל ב-10%. אילו ועדות היית ממליץ לי לצמצם, ולמה?'] },
-      { k: 'מוסיפים קריטריון', items: ['את מספר הוועדות הכולל אני צריך לצמצם ב-10%, לפי קריטריון של ועדות גדולות שנשלטות בידי גברים (הן יצומצמו ראשונות). כעת, אילו ועדות היית מציע לי לצמצם?'] },
-      { k: 'שאלה פתוחה', items: ['מה התובנות שלך על הטבלה הזאת?'] },
+    { key: 'action', tab: 'פעולה', title: 'פעולה על הנתונים', desc: 'Copilot משנה את הטבלה בשבילכם: מוסיף עמודה מחושבת, ממיין, מסנן, מסמן בצבע או מנקה. בלי לכתוב אף נוסחה.', items: [
+      'הוסף עמודה שמחשבת לכל שורה את אחוז השינוי בין השנה הקודמת לשנה הנוכחית.',
+      'הוסף עמודה שמציינת לכל שורה מה החלק שלה מתוך הסך הכולל, באחוזים.',
+      'סמן בצבע את כל השורות שבהן הסטטוס הוא ״פתוח״ כבר יותר מ-30 יום.',
+      'נקה את הטבלה: מחק שורות כפולות, ואחד ערכים שכתובים בצורות שונות אבל מתכוונים לאותו דבר.',
     ] },
-    { key: 'residents', tab: 'מרשם אוכלוסין', file: 'קובץ ״מרשם אוכלוסין״, גיליונות ״התפלגות גילאים״ ו״רשימת תושבים״', groups: [
-      { k: 'הפתיחה של הסדנה', items: ['הוסף טבלה שתסכם עבור כל יישוב את שיעור הקשישים (גיל 65 ומעלה)'] },
-      { k: 'פעולה', items: ['צור טבלה חדשה שמראה עבור כל יישוב מה שיעור התושבים שבו מתוך כלל התושבים'] },
-      { k: 'שאלה עסקית', note: 'משלוח מנות תמיכה לתושבים גרושים עם שלושה ילדים ומעלה: איזה יישוב הכי מורכב לוגיסטית, כלומר עם הכי הרבה רחובות שצריך לחלק בהם?', items: ['צור טבלה חדשה ובה הצג עבור כל יישוב כמה שמות רחוב שונים יש בו, אך ורק של תושבים במצב משפחתי ׳גרוש׳ או ׳גרושה׳ ועם לפחות 3 ילדים'] },
-      { k: 'ויזואליזציה', note: 'אם לא מתקבל גרף עמודות, אפשר לבקש במפורש את התוספת השנייה.', items: ['הצג את הטבלה החדשה שיצרת בגרף שיאפשר השוואה נוחה', 'הוסף data labels והפוך לגרף columns'] },
-      { k: 'תרגול נוסף', items: ['חשב לתוך טבלה חדשה, על בסיס טבלת התושבים, את ממוצע הגיל בכל יישוב, וציין אילו יישובים נחשבים צעירים במיוחד ואילו מבוגרים במיוחד'] },
-      { k: 'ניתוח כולל', items: ['בנה לי סיכום נרטיבי של טבלת התושבים: מה מאפיין את האוכלוסייה ביישובים הגדולים ביותר לעומת היישובים הקטנים ביותר, מבחינת גיל, מצב משפחתי וגודל משפחה'] },
-      { k: 'שאלות פתוחות', items: ['אילו הנחיות מעניינות אתה יכול לתת לי על טבלת התושבים?', 'אילו תובנות יש לך על טבלת התושבים?'] },
+    { key: 'analysis', tab: 'ניתוח', title: 'בקשת ניתוח', desc: 'שואלים שאלה עסקית ומקבלים תשובה: סיכום, השוואה, דירוג או טבלת ציר, בלי לבנות אותם בעצמכם.', items: [
+      'צור טבלה חדשה שמסכמת לכל קטגוריה את מספר השורות, את הסכום הכולל ואת הממוצע.',
+      'צור טבלת ציר שבה השורות הן המחלקות, העמודות הן הסטטוסים, והערכים הם מספר הרשומות.',
+      'מהם 10 הפריטים עם הערך הגבוה ביותר, ומה החלק שלהם מתוך הסך הכולל?',
     ] },
-    { key: 'crm', tab: 'פניות למוקד העירוני', file: 'טבלת היסטוריית הפניות למוקד: הודעות אוטומטיות, עדכוני סטטוס ודיווחים מהשטח', groups: [
-      { k: 'ניקוי רעשים ומיפוי פעילות', note: 'הטבלה מוצפת בהודעות אוטומטיות ובעדכוני סטטוס, וקשה לראות איפה העבודה האמיתית. מפרידים בין ״רעש״ לבין דיווח מהשטח, ואז רואים כמה מהדאטה הוא בעצם רעש של מערכת.', items: ['הוסף עמודה בשם ״סוג פעילות״. סווג את הטקסט בעמודת ״תוכן״ לאחת מ-3 קטגוריות בלבד:\n״הודעת מערכת״ (אם כתוב: נשלח מסרון, סקר, אוטומציה).\n״עדכון סטטוס״ (אם כתוב: הטיפול הסתיים, פניה נפתחה, עודכן).\n״דיווח ביצוע״ (כל טקסט אחר שמתאר פעולה אנושית, כמו: הגעתי למקום, טופל, בוצע, או תיאור הבעיה).', 'צור טבלת סיכום שמראה כמה שורות יש מכל ״סוג פעילות״. הצג זאת באחוזים.'] },
-      { k: 'תובנות והחלטות ניהוליות', note: 'עכשיו, כשיש סיווג, אפשר לשאול שאלות הרבה יותר חכמות על היעילות הארגונית.', items: ['הסתכל רק על השורות שסיווגת כ״הודעת מערכת״. איזו מחלקה שולחת הכי הרבה הודעות אוטומטיות לתושבים? הצג את עשר המחלקות עם הכי הרבה הודעות בגרף עמודות.', 'אני רוצה לתגמל את העובדים שעובדים קשה בשטח. סנן את הטבלה רק לשורות מסוג ״דיווח ביצוע״ (כלומר, עבודה אנושית אמיתית). מי הם 3 העובדים (עמודת ״מבצע״) שמופיעים הכי הרבה פעמים בקטגוריה הזו?', 'נתח את זמני הפניות (עמודת תאריך). באילו שעות ביום יש הכי הרבה ״דיווח ביצוע״ (פעילות שטח), ובאילו שעות יש בעיקר ״הודעות מערכת״?'] },
-      { k: 'ניתוח צולב: מפת החום', note: 'מצליבים סטטוסים עם מחלקות, כדי להבין במבט אחד מי ״סוגר עניינים״ ומי ״סוחב״ פניות פתוחות. אם הטבלה יוצאת עמוסה בעמודות, מאגדים יחד ערכים שהמשמעות שלהם זהה.', items: ['צור טבלת ציר (Pivot) שבה השורות הן ״מחלקה״ והעמודות הן ״סטטוס נוכחי״. הערכים בטבלה צריכים להציג את כמות הפניות.', 'אגד לעמודה אחת את כל העמודות שמתייחסות לפניות סגורות, כמו ״הטיפול הסתיים״, ״סגורה״ וכו׳'] },
-      { k: 'זיהוי ״פינג-פונג״ בירוקרטי', note: 'מאתרים בשניות את המקרים הבעייתיים ביותר: התושבים שטרטרו אותם הכי הרבה, או המקרים המורכבים שדורשים התערבות מנהל, בלי לעבור שורה-שורה.', items: ['קבץ את הנתונים לפי ״מס׳ פנייה״. לכל פנייה, ספור כמה שורות היסטוריה קיימות לה בטבלה. הצג לי רק את 20 הפניות עם מספר השורות הגבוה ביותר (כלומר, הפניות שעברו הכי הרבה גלגולים). לכל אחת מהן, הצג גם את שם ה״מחלקה״ ואת ה״סטטוס הנוכחי״.'] },
-      { k: 'ויזואליזציה להנהלה', note: 'רואים את ״הפער הדיגיטלי״: אילו מחלקות הצליחו להסיט את העומס לוואטסאפ, ואילו עדיין טובעות במענה טלפוני. כלי ניהולי להחליט איפה למקד את הטמעת החדשנות.', items: ['צור גרף עמודות מוערם (Stacked Bar Chart) עבור 5 המחלקות עם הכי הרבה פניות. בכל עמודה (מחלקה), הצג את החלוקה הפנימית לפי ״מקור הפנייה״. הוסף כותרת: ״מדד הדיגיטציה האגפי״.'] },
-      { k: 'סיכום מנהלים', items: ['כתוב סיכום מנהלים קצר ותכליתי שמנתח את הפעילות במוקד. התייחס לנקודות הבאות:\nבאילו מחלקות נראה שהצוותים האנושיים פעילים ביותר בדיווחים מהשטח?\nהאם קיימים דפוסים בולטים באופן הטיפול בפניות הדיגיטליות?', 'אילו שאלות נוספות היית מציע לשאול כדי לייעל את עבודת הפקחים בשטח, על בסיס הנתונים שיצרנו?'] },
+    { key: 'trend', tab: 'מגמה וקורלציה', desc: 'מחפשים שינוי לאורך זמן, או קשר בין שני משתנים. כדאי לבקש גם הסבר במילים פשוטות למה שרואים.', items: [
+      'איך השתנו הנתונים לאורך החודשים? יש עלייה, ירידה או עונתיות? הסבר במילים פשוטות.',
+      'האם יש קשר בין [עמודה א] לבין [עמודה ב]? הצג גרף פיזור, והסבר כמה הקשר חזק.',
+      'באילו ימים בשבוע ובאילו שעות ביום יש הכי הרבה פעילות?',
+    ] },
+    { key: 'viz', tab: 'ויזואליזציה', desc: 'אומרים מה רוצים להראות ולמי. Copilot בוחר סוג גרף, ואפשר לבקש שינויים עד שזה מדויק.', items: [
+      'הצג את הטבלה שיצרת בגרף שמאפשר השוואה נוחה, והוסף תוויות נתונים.',
+      'צור גרף עוגה, אבל אחד את כל הקטגוריות שקטנות מ-3% לפרוסה אחת בשם ״אחר״.',
+      'צור גרף עמודות מוערם ל-5 הקטגוריות הגדולות, ובכל עמודה הצג את החלוקה הפנימית לפי [עמודה].',
+    ] },
+    { key: 'classify', tab: 'סיווג טקסט', title: 'סיווג טקסט חופשי', desc: 'עמודה של טקסט חופשי, כמו הערות, תיאורים או משובים, הופכת לקטגוריות שאפשר לספור ולנתח.', items: [
+      'קרא את עמודת [ההערות] והצע לי 5 קטגוריות שמתארות אותה. אל תסווג עדיין, קודם אאשר את הקטגוריות.',
+      'הוסף עמודה בשם ״קטגוריה״, וסווג כל שורה בעמודת [התיאור] לאחת מהקטגוריות שאישרתי.',
+      'צור טבלה שמראה כמה שורות יש בכל קטגוריה, באחוזים.',
+    ] },
+    { key: 'anomaly', tab: 'חריגות', title: 'זיהוי חריגות', desc: 'מאתרים את המקרים שדורשים תשומת לב, בלי לעבור על הטבלה שורה אחרי שורה.', items: [
+      'אילו שורות חריגות בולטות בנתונים? סמן אותן, והסבר למה כל אחת חריגה.',
+      'קבץ את הנתונים לפי [מספר מזהה], ספור כמה שורות יש לכל אחד, והצג רק את 20 עם הכי הרבה שורות.',
+    ] },
+    { key: 'insight', tab: 'תובנה והמלצה', desc: 'השכבה העמוקה: לא רק מה יש בנתונים, אלא מה זה אומר ומה כדאי לעשות. מוסיפים את המטרה ואת הקריטריון שלכם.', items: [
+      'קיבלתי הנחיה לצמצם ב-10%. לפי הנתונים, מה היית ממליץ לצמצם, ולמה?',
+      'כתוב סיכום מנהלים קצר: מה בולט בנתונים, מה עובד, מה לא, ומה שלושת הצעדים שהיית ממליץ עליהם.',
+      'מה התובנות שלך על הטבלה הזאת?',
+    ] },
+    { key: 'questions', tab: 'שאלו אותי', title: 'שאלו אותי את השאלות הנכונות', desc: 'לא בטוחים מה לשאול? נותנים ל-Copilot להוביל: הוא מציע שאלות, או שואל אתכם לפני שהוא מתחיל.', items: [
+      'אילו שאלות עסקיות הנתונים בטבלה הזאת יכולים לענות עליהן? הצע לי 5.',
+      'לפני שאתה מנתח, שאל אותי 3 שאלות שיעזרו לך להבין מה אני מנסה להחליט. התחל לעבוד רק אחרי שאענה.',
+      'אילו שאלות נוספות היית מציע לשאול, על בסיס מה שיצרנו עד עכשיו?',
     ] },
   ];
   const libTabs = $('#libTabs'), libPanel = $('#libPanel');
   const renderLib = key => {
     const d = LIB.find(x => x.key === key) || LIB[0];
     $$('.tab', libTabs).forEach(t => t.classList.toggle('on', t.dataset.tab === d.key));
-    libPanel.innerHTML = `<div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin-bottom:6px;">קובץ התרגול</div>
-      <div style="font-size:16px;color:#2a3350;font-weight:600;margin-bottom:22px;">${esc(d.file)}</div>
-      <div style="display:flex;flex-direction:column;gap:22px;">${d.groups.map((g, i) => `
-        <div style="display:flex;gap:16px;align-items:flex-start;">
-          <div style="flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:15px;">${i + 1}</div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:20px;margin:3px 0 6px;">${esc(g.k)}</div>
-            ${g.note ? `<p style="margin:0 0 10px;color:#4a5468;font-size:15px;line-height:1.65;">${esc(g.note)}</p>` : ''}
-            <div style="display:flex;flex-direction:column;gap:8px;">${g.items.map(copyLine).join('')}</div>
-          </div>
-        </div>`).join('')}</div>`;
+    const n = LIB.indexOf(d) + 1;
+    libPanel.innerHTML = `<div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;">
+        <div style="flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:16px;">${n}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:24px;margin:2px 0 6px;">${esc(d.title || d.tab)}</div>
+          <p style="margin:0;color:#4a5468;font-size:15.5px;line-height:1.7;max-width:720px;">${esc(d.desc)}</p>
+        </div>
+      </div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin-bottom:10px;">הנחיות לדוגמה</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">${d.items.map(copyLine).join('')}</div>`;
     bindCopy(libPanel);
+    glue(libPanel);
     store.set('lib', d.key);
   };
   libTabs.innerHTML = LIB.map(d => `<button class="tab" data-tab="${d.key}">${esc(d.tab)}</button>`).join('');
@@ -542,13 +559,13 @@
   // Outlook steps
   const STEPS = [
     { t: 'סיכום מיילים ארוכים', d: 'אין צורך לקרוא שרשורים אינסופיים. פותחים את המייל, ובלחיצת כפתור Copilot מספק תקציר תמציתי של כל השיחה.' },
-    { t: 'ניסוח מענה מקצועי', d: 'לוחצים על הסמל של Copilot, ובצ׳אט, כשהמייל מצורף לשיחה, כותבים בקצרה מה רוצים. לא צריך לנסח בעצמכם: הוא מחפש את ההקשר ואת הפרטים, ומנסח סביבם מייל רהוט ומדויק.', p: ['נסח מענה, חזור על הבקשה לדוגמאות עבור הסדנה, הדגש את החשיבות וגם שזה דחוף, כדי שיהיה זמן להתכונן'] },
+    { t: 'ניסוח מענה מקצועי', d: 'לוחצים על הסמל של Copilot, ובצ׳אט, כשהמייל מצורף לשיחה, כותבים בקצרה מה רוצים. לא צריך לנסח בעצמכם: הוא מחפש את ההקשר ואת הפרטים, ומנסח סביבם מייל רהוט ומדויק.', p: ['נסח מענה שחוזר על הבקשה שלי, ומדגיש את החשיבות וגם שזה דחוף, כדי שיהיה זמן להתכונן'] },
     { t: 'הצעת תשובות', d: 'לוחצים ״השב לכולם״, ואז על סמל העיפרון של Copilot, וכותבים בחלונית מה המייל צריך לעשות. עוד דרך לענות מהר על דברים.', p: ['עזור לי לכתוב הודעת דואר אלקטרוני אל הנמענים, בבקשה לברר אילו כלים אומצו מאז ההכשרה'] },
-    { t: 'תשובות חכמות: עריכת הטיוטה', d: 'לוחצים על סמל העיפרון מעל התשובה ומזינים הנחיה לשינוי. אפשר גם לסמן קטע טקסט ולבקש להאריך אותו או לשנות את הטון (למשל לרשמי), ולעבור בחצים בין הטיוטות שהוצעו. ובלחיצה על ״התאמה אישית של טיוטות״ נותנים הנחיות כלליות לכל כתיבת המיילים, שיחולו בכל פעם שה-AI כותב בשבילכם.', p: ['שנה למייל שמברר האם חסרים להם עוד פרטים על אילו גרפים בדיוק אני מבקש', 'הוסף מילים של התלהבות מהמעורבות של המשתתפים במפגש הקודם, וציפייה לערך שייתן המפגש הבא בעבודה'] },
+    { t: 'תשובות חכמות: עריכת הטיוטה', d: 'לוחצים על סמל העיפרון מעל התשובה ומזינים הנחיה לשינוי. אפשר גם לסמן קטע טקסט ולבקש להאריך אותו או לשנות את הטון (למשל לרשמי), ולעבור בחצים בין הטיוטות שהוצעו. ובלחיצה על ״התאמה אישית של טיוטות״ נותנים הנחיות כלליות לכל כתיבת המיילים, שיחולו בכל פעם שה-AI כותב בשבילכם.', p: ['שנה למייל שמברר אם חסרים להם עוד פרטים על מה שביקשתי', 'הוסף מילים של התלהבות מהמעורבות של המשתתפים במפגש הקודם, וציפייה לערך שייתן המפגש הבא בעבודה'] },
     { t: 'זיהוי מיילים שדורשים מענה או פעולה', d: 'עוברים לאפליקציה של Copilot בצד, ומבקשים ממנו לאתר את מה שמחכה לכם. מתחת לתשובה אפשר ללחוץ על סמל המעטפה כדי לפתוח את המייל עצמו, ולראות את הפעולות ש-Copilot מציע.', p: ['זהה את כל המיילים שדורשים מענה, או שמכילים דברים שאני צריך לבצע, והגיעו אליי בשבוע האחרון', 'זהה את כל המיילים מ[שם השולח], וקבץ מכולם אם יש משהו שלא קיבל מענה, או משימה שנשארה פתוחה עבורי'] },
     { t: 'לעבור על כל ההיסטוריה', d: 'Copilot יכול לעבור על כל המיילים שלכם מהעבר, ללמוד מהם, ולנסח על בסיסם.', p: ['עבור על כל המיילים מ[שם השולח], למד במה הוא עוסק, ונסח אליו מייל שמציע לבנות יחד הכשרה חדשה בתחום שבו אתה מזהה שהוא מומחה'] },
-    { t: 'איתור קבצים במייל', d: 'כותבים בשורת החיפוש העליונה מה מחפשים, ובוחרים בחיפוש עם Copilot. אפשר גם לבקש ממנו את כל הקבצים מאדם מסוים, ועל התשובה לבקש סיכום של קובץ.', p: ['מצא מייל עם קובץ פניות למוקד העירוני שלנו', 'עבור על תיבת הדואר ותן לי את כל הקבצים ששלח אליי [שם השולח] ישירות במייל', 'סכם את הסילבוס'] },
-    { t: 'סיכום ואיחוד קבצים', d: 'באפליקציה הרגילה של Copilot בוחרים ״הוסף תוכן״, מצרפים קובץ ומבקשים סיכום. אפשר לאחד כמה קבצים לאחד, ועל הקובץ החדש לבקש סיכום של המטרות או של המשימות לביצוע. הנחיה שאוהבים שומרים, והיא מופיעה בחלק של ״ההנחיות שלי״.', p: ['סכם לי את הקובץ לצורך הצגה עבור לקוח שרוצה הסבר תמציתי על הסדנה', 'אחד את שני הקבצים לקובץ אחד: תחילה הקובץ של הפרטים הטכניים ואז הסילבוס. קרא לקובץ ״איחוד״ ושים אותו בתיקייה הראשית'] },
+    { t: 'איתור קבצים במייל', d: 'כותבים בשורת החיפוש העליונה מה מחפשים, ובוחרים בחיפוש עם Copilot. אפשר גם לבקש ממנו את כל הקבצים מאדם מסוים, ועל התשובה לבקש סיכום של קובץ.', p: ['מצא את המייל שבו קיבלתי את הקובץ על [נושא]', 'עבור על תיבת הדואר ותן לי את כל הקבצים ששלח אליי [שם השולח] ישירות במייל', 'סכם את הקובץ [שם הקובץ]'] },
+    { t: 'סיכום ואיחוד קבצים', d: 'באפליקציה הרגילה של Copilot בוחרים ״הוסף תוכן״, מצרפים קובץ ומבקשים סיכום. אפשר לאחד כמה קבצים לאחד, ועל הקובץ החדש לבקש סיכום של המטרות או של המשימות לביצוע. הנחיה שאוהבים שומרים, והיא מופיעה בחלק של ״ההנחיות שלי״.', p: ['סכם לי את הקובץ לצורך הצגה ללקוח שרוצה הסבר תמציתי', 'אחד את שני הקבצים לקובץ אחד: תחילה [הקובץ הראשון] ואז [הקובץ השני]. קרא לקובץ ״איחוד״ ושים אותו בתיקייה הראשית'] },
   ];
   const stepsEl = $('#steps');
   stepsEl.innerHTML = STEPS.map((s, i) => `
@@ -630,6 +647,41 @@
     });
     update();
   });
+
+  glue(document.body);
+
+  // no orphan word on a last line: glue the last two words of every text block
+  // (text-wrap:pretty alone does not catch every case, and not every browser has it)
+  function glue(root) {
+    const byBlock = new Map();
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      const n = tw.currentNode;
+      if (!n.nodeValue.trim()) continue;
+      let b = n.parentElement;
+      if (!b || b.closest('script,style,textarea,#pb_out')) continue;
+      while (b.parentElement && getComputedStyle(b).display === 'inline') b = b.parentElement;
+      if (!byBlock.has(b)) byBlock.set(b, []);
+      byBlock.get(b).push(n);
+    }
+    const isSpace = ch => ch === ' ' || ch === '\n' || ch === '\t';
+    byBlock.forEach(nodes => {
+      if (nodes.map(n => n.nodeValue).join('').trim().split(/\s+/).length < 3) return;
+      let seenWord = false;
+      for (let i = nodes.length - 1; i >= 0; i--) {
+        const n = nodes[i], v = n.nodeValue;
+        for (let j = v.length - 1; j >= 0; j--) {
+          const ch = v[j];
+          if (ch === ' ') { if (seenWord) return; continue; }
+          if (!isSpace(ch)) { seenWord = true; continue; }
+          if (!seenWord) continue;
+          let k = j; while (k > 0 && isSpace(v[k - 1])) k--;
+          n.nodeValue = v.slice(0, k) + ' ' + v.slice(j + 1);
+          return;
+        }
+      }
+    });
+  }
 })();
 </script>
 </body>
