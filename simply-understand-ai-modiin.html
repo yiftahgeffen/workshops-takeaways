@@ -16,13 +16,7 @@
   ::selection{background:#d7ddfb;}
   @keyframes floatOrb{0%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-25px) scale(1.08);}100%{transform:translate(0,0) scale(1);}}
   @keyframes caret{0%,100%{opacity:1;}50%{opacity:0;}}
-  /* glass top nav — 2 chapters */
-  #topnav{position:fixed;top:16px;left:0;right:0;z-index:9000;display:flex;justify-content:center;pointer-events:none;padding:0 12px;}
-  #topnav > div{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 34px -16px rgba(40,60,120,.35);}
-  .navbtn{cursor:pointer;border:none;font-family:'Assistant',sans-serif;font-size:14.5px;font-weight:600;padding:9px 18px;border-radius:999px;transition:all .25s ease;white-space:nowrap;color:#4a5468;background:transparent;display:inline-flex;align-items:center;gap:8px;}
-  .navbtn .nn{font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:13px;opacity:.65;}
-  .navbtn.on{color:#fff;background:linear-gradient(135deg,#4d63e6,#8b5cf0);box-shadow:0 8px 18px -8px rgba(77,99,230,.6);}
-  .navbtn.on .nn{opacity:.85;}
+  @media (max-width:999px){#toc{display:none!important;}}
   /* tabs */
   .tab{cursor:pointer;font-family:inherit;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px;border:1px solid #d9def0;background:#fff;color:#4a5468;transition:all .2s;}
   .tab.on{background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(77,99,230,.6);}
@@ -30,9 +24,6 @@
   .fld:focus{border-color:#8b5cf0!important;box-shadow:0 0 0 4px rgba(139,92,240,.12);}
   input::placeholder,textarea::placeholder{color:#9aa3ba;}
   .word{cursor:pointer;border-radius:10px;padding:0 6px;transition:all .25s;}
-  /* no single orphan word on the last line */
-  h1,h2,h3,h4{text-wrap:balance;}
-  p,li,div,span,label,button{text-wrap:pretty;}
   @media (max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
   @media (max-width:760px){
     .g2,.g3{grid-template-columns:1fr!important;}
@@ -41,7 +32,6 @@
     .watermark{font-size:118px!important;}
     .bigNum{font-size:38px!important;}
     .pad{padding:24px!important;}
-    .navbtn{padding:8px 13px;font-size:14px;}
     .stack{flex-direction:column!important;align-items:stretch!important;}
     .arrowRot{transform:rotate(-90deg);}
   }
@@ -54,13 +44,8 @@
 
   <div style="position:fixed;top:0;right:0;left:0;height:4px;z-index:10000;"><div id="prog" style="height:100%;width:0%;background:linear-gradient(90deg,#4d63e6,#8b5cf0);box-shadow:0 0 12px rgba(123,99,230,.5);"></div></div>
 
-  <nav id="topnav"><div>
-    <button class="navbtn" data-nav="ch1"><span class="nn">01</span>ניתוח נתונים</button>
-    <button class="navbtn" data-nav="ch2"><span class="nn">02</span>תקשורת עסקית</button>
-  </div></nav>
-
   <!-- HERO -->
-  <header style="position:relative;overflow:hidden;padding:120px 24px 70px;">
+  <header style="position:relative;overflow:hidden;padding:96px 24px 70px;">
     <div style="position:absolute;top:-120px;right:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(77,99,230,.22),transparent 65%);animation:floatOrb 14s ease-in-out infinite;pointer-events:none;"></div>
     <div style="position:absolute;bottom:-160px;left:-100px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.18),transparent 65%);animation:floatOrb 18s ease-in-out infinite reverse;pointer-events:none;"></div>
     <div style="position:relative;max-width:1060px;margin:0 auto;">
@@ -121,7 +106,9 @@
     </div>
   </header>
 
-  <main style="max-width:1108px;margin:0 auto;padding:0 24px 40px;">
+  <!-- BODY: main + sticky TOC column (references/page-craft.md, section 7) -->
+  <div style="max-width:1320px;margin:0 auto;padding:0 24px 40px;display:flex;gap:34px;align-items:flex-start;">
+  <main style="flex:1 1 auto;min-width:0;max-width:1060px;">
 
     <!-- ============ CH 01 — DATA ============ -->
     <section id="ch1" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
@@ -390,6 +377,12 @@
     </section>
   </main>
 
+  <nav id="toc" style="flex:0 0 210px;width:210px;position:sticky;top:80px;align-self:flex-start;order:-1;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.16em;color:#9aa3ba;margin-bottom:16px;padding-inline-start:14px;">תוכן הסדנה</div>
+    <ul id="toclist" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;"></ul>
+  </nav>
+  </div>
+
   <!-- FOOTER -->
   <footer style="position:relative;overflow:hidden;margin-top:20px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;padding:70px 24px 60px;">
     <div style="position:absolute;top:-120px;right:10%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.3),transparent 65%);animation:floatOrb 16s ease-in-out infinite;pointer-events:none;"></div>
@@ -425,18 +418,32 @@
   const emailAddr = ['yiftahgeffen', 'gmail.com'].join('@');
   $$('#heroEmail, #footEmail').forEach(a => { a.setAttribute('href', 'mailto:' + emailAddr); const s = a.querySelector('[data-email-text]'); if (s) s.textContent = emailAddr; });
 
-  // top nav + progress
-  const chapters = ['ch1', 'ch2'];
+  // TOC + progress
+  const chapters = [
+    { id: 'ch1', n: '01', t: 'ניתוח נתונים' },
+    { id: 'ch2', n: '02', t: 'תקשורת עסקית' },
+  ];
   const scrollToId = id => { const t = $('#' + id); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); };
-  $$('[data-nav]').forEach(b => b.addEventListener('click', () => scrollToId(b.dataset.nav)));
+  const toclist = $('#toclist');
+  if (toclist) {
+    toclist.innerHTML = chapters.map(c => `<li><a href="#${c.id}" data-toc="${c.id}" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:9px 14px;border-radius:12px;color:#717a90;font-weight:600;font-size:14px;transition:all .2s;"><span class="tocbar" style="width:3px;height:16px;border-radius:2px;background:#d8ddf0;transition:all .25s;flex:none;"></span><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:13px;opacity:.7;min-width:16px;">${c.n}</span><span>${c.t}</span></a></li>`).join('');
+    $$('#toclist a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollToId(a.dataset.toc); }));
+  }
   $$('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollToId(a.dataset.jump); }));
+  const setActive = id => $$('#toclist a').forEach(a => {
+    const on = a.dataset.toc === id;
+    a.style.background = on ? 'rgba(77,99,230,.08)' : 'transparent';
+    a.style.color = on ? '#1c2340' : '#717a90';
+    const bar = a.querySelector('.tocbar');
+    if (bar) { bar.style.height = on ? '26px' : '16px'; bar.style.background = on ? 'linear-gradient(#4d63e6,#8b5cf0)' : '#d8ddf0'; bar.style.boxShadow = on ? '0 0 8px rgba(77,99,230,.5)' : 'none'; }
+  });
   const prog = $('#prog');
   const onScroll = () => {
     const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
     if (prog) prog.style.width = (max > 0 ? (h.scrollTop || window.scrollY) / max * 100 : 0) + '%';
-    let cur = null;
-    for (const id of chapters) { const el = $('#' + id); if (el && el.getBoundingClientRect().top <= 160) cur = id; }
-    $$('[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === cur));
+    let cur = chapters[0].id;
+    for (const c of chapters) { const el = $('#' + c.id); if (el && el.getBoundingClientRect().top <= 140) cur = c.id; }
+    setActive(cur);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -466,7 +473,7 @@
   $$('.word').forEach(w => w.addEventListener('click', () => {
     const d = WORDS[w.dataset.word];
     $$('.word').forEach(x => { const on = x === w; x.style.background = on ? WORDS[x.dataset.word].c : LIGHT[x.dataset.word]; x.style.color = on ? '#fff' : 'inherit'; });
-    wordOut.textContent = d.t; wordOut.style.boxShadow = 'inset -4px 0 0 ' + d.c; glue(wordOut);
+    wordOut.textContent = d.t; wordOut.style.boxShadow = 'inset -4px 0 0 ' + d.c;
   }));
 
   // accordion cards
@@ -549,7 +556,6 @@
       <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin-bottom:10px;">הנחיות לדוגמה</div>
       <div style="display:flex;flex-direction:column;gap:8px;">${d.items.map(copyLine).join('')}</div>`;
     bindCopy(libPanel);
-    glue(libPanel);
     store.set('lib', d.key);
   };
   libTabs.innerHTML = LIB.map(d => `<button class="tab" data-tab="${d.key}">${esc(d.tab)}</button>`).join('');
@@ -648,41 +654,101 @@
     update();
   });
 
-  glue(document.body);
-
-  // no orphan word on a last line: glue the last two words of every text block
-  // (text-wrap:pretty alone does not catch every case, and not every browser has it)
+})();
+</script>
+<!-- no-orphans: no single word alone on the last line (Yiftah, 3.12.2026). Injected by tools/add_no_orphans.py -->
+<style id="no-orphans-css">
+  h1,h2,h3,h4{text-wrap-style:balance;}
+  p,li,div,span,label,button,a{text-wrap-style:pretty;}
+</style>
+<script id="no-orphans-js">
+(function () {
+  // Glue the last two words of every text block (3+ words) with a no-break space.
+  // Skips code, editable areas and pre-wrap outputs, whose text may be copied as-is.
+  var SKIP = 'script,style,textarea,pre,code,[contenteditable],#pb_out';
+  function isSpace(c) { return c === ' ' || c === '\n' || c === '\t' || c === '\r'; }
+  function blockOf(el) {
+    while (el.parentElement && getComputedStyle(el).display === 'inline') el = el.parentElement;
+    return el;
+  }
   function glue(root) {
-    const byBlock = new Map();
-    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var byBlock = new Map();
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     while (tw.nextNode()) {
-      const n = tw.currentNode;
+      var n = tw.currentNode;
       if (!n.nodeValue.trim()) continue;
-      let b = n.parentElement;
-      if (!b || b.closest('script,style,textarea,#pb_out')) continue;
-      while (b.parentElement && getComputedStyle(b).display === 'inline') b = b.parentElement;
-      if (!byBlock.has(b)) byBlock.set(b, []);
-      byBlock.get(b).push(n);
+      var p = n.parentElement;
+      if (!p || p.closest(SKIP)) continue;
+      var b = blockOf(p);
+      // pre-wrap outputs may be copied from textContent or compared to a placeholder string;
+      // inside a [data-copy] button the copy comes from the attribute, so gluing is safe
+      if (/^(pre|break)/.test(getComputedStyle(b).whiteSpace) && !b.closest('[data-copy]')) continue;
+      var list = byBlock.get(b);
+      if (!list) { list = []; byBlock.set(b, list); }
+      list.push(n);
     }
-    const isSpace = ch => ch === ' ' || ch === '\n' || ch === '\t';
-    byBlock.forEach(nodes => {
-      if (nodes.map(n => n.nodeValue).join('').trim().split(/\s+/).length < 3) return;
-      let seenWord = false;
-      for (let i = nodes.length - 1; i >= 0; i--) {
-        const n = nodes[i], v = n.nodeValue;
-        for (let j = v.length - 1; j >= 0; j--) {
-          const ch = v[j];
-          if (ch === ' ') { if (seenWord) return; continue; }
-          if (!isSpace(ch)) { seenWord = true; continue; }
-          if (!seenWord) continue;
-          let k = j; while (k > 0 && isSpace(v[k - 1])) k--;
-          n.nodeValue = v.slice(0, k) + ' ' + v.slice(j + 1);
+    byBlock.forEach(function (nodes) {
+      var all = nodes.map(function (x) { return x.nodeValue; }).join('').trim();
+      if (all.split(/\s+/).length < 3) return;
+      // "ב-NotebookLM": no break after the hyphen of a Hebrew prefix in the last word
+      var last = nodes[nodes.length - 1], lv = last.nodeValue;
+      // "למה?״": no break before a closing quote mark at the very end (Chrome breaks after "?")
+      var fixed = lv.replace(/([א-ת])-(?!\u2060)(?=\S*\s*$)/, '$1-\u2060')
+                    .replace(/([^\s\u2060])([״׳"'”’]+\s*)$/, '$1\u2060$2');
+      if (fixed !== lv) last.nodeValue = fixed;
+      var seen = false;
+      for (var i = nodes.length - 1; i >= 0; i--) {
+        var t = nodes[i], v = t.nodeValue;
+        for (var j = v.length - 1; j >= 0; j--) {
+          var c = v[j];
+          if (c === '\u00A0') { if (seen) return; continue; }
+          if (!isSpace(c)) { seen = true; continue; }
+          if (!seen) continue;
+          var k = j;
+          while (k > 0 && isSpace(v[k - 1])) k--;
+          t.nodeValue = v.slice(0, k) + '\u00A0' + v.slice(j + 1);
           return;
         }
       }
     });
   }
+  // what gets copied keeps plain spaces: copy buttons that read textContent, and manual copy
+  var NB = /\u00A0/g, WJ = /\u2060/g;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    var write = navigator.clipboard.writeText.bind(navigator.clipboard);
+    try { navigator.clipboard.writeText = function (t) { return write(String(t).replace(NB, ' ').replace(WJ, '')); }; } catch (e) {}
+  }
+  document.addEventListener('copy', function (e) {
+    var el = e.target, txt;
+    if (el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT')) txt = el.value.slice(el.selectionStart, el.selectionEnd);
+    else txt = String(window.getSelection());
+    if (!txt || !/[\u00A0\u2060]/.test(txt) || !e.clipboardData) return;
+    e.clipboardData.setData('text/plain', txt.replace(NB, ' ').replace(WJ, ''));
+    e.preventDefault();
+  });
+  function all() { glue(document.body); }
+  all();
+  window.addEventListener('load', all);
+  // content that scripts render or re-render later (tabs, accordions, builders).
+  // Observes the whole document: a Claude Design bundle swaps in a new <html> after load.
+  var pending = new Set(), timer;
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      var t = m.target;
+      var el = t.nodeType === 9 ? document.body : t.nodeType === 1 ? t : t.parentElement;
+      if (el) pending.add(el);
+    });
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      pending.forEach(function (el) {
+        if (!el.isConnected) return;
+        if (el === document.documentElement || el === document.body) all(); else glue(blockOf(el));
+      });
+      pending.clear();
+    }, 80);
+  }).observe(document, { childList: true, subtree: true, characterData: true });
 })();
 </script>
+<!-- /no-orphans -->
 </body>
 </html>
