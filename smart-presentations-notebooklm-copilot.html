@@ -735,5 +735,99 @@
   });
 })();
 </script>
+<!-- no-orphans: no single word alone on the last line (Yiftah, 3.12.2026). Injected by tools/add_no_orphans.py -->
+<style id="no-orphans-css">
+  h1,h2,h3,h4{text-wrap-style:balance;}
+  p,li,div,span,label,button,a{text-wrap-style:pretty;}
+</style>
+<script id="no-orphans-js">
+(function () {
+  // Glue the last two words of every text block (3+ words) with a no-break space.
+  // Skips code, editable areas and pre-wrap outputs, whose text may be copied as-is.
+  var SKIP = 'script,style,textarea,pre,code,[contenteditable],#pb_out';
+  function isSpace(c) { return c === ' ' || c === '\n' || c === '\t' || c === '\r'; }
+  function blockOf(el) {
+    while (el.parentElement && getComputedStyle(el).display === 'inline') el = el.parentElement;
+    return el;
+  }
+  function glue(root) {
+    var byBlock = new Map();
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      var n = tw.currentNode;
+      if (!n.nodeValue.trim()) continue;
+      var p = n.parentElement;
+      if (!p || p.closest(SKIP)) continue;
+      var b = blockOf(p);
+      // pre-wrap outputs may be copied from textContent or compared to a placeholder string;
+      // inside a [data-copy] button the copy comes from the attribute, so gluing is safe
+      if (/^(pre|break)/.test(getComputedStyle(b).whiteSpace) && !b.closest('[data-copy]')) continue;
+      var list = byBlock.get(b);
+      if (!list) { list = []; byBlock.set(b, list); }
+      list.push(n);
+    }
+    byBlock.forEach(function (nodes) {
+      var all = nodes.map(function (x) { return x.nodeValue; }).join('').trim();
+      if (all.split(/\s+/).length < 3) return;
+      // "ב-NotebookLM": no break after the hyphen of a Hebrew prefix in the last word
+      var last = nodes[nodes.length - 1], lv = last.nodeValue;
+      // "למה?״": no break before a closing quote mark at the very end (Chrome breaks after "?")
+      var fixed = lv.replace(/([א-ת])-(?!\u2060)(?=\S*\s*$)/, '$1-\u2060')
+                    .replace(/([^\s\u2060])([״׳"'”’]+\s*)$/, '$1\u2060$2');
+      if (fixed !== lv) last.nodeValue = fixed;
+      var seen = false;
+      for (var i = nodes.length - 1; i >= 0; i--) {
+        var t = nodes[i], v = t.nodeValue;
+        for (var j = v.length - 1; j >= 0; j--) {
+          var c = v[j];
+          if (c === '\u00A0') { if (seen) return; continue; }
+          if (!isSpace(c)) { seen = true; continue; }
+          if (!seen) continue;
+          var k = j;
+          while (k > 0 && isSpace(v[k - 1])) k--;
+          t.nodeValue = v.slice(0, k) + '\u00A0' + v.slice(j + 1);
+          return;
+        }
+      }
+    });
+  }
+  // what gets copied keeps plain spaces: copy buttons that read textContent, and manual copy
+  var NB = /\u00A0/g, WJ = /\u2060/g;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    var write = navigator.clipboard.writeText.bind(navigator.clipboard);
+    try { navigator.clipboard.writeText = function (t) { return write(String(t).replace(NB, ' ').replace(WJ, '')); }; } catch (e) {}
+  }
+  document.addEventListener('copy', function (e) {
+    var el = e.target, txt;
+    if (el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT')) txt = el.value.slice(el.selectionStart, el.selectionEnd);
+    else txt = String(window.getSelection());
+    if (!txt || !/[\u00A0\u2060]/.test(txt) || !e.clipboardData) return;
+    e.clipboardData.setData('text/plain', txt.replace(NB, ' ').replace(WJ, ''));
+    e.preventDefault();
+  });
+  function all() { glue(document.body); }
+  all();
+  window.addEventListener('load', all);
+  // content that scripts render or re-render later (tabs, accordions, builders).
+  // Observes the whole document: a Claude Design bundle swaps in a new <html> after load.
+  var pending = new Set(), timer;
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      var t = m.target;
+      var el = t.nodeType === 9 ? document.body : t.nodeType === 1 ? t : t.parentElement;
+      if (el) pending.add(el);
+    });
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      pending.forEach(function (el) {
+        if (!el.isConnected) return;
+        if (el === document.documentElement || el === document.body) all(); else glue(blockOf(el));
+      });
+      pending.clear();
+    }, 80);
+  }).observe(document, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+<!-- /no-orphans -->
 </body>
 </html>
