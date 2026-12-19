@@ -36,38 +36,12 @@ body::-webkit-scrollbar-thumb { background: #cdd3e7; border-radius: 999px; borde
   transition: width .1s linear;
 }
 
-/* ===================== NAV ===================== */
-#mainnav {
-  position: fixed; top: 18px; left: 0; right: 0; z-index: 80;
-  display: flex; justify-content: center; pointer-events: none;
-}
-#mainnav > div {
-  pointer-events: auto;
-  display: flex; align-items: center; gap: 4px; padding: 6px;
-  border-radius: 999px;
-  background: rgba(255,255,255,.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255,255,255,.9);
-  box-shadow: 0 10px 34px -16px rgba(40,60,120,.35);
-}
-.nav-btn {
-  cursor: pointer; border: none;
-  font-family: 'Assistant', sans-serif;
-  font-size: 14.5px; font-weight: 600;
-  padding: 9px 17px; border-radius: 999px;
-  transition: all .25s ease; white-space: nowrap;
-  color: #4a5468; background: transparent; box-shadow: none;
-}
-.nav-btn.active {
-  color: #fff;
-  background: linear-gradient(135deg, #4d63e6, #8b5cf0);
-  box-shadow: 0 8px 18px -8px rgba(77,99,230,.6);
-}
+/* ===================== TOC (side column, see markup below) ===================== */
+@media (max-width: 999px) { #toc { display: none !important; } }
 
 /* ===================== HERO ===================== */
 header {
-  position: relative; padding: 150px 24px 90px; overflow: hidden;
+  position: relative; padding: 96px 24px 90px; overflow: hidden;
 }
 .orb1 {
   position: absolute; top: -120px; right: -80px;
@@ -150,7 +124,7 @@ h1 {
 .scroll-hint span { font-size: 18px; animation: hintPulse 2.2s ease-in-out infinite; }
 
 /* ===================== MAIN CONTENT ===================== */
-main { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+main { flex: 1 1 auto; min-width: 0; max-width: 1060px; }
 
 section { padding: 80px 0 30px; }
 
@@ -416,15 +390,6 @@ footer > .inner {
 <!-- Scroll progress bar -->
 <div id="pbar"><div id="pbar-fill"></div></div>
 
-<!-- Floating nav -->
-<nav id="mainnav">
-  <div>
-    <button class="nav-btn" id="nav-m1" onclick="navTo('m1')">ניתוח נתונים</button>
-    <button class="nav-btn" id="nav-m2" onclick="navTo('m2')">תקשורת עסקית</button>
-    <button class="nav-btn" id="nav-principles" onclick="navTo('principles')">עקרונות</button>
-  </div>
-</nav>
-
 <!-- ===================== HERO ===================== -->
 <header id="top">
   <div class="orb1"></div>
@@ -465,7 +430,8 @@ footer > .inner {
   </div>
 </header>
 
-<!-- ===================== MAIN ===================== -->
+<!-- ===================== MAIN + sticky TOC column ===================== -->
+<div style="max-width:1320px;margin:0 auto;padding:0 24px 40px;display:flex;gap:34px;align-items:flex-start;">
 <main>
 
   <!-- ===== MODULE 1 ===== -->
@@ -762,6 +728,12 @@ footer > .inner {
 
 </main>
 
+<nav id="toc" style="flex:0 0 210px;width:210px;position:sticky;top:80px;align-self:flex-start;order:-1;">
+  <div style="font-size:12px;font-weight:700;letter-spacing:.16em;color:#9aa3ba;margin-bottom:16px;padding-inline-start:14px;">תוכן הסדנה</div>
+  <ul id="toclist" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;"></ul>
+</nav>
+</div>
+
 <!-- ===================== FOOTER ===================== -->
 <footer>
   <div class="footer-orb"></div>
@@ -881,18 +853,40 @@ function buildPrompt() {
 function navTo(id) {
   var el = document.getElementById(id);
   if (!el) return;
-  var offset = id === 'top' ? 0 : 78;
+  var offset = id === 'top' ? 0 : 70;
   var y = el.getBoundingClientRect().top + window.scrollY - offset;
   window.scrollTo({ top: y, behavior: 'smooth' });
 }
 
-var navIds = ['m1','m2','principles'];
+/* Side TOC, same structure as every other page (page-craft, section 7) */
+var tocChapters = [
+  { id: 'm1',         n: '01', t: 'ניתוח נתונים' },
+  { id: 'm2',         n: '02', t: 'תקשורת עסקית' },
+  { id: 'principles', n: '03', t: 'עקרונות' }
+];
+var toclist = document.getElementById('toclist');
+if (toclist) {
+  toclist.innerHTML = tocChapters.map(function(c) {
+    return '<li><a href="#' + c.id + '" data-toc="' + c.id + '" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:9px 14px;border-radius:12px;color:#717a90;font-weight:600;font-size:14px;transition:all .2s;">' +
+      '<span class="tocbar" style="width:3px;height:16px;border-radius:2px;background:#d8ddf0;transition:all .25s;flex:none;"></span>' +
+      '<span style="font-family:Frank Ruhl Libre,serif;font-weight:800;font-size:13px;opacity:.7;min-width:16px;">' + c.n + '</span>' +
+      '<span>' + c.t + '</span></a></li>';
+  }).join('');
+  Array.prototype.forEach.call(toclist.querySelectorAll('a'), function(a) {
+    a.addEventListener('click', function(e) { e.preventDefault(); navTo(a.getAttribute('data-toc')); });
+  });
+}
 function updateNav(active) {
-  navIds.forEach(function(id) {
-    var btn = document.getElementById('nav-' + id);
-    if (!btn) return;
-    if (id === active) btn.classList.add('active');
-    else               btn.classList.remove('active');
+  Array.prototype.forEach.call(document.querySelectorAll('#toclist a'), function(a) {
+    var on = a.getAttribute('data-toc') === active;
+    a.style.background = on ? 'rgba(77,99,230,.08)' : 'transparent';
+    a.style.color = on ? '#1c2340' : '#717a90';
+    var bar = a.querySelector('.tocbar');
+    if (bar) {
+      bar.style.height = on ? '26px' : '16px';
+      bar.style.background = on ? 'linear-gradient(#4d63e6,#8b5cf0)' : '#d8ddf0';
+      bar.style.boxShadow = on ? '0 0 8px rgba(77,99,230,.5)' : 'none';
+    }
   });
 }
 
@@ -905,7 +899,7 @@ function onScroll() {
   if (fill) fill.style.width = (pct * 100) + '%';
 
   var sections = ['m1','m2','principles'];
-  var active = null;
+  var active = sections[0];
   sections.forEach(function(id) {
     var el = document.getElementById(id);
     if (el && el.getBoundingClientRect().top <= 140) active = id;
