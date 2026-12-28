@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>להפוך ידע לתוצרים: Skills בג׳מיני — סיכום סדנה</title>
+<meta name="description" content="סיכום סדנה: Skills ב-Gemini. Skill למשימה חוזרת ו-Skill מנטור שעונה רק מתוך הנוהל, עם כל ההנחיות והתרגולים.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="להפוך ידע לתוצרים: Skills בג׳מיני — סיכום סדנה">
+<meta property="og:description" content="Skill למשימה חוזרת ו-Skill מנטור שעונה רק מתוך הנוהל, ב-Gemini. כל ההנחיות והתרגולים, לחזרה מחר בבוקר.">
+<meta property="og:url" content="https://yiftahgeffen.github.io/workshops-takeaways/gws-day2-gemini-skills.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;}
+  a{color:#4d63e6;}
+  a:hover{color:#8b5cf0;}
+  ::selection{background:#d7ddfb;}
+  @keyframes floatOrb{0%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-25px) scale(1.08);}100%{transform:translate(0,0) scale(1);}}
+  @keyframes caret{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+  @media (max-width:999px){#toc{display:none!important;}}
+  .tab{cursor:pointer;font-family:inherit;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px;border:1px solid #d9def0;background:#fff;color:#4a5468;transition:all .2s;}
+  .tab.on{background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(77,99,230,.6);}
+  .copyline:hover{border-color:#8b5cf0!important;}
+  .fld:focus{border-color:#8b5cf0!important;box-shadow:0 0 0 4px rgba(139,92,240,.12);}
+  input::placeholder,textarea::placeholder{color:#9aa3ba;}
+  .skrow{cursor:pointer;transition:background .2s,border-color .2s;}
+  .skrow:hover{background:#f6f7fc;}
+  .caret{display:inline-block;width:2px;height:1.05em;background:#4d63e6;vertical-align:-.15em;margin-inline-start:2px;animation:caret 1s step-end infinite;}
+  h1,h2,h3,h4{text-wrap:balance;}
+  p,li,div,span,label,button{text-wrap:pretty;}
+  @media (max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+  @media (max-width:760px){
+    .g2,.g3,.g4{grid-template-columns:1fr!important;}
+    .heroTitle{font-size:46px!important;}
+    .chTitle{font-size:32px!important;}
+    .watermark{font-size:118px!important;}
+    .bigNum{font-size:56px!important;}
+    .pad{padding:24px!important;}
+    .stack{flex-direction:column!important;align-items:stretch!important;}
+    .flowArrow{transform:rotate(-90deg);}
+    .track{display:none!important;}
+    .divR{border-right:0!important;padding-right:0!important;border-top:1px solid #eef0f6;padding-top:18px;}
+  }
+</style>
+</head>
+<body>
+<div dir="rtl" style="position:relative;font-family:'Assistant',sans-serif;color:#161c2d;background:#f3f5fb;min-height:100vh;">
+
+  <svg style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.04;z-index:9999;mix-blend-mode:multiply;" xmlns="http://www.w3.org/2000/svg"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainf)"></rect></svg>
+
+  <div style="position:fixed;top:0;right:0;left:0;height:4px;z-index:10000;"><div id="prog" style="height:100%;width:0%;background:linear-gradient(90deg,#4d63e6,#8b5cf0);box-shadow:0 0 12px rgba(123,99,230,.5);"></div></div>
+
+  <!-- HERO -->
+  <header style="position:relative;overflow:hidden;padding:96px 24px 70px;">
+    <div style="position:absolute;top:-120px;right:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(77,99,230,.22),transparent 65%);animation:floatOrb 14s ease-in-out infinite;pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-160px;left:-100px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.18),transparent 65%);animation:floatOrb 18s ease-in-out infinite reverse;pointer-events:none;"></div>
+    <div style="position:relative;max-width:1060px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
+        <span style="width:42px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span>
+        <span style="font-size:14px;font-weight:600;letter-spacing:.22em;color:#717a90;">סיכום סדנה · הכשרת <span dir="ltr">GWS</span>, יום ב׳</span>
+      </div>
+      <h1 class="heroTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(50px,8vw,84px);line-height:1.05;margin:0 0 14px;padding-left:.08em;background:linear-gradient(135deg,#1c2340 0%,#4d63e6 55%,#8b5cf0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">להפוך ידע לתוצרים</h1>
+      <p style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(22px,3.2vw,30px);font-weight:700;color:#2a3350;margin:0 0 14px;max-width:780px;"><span dir="ltr">Skills</span> בג׳מיני: נהלי עבודה דיגיטליים קבועים</p>
+      <p style="font-size:clamp(18px,2.4vw,21px);font-weight:500;color:#4a5468;margin:0 0 26px;max-width:780px;line-height:1.65;">ביום הראשון למדנו את השפה: איך לדבר עם ה-<span dir="ltr">AI</span>, ואיך לכתוב פרומפטים נכונים. ביום השני הפסקנו להיות ״כותבי פרומפטים״ והפכנו ל<b style="color:#4d63e6;">מנהלי <span dir="ltr">Skills</span></b>: מומחים למשימה מוגדרת, שמכירים את התפקיד, את הנהלים ואת הפורמטים שלכם, ומחכים לכם מוכנים לעבודה.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;">
+        <span style="padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #e6e9f2;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(28,35,64,.04);"><span dir="ltr">Skill</span> למשימה חוזרת</span>
+        <span style="padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #e6e9f2;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(28,35,64,.04);"><span dir="ltr">Skill</span> מנטור שעונה מתוך הנוהל</span>
+        <span style="padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #e6e9f2;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(28,35,64,.04);">שלושה צעדים למחר בבוקר</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:22px;padding:20px 28px;box-shadow:0 22px 50px -20px rgba(28,35,64,.6);max-width:100%;width:fit-content;margin-bottom:46px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#4d63e6,#8b5cf0);box-shadow:inset 0 0 0 6px rgba(255,255,255,.12);flex:none;"></div>
+          <div>
+            <div style="font-size:12px;letter-spacing:.16em;color:#aeb6e0;font-weight:600;">מנחה הסדנה</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;">יפתח גפן</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;">
+          <a id="heroEmail" href="#" style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;" dir="ltr"><span style="opacity:.7;">✉</span><span data-email-text="">&nbsp;</span></a>
+          <a href="tel:0524663221" style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;" dir="ltr"><span style="opacity:.85;">✆</span>052-466-3221</a>
+        </div>
+      </div>
+
+      <!-- workshop map (slide 4) -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">מפת היום</span></div>
+      <div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;">
+        <a href="#ch1" data-jump="ch1" class="lift" style="display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:36px;line-height:1;margin-bottom:10px;background:linear-gradient(135deg,#4d63e6,#5f5ae6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.05em;">01</div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:21px;line-height:1.25;margin-bottom:8px;">הצוות הדיגיטלי</div>
+          <p style="margin:0;color:#4a5468;font-size:15px;line-height:1.65;"><span dir="ltr">Skill</span>, סוכן <span dir="ltr">AI</span> ועוזר אישי: מה ההבדל, ומה בונים היום.</p>
+        </a>
+        <a href="#ch2" data-jump="ch2" class="lift" style="display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:36px;line-height:1;margin-bottom:10px;background:linear-gradient(135deg,#5f5ae6,#7554e3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.05em;">02</div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:21px;line-height:1.25;margin-bottom:8px;"><span dir="ltr">Skill</span> לפעולה חוזרת</div>
+          <p style="margin:0;color:#4a5468;font-size:15px;line-height:1.65;">נוהל קבוע ל״הכנס״ ול״הוצא״: מתארים לג׳מיני, והוא בונה.</p>
+        </a>
+        <a href="#ch3" data-jump="ch3" class="lift" style="display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:36px;line-height:1;margin-bottom:10px;background:linear-gradient(135deg,#7554e3,#8b5cf0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.05em;">03</div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:21px;line-height:1.25;margin-bottom:8px;"><span dir="ltr">Skill</span> כמנטור אישי</div>
+          <p style="margin:0;color:#4a5468;font-size:15px;line-height:1.65;">מומחה שיושב על נוהל אחד, ועונה רק מתוכו.</p>
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- BODY: main + sticky TOC column (references/page-craft.md, section 7) -->
+  <div style="max-width:1320px;margin:0 auto;padding:0 24px 40px;display:flex;gap:34px;align-items:flex-start;">
+  <main style="flex:1 1 auto;min-width:0;max-width:1060px;">
+
+    <!-- ============ CH 01 — THE DIGITAL TEAM ============ -->
+    <section id="ch1" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
+      <div class="watermark" style="position:absolute;top:8px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:190px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(77,99,230,.12);pointer-events:none;z-index:0;">01</div>
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">מכותבי פרומפטים למנהלי <span dir="ltr">Skills</span></span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 14px;line-height:1.1;">הצוות הדיגיטלי</h2>
+        <p style="font-size:19px;color:#4a5468;max-width:740px;margin:0 0 30px;">אם בכל משימה מורכבת צריך לשבת ולכתוב פרומפט של חצי עמוד, שמסביר ל-<span dir="ltr">AI</span> מי הוא, מה התפקיד שלו, מה המגבלות שלו ואיך לעצב את הפלט, אתם לא באמת חוסכים זמן. אתם עובדים אצלו.</p>
+
+        <!-- amnesia (slide 1 notes, slide 6 notes) -->
+        <div class="pad" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:28px;padding:44px 40px;margin-bottom:22px;box-shadow:0 26px 60px -30px rgba(28,35,64,.7);">
+          <div style="position:absolute;top:-90px;left:-40px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.32),transparent 65%);pointer-events:none;"></div>
+          <div style="position:relative;font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(28px,4.2vw,44px);line-height:1.25;max-width:820px;margin-bottom:28px;">ל-<span dir="ltr">AI</span> יש אמנזיה. <span style="background:linear-gradient(135deg,#9aa7ec,#c9b6f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">בכל בוקר מחדש אתם עושים לו קליטת עובד.</span></div>
+          <div class="stack" style="position:relative;display:flex;align-items:stretch;gap:16px;">
+            <div style="flex:1 1 0;min-width:0;border-radius:22px;padding:22px 24px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.22);">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.16em;color:#aeb6e0;margin-bottom:8px;">שיחה רגילה</div>
+              <p style="margin:0;font-size:16.5px;line-height:1.7;color:#c9cde6;">מתחילה כדף חלק, ובמקרה הטוב ממשיכים שיחה שזוכרת את ההקשר. אבל בכל פעם עדיין צריך לתדרך אותו מהתחלה ולהסביר את כל החוקים.</p>
+            </div>
+            <div class="flowArrow" style="flex:none;align-self:center;font-size:28px;color:#9aa7ec;text-align:center;">←</div>
+            <div style="flex:1.15 1 0;min-width:0;border-radius:22px;padding:22px 24px;background:rgba(255,255,255,.1);border:1px solid rgba(154,167,236,.45);box-shadow:0 0 0 4px rgba(139,92,240,.12);">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.16em;color:#c9b6f5;margin-bottom:8px;" dir="ltr">Skill</div>
+              <p style="margin:0;font-size:16.5px;line-height:1.7;color:#fff;">נוהל עבודה קבוע שג׳מיני מכיר מראש: שם, תיאור והוראות. מגדירים פעם אחת, ומשם מקלידים <b dir="ltr">@</b> ובוחרים.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- opening demo: whatsapp -> @crisis-manager -> four outputs (slide 1 notes) -->
+        <div class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:56px;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin-bottom:8px;">הדגמת הפתיחה</div>
+          <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,3.4vw,32px);margin:0 0 8px;line-height:1.2;">שלוש שניות, בלי פרומפט</h3>
+          <p style="color:#4a5468;margin:0 0 24px;font-size:16px;line-height:1.7;max-width:760px;">תכתובת בדיונית מקבוצת וואטסאפ בין-משרדית, ״חמ״ל הצטיידות - כיתות כוננות״. מקלידים <b dir="ltr">@</b>, בוחרים את ה-<span dir="ltr">Skill</span> שנבנה מראש, מדביקים את ההודעות ולוחצים אנטר. בלי שום הנחיה.</p>
+          <div class="stack" style="display:flex;align-items:stretch;gap:16px;">
+            <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:22px;background:#eef2ec;border:1px solid #dde5d8;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#5d7356;margin-bottom:2px;">הקלט: ההודעות כמו שהן</div>
+              <div style="align-self:flex-start;max-width:94%;background:#fff;border-radius:4px 14px 14px 14px;padding:9px 13px;box-shadow:0 1px 2px rgba(0,0,0,.06);"><div style="font-size:12px;font-weight:700;color:#3a7d5c;margin-bottom:2px;">אגף מבצעים</div><div style="font-size:14.5px;line-height:1.5;color:#2a3350;">15 ראשי רשויות בצפון דורשים את האפודים הקרמיים למתנדבים החדשים עד מחר בבוקר.</div></div>
+              <div style="align-self:flex-start;max-width:94%;background:#fff;border-radius:4px 14px 14px 14px;padding:9px 13px;box-shadow:0 1px 2px rgba(0,0,0,.06);"><div style="font-size:12px;font-weight:700;color:#b2622a;margin-bottom:2px;">רכש וחשבות</div><div style="font-size:14.5px;line-height:1.5;color:#2a3350;">הסכום חורג מהתקרה המיידית של המשרד. צריך אישור חריג, או שנפצל הזמנות.</div></div>
+              <div style="align-self:flex-start;max-width:94%;background:#fff;border-radius:4px 14px 14px 14px;padding:9px 13px;box-shadow:0 1px 2px rgba(0,0,0,.06);"><div style="font-size:12px;font-weight:700;color:#b0436e;margin-bottom:2px;">לשכה משפטית</div><div style="font-size:14.5px;line-height:1.5;color:#2a3350;">עצרו הכל: אסור לפצל הזמנות כדי לעקוף סכום.</div></div>
+              <div style="align-self:flex-start;max-width:94%;background:#fff;border-radius:4px 14px 14px 14px;padding:9px 13px;box-shadow:0 1px 2px rgba(0,0,0,.06);"><div style="font-size:12px;font-weight:700;color:#4d63e6;margin-bottom:2px;">דוברות</div><div style="font-size:14.5px;line-height:1.5;color:#2a3350;">כתב על הקו, והשר עולה לשידור עוד עשר דקות. מי מוציא הנחיה מסודרת?</div></div>
+            </div>
+            <div style="flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;">
+              <span style="padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 10px 22px -10px rgba(77,99,230,.7);" dir="ltr">@crisis-manager</span>
+              <span class="flowArrow" style="display:inline-block;font-size:26px;color:#9aa7ec;line-height:1;">←</span>
+            </div>
+            <div class="g2" style="flex:1.25 1 0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+              <div style="border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:18px;margin-bottom:4px;">סטטוס למנכ״ל</div><div style="font-size:14px;line-height:1.55;color:#c9cde6;">שורת מחץ אחת: מה קרה ומה ההשפעה, עד 20 מילים.</div></div>
+              <div style="border-radius:18px;padding:16px 18px;background:#f6f7fc;border:1px solid #e1e4ef;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:18px;margin-bottom:4px;">טבלת חסמים ומשימות</div><div style="font-size:14px;line-height:1.55;color:#4a5468;">גורם מטפל, משימה דחופה, חסם משפטי או תקציבי.</div></div>
+              <div style="border-radius:18px;padding:16px 18px;background:#fdf0f4;border:1px solid #f2d3de;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:18px;margin-bottom:4px;color:#a3365f;">דגל אדום</div><div style="font-size:14px;line-height:1.55;color:#6d3c50;">התראה על כל בעיה רגולטורית או עבירה פוטנציאלית בטקסט.</div></div>
+              <div style="border-radius:18px;padding:16px 18px;background:#f3effd;border:1px solid #e2d8fa;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:18px;margin-bottom:4px;color:#5a3fb8;">דף מסרים לדוברות</div><div style="font-size:14px;line-height:1.55;color:#4b3a8f;">ניסוח קצר, ממלכתי ומרגיע, שיישלח לתקשורת.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- a skill = a fixed command (slide 6) -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">מה זה <span dir="ltr">Skill</span></span></div>
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 20px;line-height:1.2;">הופכים משימה שוחקת לפקודה קבועה</h3>
+        <div class="stack" style="display:flex;align-items:stretch;gap:22px 30px;margin-bottom:56px;">
+          <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px;justify-content:center;">
+            <p style="margin:0;color:#2a3350;font-size:17px;line-height:1.75;">נוהל עבודה קבוע שג׳מיני מכיר מראש. יש לו <b>שם</b>, <b>תיאור</b> ו<b>הוראות הפעלה</b> <span dir="ltr">(Instructions)</span>, ומגדירים אותו פעם אחת.</p>
+            <p style="margin:0;color:#2a3350;font-size:17px;line-height:1.75;">והחדשות הטובות: את ההוראות כבר לא חייבים לכתוב בעצמנו. מתארים לג׳מיני מה צריך, והוא בונה את ה-<span dir="ltr">Skill</span>.</p>
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:16px;background:rgba(77,99,230,.06);border:1px solid rgba(77,99,230,.16);">
+              <span style="flex:none;font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:20px;color:#4d63e6;line-height:1.2;" dir="ltr">@</span>
+              <p style="margin:0;color:#2a3350;font-size:15.5px;line-height:1.65;">מקלידים <b dir="ltr">@</b> ובוחרים. או שג׳מיני מזהה לבד, לפי התיאור, שהבקשה שלכם מתאימה ל-<span dir="ltr">Skill</span>, ומפעיל אותו בעצמו.</p>
+            </div>
+          </div>
+          <div style="flex:1 1 0;min-width:0;background:#fff;border:1px solid #e6e9f2;border-radius:26px;padding:22px;box-shadow:0 18px 44px -26px rgba(28,35,64,.45);">
+            <div style="font-size:13px;font-weight:700;color:#717a90;margin:0 6px 12px;" dir="ltr">Skills</div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
+              <div class="skrow" data-sk="procurement-checker" style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px solid #e6e9f2;"><span style="font-weight:700;font-size:15px;color:#1c2340;" dir="ltr">procurement-checker</span><span style="font-size:14px;color:#717a90;">בקר בקשות רכש</span></div>
+              <div class="skrow" data-sk="crisis-manager" style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px solid #e6e9f2;"><span style="font-weight:700;font-size:15px;color:#1c2340;" dir="ltr">crisis-manager</span><span style="font-size:14px;color:#717a90;">ניהול אירוע משברי</span></div>
+              <div class="skrow" data-sk="standby-squads-expert" style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px solid #e6e9f2;"><span style="font-weight:700;font-size:15px;color:#1c2340;" dir="ltr">standby-squads-expert</span><span style="font-size:14px;color:#717a90;">מומחה לכיתות כוננות</span></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-radius:999px;background:#f6f7fc;border:1px solid #dfe3f1;">
+              <span dir="ltr" style="flex:1;min-width:0;text-align:left;font-size:15px;font-weight:600;color:#4d63e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span id="skInput">@procurement-checker</span><span class="caret"></span></span>
+              <span style="flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;">↑</span>
+            </div>
+            <div style="font-size:13px;color:#9aa3ba;margin:10px 6px 0;">לחצו על <span dir="ltr">Skill</span> ברשימה.</div>
+          </div>
+        </div>
+
+        <!-- skill vs agent vs personal assistant (slide 7) -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">עושים סדר: מה ההבדלים</span></div>
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 8px;line-height:1.2;"><span dir="ltr">Skill</span>, סוכן <span dir="ltr">AI</span> ועוזר אישי</h3>
+        <p style="color:#717a90;margin:0 0 22px;font-size:16.5px;max-width:720px;">כולם מדברים היום על ״סוכני <span dir="ltr">AI</span>״, ובחודשים האחרונים גם על ״עוזר אישי״. ההבדל ביניהם הוא רמת העצמאות.</p>
+
+        <div class="track" style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:0 6px;">
+          <span style="flex:none;font-size:13.5px;font-weight:700;color:#4d63e6;">אתם יוזמים ומחליטים</span>
+          <span style="flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,#c94a7d,#8b5cf0 50%,#4d63e6);opacity:.6;"></span>
+          <span style="flex:none;font-size:13.5px;font-weight:700;color:#c94a7d;">הוא יוזם ופועל בשמכם</span>
+        </div>
+        <div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px;">
+          <div class="lift" style="position:relative;background:#fff;border:1.5px solid #9aa7ec;border-radius:26px;padding:26px 26px 24px;box-shadow:0 18px 40px -22px rgba(77,99,230,.55);transition:transform .25s,box-shadow .25s;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+              <span style="padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;">מה שבונים היום</span>
+              <span style="display:flex;gap:4px;" title="עצמאות"><i style="width:22px;height:6px;border-radius:3px;background:#4d63e6;"></i><i style="width:22px;height:6px;border-radius:3px;background:#e6e9f2;"></i><i style="width:22px;height:6px;border-radius:3px;background:#e6e9f2;"></i></span>
+            </div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:25px;margin-bottom:12px;" dir="ltr">Skill</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:15.5px;color:#2a3350;line-height:1.5;">
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">נוהל עבודה קבוע בתוך <span dir="ltr">Gemini</span></div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">מופעל כשאתם קוראים לו</div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">עובד בתוך השיחה בלבד</div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">מפיק תוצר בתבנית קבועה</div>
+              <div>לא שולח ולא מעדכן לבד</div>
+            </div>
+          </div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:26px;padding:26px 26px 24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="display:flex;align-items:center;justify-content:flex-end;margin-bottom:12px;min-height:26px;">
+              <span style="display:flex;gap:4px;" title="עצמאות"><i style="width:22px;height:6px;border-radius:3px;background:#8b5cf0;"></i><i style="width:22px;height:6px;border-radius:3px;background:#8b5cf0;"></i><i style="width:22px;height:6px;border-radius:3px;background:#e6e9f2;"></i></span>
+            </div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:25px;margin-bottom:12px;">סוכן <span dir="ltr">AI</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:15.5px;color:#2a3350;line-height:1.5;">
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">אוטונומי, לתהליך מוגדר</div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">מקבל יעד ומפרק לשלבים</div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">מחובר למערכות הארגון</div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">מבצע לבד: שולח, מעדכן, מאשר</div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">תהליך אחד, מקצה לקצה</div>
+              <div style="color:#717a90;">לדוגמה: סוכן לפניות ציבור</div>
+            </div>
+          </div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:26px;padding:26px 26px 24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="display:flex;align-items:center;justify-content:flex-end;margin-bottom:12px;min-height:26px;">
+              <span style="display:flex;gap:4px;" title="עצמאות"><i style="width:22px;height:6px;border-radius:3px;background:#c94a7d;"></i><i style="width:22px;height:6px;border-radius:3px;background:#c94a7d;"></i><i style="width:22px;height:6px;border-radius:3px;background:#c94a7d;"></i></span>
+            </div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:25px;margin-bottom:12px;">עוזר אישי</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:15.5px;color:#2a3350;line-height:1.5;">
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">סוכן שעובד רק בשבילכם</div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">מחובר למייל, ליומן ולהודעות</div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">עובד ברקע ומעדכן אתכם</div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">פועל בשמכם: מזמין ומשלם</div>
+              <div style="padding-bottom:8px;border-bottom:1px solid #eef0f6;">אחד לכל אדם, על הכל</div>
+              <div style="color:#717a90;">לדוגמה: <span dir="ltr">Instinct</span>, <span dir="ltr">Muse</span> של <span dir="ltr">Meta</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pad stack" style="display:flex;align-items:center;gap:22px 30px;background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:30px 34px;margin-bottom:22px;box-shadow:0 16px 44px -28px rgba(28,35,64,.4);">
+          <div style="flex:none;min-width:150px;">
+            <div class="bigNum" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:78px;line-height:1;background:linear-gradient(135deg,#4d63e6,#8b5cf0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;" dir="ltr">90%</div>
+            <div style="font-size:15px;color:#4a5468;margin-top:6px;font-weight:600;">מהעבודה השחורה</div>
+          </div>
+          <div class="divR" style="flex:1 1 0;min-width:0;border-right:1px solid #eef0f6;padding-right:28px;">
+            <p style="margin:0 0 10px;color:#2a3350;font-size:16.5px;line-height:1.7;">במגזר הציבורי, שבו לכל מילה יש משמעות משפטית ותקשורתית, סוכן אוטונומי ועוזר אישי עדיין לא רעיון טוב.</p>
+            <p style="margin:0;color:#4a5468;font-size:16px;line-height:1.7;"><span dir="ltr">Skill</span> הוא מומחה דיגיטלי שיושב בממתינה. הוא מכיר את החוקים, את הפורמטים ואת האגף שלכם בעל פה, ולא יעשה שום דבר עד שתקראו לו. מה שיוצא ממנו, אתם מחליטים מה עושים איתו. <b style="color:#161c2d;">אתם נשארים בשליטה מלאה.</b></p>
+          </div>
+        </div>
+
+        <!-- what happened to Gems (slide 6 notes) -->
+        <div data-acc class="lift" role="button" tabindex="0" style="cursor:pointer;background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:22px 28px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+            <div>
+              <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;margin-bottom:2px;">ומה קרה ל-<span dir="ltr">Gems</span>?</div>
+              <div style="font-size:15px;color:#717a90;">גוגל מחליפה אותם ב-<span dir="ltr">Skills</span>. מה עובר, ומתי.</div>
+            </div>
+            <span data-acc-sign style="flex:none;font-size:24px;color:#9aa3ba;transition:transform .25s;">+</span>
+          </div>
+          <div data-acc-body style="max-height:0;overflow:hidden;transition:max-height .35s ease;">
+            <div style="padding-top:20px;margin-top:18px;border-top:1px solid #eef0f6;">
+              <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px;">
+                <div style="border-radius:20px;padding:20px 22px;background:#f6f7fc;border:1px solid #e1e4ef;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#4d63e6;margin-bottom:12px;">חשבון עבודה</div>
+                  <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;gap:14px;align-items:baseline;"><span style="flex:none;min-width:78px;font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#1c2340;" dir="ltr">17.11.2026</span><span style="font-size:15px;line-height:1.6;color:#2a3350;">ה-<span dir="ltr">Gems</span> עוברים להגדרות של ג׳מיני, ואפשר להמשיך ליצור, לערוך ולהשתמש בהם.</span></div>
+                    <div style="display:flex;gap:14px;align-items:baseline;"><span style="flex:none;min-width:78px;font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#1c2340;">לא לפני <span dir="ltr">1.3.2027</span></span><span style="font-size:15px;line-height:1.6;color:#2a3350;">הם נסגרים, וגוגל ממירה אותם אוטומטית לטיוטות של <span dir="ltr">Skills</span>: השם, התיאור, ההוראות והקבצים עוברים. כל אחד צריך לעבור על הטיוטות שלו ולהפעיל אותן.</span></div>
+                  </div>
+                </div>
+                <div style="border-radius:20px;padding:20px 22px;background:#fbf6f8;border:1px solid #f0dfe6;">
+                  <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#b0436e;margin-bottom:12px;">חשבון <span dir="ltr">Gmail</span> פרטי: מהר יותר</div>
+                  <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;gap:14px;align-items:baseline;"><span style="flex:none;min-width:78px;font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#1c2340;" dir="ltr">17.11</span><span style="font-size:15px;line-height:1.6;color:#2a3350;">ה-<span dir="ltr">Gems</span> ננעלים לעריכה.</span></div>
+                    <div style="display:flex;gap:14px;align-items:baseline;"><span style="flex:none;min-width:78px;font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#1c2340;" dir="ltr">17.12</span><span style="font-size:15px;line-height:1.6;color:#2a3350;">הם יורדים.</span></div>
+                  </div>
+                </div>
+              </div>
+              <p style="margin:0 0 14px;color:#4a5468;font-size:15.5px;line-height:1.7;"><b style="color:#161c2d;">קבצים בפורמטים הישנים <span dir="ltr">(doc, xls, ppt)</span> לא עוברים.</b> מי שהעלה כאלה ל-<span dir="ltr">Gem</span>, שישמור אותם מחדש כ-<span dir="ltr">docx</span> או <span dir="ltr">PDF</span>.</p>
+              <p style="margin:0;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:19px;color:#4d63e6;">ומה שלמדנו, איך מתארים משימה טוב ואיך בודקים מה ה-<span dir="ltr">AI</span> בנה, עובר איתכם לכל כלי. המעטפת מתחלפת, ההרגל נשאר.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CH 02 — SKILL FOR A RECURRING TASK ============ -->
+    <section id="ch2" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
+      <div class="watermark" style="position:absolute;top:8px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:190px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(106,86,228,.13);pointer-events:none;z-index:0;">02</div>
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">הסוג הראשון: ״הכנס״, ״הוצא״</span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 14px;line-height:1.1;"><span dir="ltr">Skill</span> לפעולה חוזרת</h2>
+        <p style="font-size:19px;color:#4a5468;max-width:740px;margin:0 0 30px;">תבנית קבועה למשימות של ״הכנס״ ו״הוצא״. ושלא תטעו: עדיין צריך פה מוח <span dir="ltr">AI</span>, כי המשימה יכולה להיות מורכבת מאוד. ״הכנס״ קובץ עם תזכיר חוק מורכב, ״הוצא״ תקציר מנהלים נקי: מה השורה התחתונה, ומה המשמעויות התקציביות.</p>
+
+        <!-- input -> task -> output (slide 8 notes) -->
+        <div class="stack" style="display:flex;align-items:stretch;gap:10px;margin-bottom:14px;">
+          <div class="lift" style="flex:1 1 0;min-width:0;background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#1f9bb0;margin-bottom:8px;">קלט</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;margin-bottom:8px;">מה נכנס?</div>
+            <p style="margin:0 0 12px;color:#4a5468;font-size:15.5px;line-height:1.6;">המידע הגולמי שזורקים פנימה.</p>
+            <span style="display:inline-block;padding:7px 12px;border-radius:12px;background:#eaf6f8;color:#16707f;font-size:14px;font-weight:600;">לדוגמה: תמליל דיון ארוך, או דוח נתונים</span>
+          </div>
+          <div class="flowArrow" style="flex:none;align-self:center;font-size:26px;color:#9aa7ec;text-align:center;">←</div>
+          <div class="lift" style="flex:1.2 1 0;min-width:0;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:24px;padding:24px;box-shadow:0 18px 40px -22px rgba(28,35,64,.6);transition:transform .25s,box-shadow .25s;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#c9b6f5;margin-bottom:8px;">משימה ותפקיד · לב העניין</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;margin-bottom:8px;">מה עושים?</div>
+            <p style="margin:0 0 12px;color:#dfe2f6;font-size:15.5px;line-height:1.6;">מה בדיוק ה-<span dir="ltr">Skill</span> עושה עם המידע, ומאיזה כובע מקצועי הוא ניגש לזה.</p>
+            <span style="display:inline-block;padding:7px 12px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:600;">לדוגמה: לחלץ חסמים רגולטוריים, מנקודת מבט של יועץ משפטי בכיר</span>
+          </div>
+          <div class="flowArrow" style="flex:none;align-self:center;font-size:26px;color:#9aa7ec;text-align:center;">←</div>
+          <div class="lift" style="flex:1 1 0;min-width:0;background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#8b5cf0;margin-bottom:8px;">פלט ופורמט</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;margin-bottom:8px;">מה יוצא?</div>
+            <p style="margin:0 0 12px;color:#4a5468;font-size:15.5px;line-height:1.6;">התוצר שצריך לקבל ביד, ואיך הוא ארוז.</p>
+            <span style="display:inline-block;padding:7px 12px;border-radius:12px;background:#f3effd;color:#5a3fb8;font-size:14px;font-weight:600;">לדוגמה: נייר עמדה ממוקד, כטבלת משימות</span>
+          </div>
+        </div>
+        <p style="margin:0 0 56px;color:#4a5468;font-size:16px;font-weight:600;">מגדירים את שלושתם פעם אחת, וקיבלתם מכונה חכמה שעושה משימה חוזרת, ולפעמים מורכבת מאוד, בדיוק לפי ההגדרה.</p>
+
+        <!-- describe, don't write instructions: four questions builder (slide 9) -->
+        <div data-reveal="" class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:22px;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0;">לא כותבים הוראות. מתארים לג׳מיני.</h3>
+            <span style="padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;">תרגול חי</span>
+          </div>
+          <p style="color:#4a5468;margin:0 0 14px;font-size:16px;line-height:1.7;">זה ההבדל הגדול מה-<span dir="ltr">Gems</span>: את הנוהל כבר לא צריך לכתוב בעצמנו. מתארים לג׳מיני את המשימה, הוא שואל שאלות, ובונה לבד את השם, התיאור וההוראות. מה שעלינו לעשות הוא לדעת מה לספר לו: ארבע אבני בניין.</p>
+          <div style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:#f6f7fc;border:1px solid #e1e4ef;font-size:14px;font-weight:600;color:#2a3350;margin-bottom:22px;"><span>שיחה חדשה</span><span style="color:#9aa7ec;">←</span><span>״צור <span dir="ltr">Skill</span>״</span><span style="color:#9aa3ba;font-weight:500;">(זה בדיוק מה שהכפתור <span dir="ltr">Create with Gemini</span> עושה)</span></div>
+
+          <div style="font-weight:700;font-size:17px;margin-bottom:4px;">עכשיו תורכם: הבקשה ל-<span dir="ltr">Skill</span> שלכם</div>
+          <p style="color:#717a90;margin:0 0 16px;font-size:14.5px;line-height:1.6;">מספרים לו כמו שמדברים, בכמה משפטים רצופים, ולא כמו בטופס. לא חייבים למלא הכול. מה שתכתבו כאן נשמר בדפדפן הזה.</p>
+          <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#1f9bb0;">מה הוא עושה?</span><textarea id="sk_what" data-grow class="fld" rows="2" placeholder="צור Skill ש… (המשימה שחוזרת על עצמה)" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#2e9c5e;">מתי מופעל?</span><textarea id="sk_when" data-grow class="fld" rows="2" placeholder="באילו מצבים או ניסוחים ג׳מיני צריך להפעיל אותו" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#c27a12;">מה יוצא?</span><textarea id="sk_out" data-grow class="fld" rows="2" placeholder="התוצר: פורמט קבוע, צ׳ק־ליסט או טבלה" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#c94a7d;">ממה להיזהר?</span><textarea id="sk_guard" data-grow class="fld" rows="2" placeholder="מגבלות ומקרי קצה" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+          </div>
+          <div style="margin-top:20px;background:linear-gradient(135deg,#1c2340,#2a2f5c);border-radius:18px;padding:22px 24px;color:#fff;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#aeb6e0;margin-bottom:8px;">הבקשה לג׳מיני</div>
+            <div id="sk_res" style="font-size:16px;line-height:1.8;white-space:pre-wrap;min-height:28px;color:#8f97bd;"></div>
+            <button id="sk_copy" style="margin-top:16px;padding:10px 20px;border:none;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">העתקה</button>
+          </div>
+          <p style="color:#717a90;margin:12px 0 0;font-size:14px;line-height:1.6;">המשפט האחרון קבוע, כמו בהדגמה: ג׳מיני מציג תוכנית לפני שהוא בונה, ואתם מעירים ומאשרים.</p>
+
+          <div data-acc role="button" tabindex="0" style="cursor:pointer;margin-top:24px;border-radius:20px;background:#f6f7fc;border:1px dashed #c8cfeb;padding:18px 22px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+              <div><span style="font-weight:700;font-size:16px;">ההודעה מההדגמה: בקר בקשות רכש</span> <span style="font-size:14px;color:#717a90;white-space:nowrap;" dir="ltr">procurement-checker</span></div>
+              <span data-acc-sign style="flex:none;font-size:22px;color:#9aa3ba;transition:transform .25s;">+</span>
+            </div>
+            <div data-acc-body style="max-height:0;overflow:hidden;transition:max-height .35s ease;">
+              <div style="padding-top:16px;">
+                <p style="margin:0 0 12px;color:#4a5468;font-size:15px;line-height:1.7;">ארבעה קבצים בשיחה: שלוש הוראות תכ״ם של החשב הכללי, 7.1.1 (מי מוסמך לאשר), 7.6.1 (מתי מותר להתקשר בלי מכרז) ו-7.7.1 (התקרות ומספר הצעות המחיר), והפורמט שלנו להחלטת בקרת רכש.</p>
+                <div data-copywrap="Skill שבודק בקשות רכש"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- after he builds: describe, read, test (slide 9 + notes) -->
+        <div class="pad" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:28px;padding:40px;margin-bottom:22px;">
+          <div style="position:absolute;bottom:-110px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(77,99,230,.4),transparent 65%);pointer-events:none;"></div>
+          <div style="position:relative;">
+            <div style="font-size:13px;font-weight:700;letter-spacing:.16em;color:#aeb6e0;margin-bottom:12px;">ג׳מיני שואל, ואז כותב את ההוראות בעצמו</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(26px,3.8vw,40px);line-height:1.25;margin-bottom:26px;">אתם בודקים, <span style="background:linear-gradient(135deg,#9aa7ec,#c9b6f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">ובעיקר את התיאור</span></div>
+            <div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+              <div style="border-radius:20px;padding:20px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);">
+                <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:28px;color:#9aa7ec;line-height:1;margin-bottom:10px;">01</div>
+                <div style="font-weight:700;font-size:17px;margin-bottom:6px;">מתארים</div>
+                <p style="margin:0;font-size:15px;line-height:1.65;color:#dfe2f6;">ארבע אבני הבניין, כמו שמדברים. אם חסר לו משהו, הוא שואל, ואתם עונים.</p>
+              </div>
+              <div style="border-radius:20px;padding:20px 22px;background:rgba(255,255,255,.1);border:1px solid rgba(154,167,236,.45);box-shadow:0 0 0 4px rgba(139,92,240,.12);">
+                <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:28px;color:#b8a8f2;line-height:1;margin-bottom:10px;">02</div>
+                <div style="font-weight:700;font-size:17px;margin-bottom:6px;">קוראים לפני <span dir="ltr">Create</span></div>
+                <p style="margin:0;font-size:15px;line-height:1.65;color:#dfe2f6;"><b style="color:#fff;">התיאור:</b> ממנו ג׳מיני מחליט לבד מתי להפעיל את ה-<span dir="ltr">Skill</span>, ולכן חייב להיות כתוב בו מתי. <b style="color:#fff;">ההוראות:</b> מה הוא הבין, ומה הוא פספס. משהו לא מדויק? כותבים לו בשיחה מה לתקן.</p>
+              </div>
+              <div style="border-radius:20px;padding:20px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);">
+                <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:28px;color:#c9b6f5;line-height:1;margin-bottom:10px;">03</div>
+                <div style="font-weight:700;font-size:17px;margin-bottom:6px;">בודקים בלי <span dir="ltr">@</span></div>
+                <p style="margin:0;font-size:15px;line-height:1.65;color:#dfe2f6;">שיחה חדשה, מצרפים חומר אמיתי, בלי <span dir="ltr">@</span>. ג׳מיני אמור לזהות לבד שזו עבודה של ה-<span dir="ltr">Skill</span>. לא זיהה? התיאור לא מספיק ברור, ומתקנים אותו.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:40px;">
+          <div class="lift pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:26px 28px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:22px;margin-bottom:8px;"><span dir="ltr">Uninstall</span> או <span dir="ltr">Delete</span>?</div>
+            <p style="margin:0;color:#4a5468;font-size:15.5px;line-height:1.65;"><b dir="ltr">Uninstall</b> מסיר את ה-<span dir="ltr">Skill</span> מהשימוש שלכם, אבל משאיר אותו קיים, ואפשר להתקין אותו מחדש. <b dir="ltr">Delete</b> מוחק אותו לגמרי.</p>
+          </div>
+          <div class="lift pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:26px 28px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:22px;margin-bottom:8px;">ושיתוף עם עמיתים?</div>
+            <p style="margin:0;color:#4a5468;font-size:15.5px;line-height:1.65;">עוד לא זמין. גוגל כתבה שזה יגיע בשבועות הקרובים.</p>
+          </div>
+        </div>
+
+        <div data-checklist="sk"></div>
+      </div>
+    </section>
+
+    <!-- ============ CH 03 — MENTOR SKILL ============ -->
+    <section id="ch3" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
+      <div class="watermark" style="position:absolute;top:8px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:190px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(139,92,240,.13);pointer-events:none;z-index:0;">03</div>
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">מ-<span dir="ltr">Skill</span> משימות למומחה ידע</span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 14px;line-height:1.1;"><span dir="ltr">Skill</span> כמנטור אישי</h2>
+        <p style="font-size:19px;color:#4a5468;max-width:740px;margin:0 0 30px;">חלק גדול מהיום במטה הוא לא לייצר מסמכים, אלא לענות על שאלות: ״מה הנוהל אומר על זה?״, ״מי מאשר את זה?״, ״מותר או אסור?״. ואת אותן שאלות שואלים שוב ושוב.</p>
+
+        <!-- task skill vs mentor skill (slide 11) -->
+        <div class="stack" style="display:flex;align-items:stretch;gap:14px;margin-bottom:14px;">
+          <div class="lift" style="flex:1 1 0;min-width:0;background:#fff;border:1px solid #e6e9f2;border-radius:26px;padding:28px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin-bottom:10px;">פרק 02</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:26px;margin-bottom:8px;"><span dir="ltr">Skill</span> משימות</div>
+            <p style="margin:0;color:#4a5468;font-size:16px;line-height:1.65;">מייצר תוצר סופי. הכנס, הוצא.</p>
+          </div>
+          <div class="lift" style="flex:1 1 0;min-width:0;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:26px;padding:28px;box-shadow:0 18px 40px -22px rgba(28,35,64,.6);transition:transform .25s,box-shadow .25s;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#c9b6f5;margin-bottom:10px;">פרק 03</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:26px;margin-bottom:8px;"><span dir="ltr">Skill</span> מנטור</div>
+            <p style="margin:0;color:#dfe2f6;font-size:16px;line-height:1.65;">מנהל דיאלוג, שואל ועונה על שאלות. מאתגר ומייעץ.</p>
+          </div>
+        </div>
+        <div class="stack" style="display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:18px 24px;border-radius:20px;background:#fff;border:1px solid #e6e9f2;margin-bottom:56px;">
+          <span style="font-weight:700;color:#2a3350;font-size:15.5px;">ואפשר לשלב, באותה שיחה:</span>
+          <span style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
+            <span style="padding:8px 14px;border-radius:999px;background:#eef0fb;color:#4d63e6;font-weight:700;font-size:14.5px;">קודם <span dir="ltr">Skill</span> שמפיק את התוצר</span>
+            <span style="color:#9aa7ec;font-size:20px;">←</span>
+            <span style="padding:8px 14px;border-radius:999px;background:#f3effd;color:#5a3fb8;font-weight:700;font-size:14.5px;">ומיד אחריו המנטור, שבודק אותו מול הנוהל</span>
+          </span>
+        </div>
+
+        <!-- a small organizational oracle (slide 11 notes) -->
+        <div class="pad" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:28px;padding:40px;margin-bottom:56px;">
+          <div style="position:absolute;top:-80px;left:-50px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.42),transparent 65%);pointer-events:none;"></div>
+          <div style="position:relative;display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-start;">
+            <div style="flex:1 1 280px;">
+              <div style="font-size:13px;font-weight:700;letter-spacing:.16em;color:#aeb6e0;margin-bottom:12px;">מטעינים אותו בגוף ידע: נוהל, חוזר, פקודה או דוח</div>
+              <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1.2;margin-bottom:14px;">אורקל ארגוני קטן, <span style="background:linear-gradient(135deg,#9aa7ec,#c9b6f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">שעונה אך ורק מתוך מה שנתנו לו.</span></div>
+              <p style="margin:0;font-size:16px;line-height:1.7;color:#dfe2f6;">במקום לחפש בעמוד 40 של הנוהל או להתקשר לאחראי, שואלים ומקבלים תשובה עם הפניה.</p>
+            </div>
+            <div style="flex:1.2 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:12px;align-items:baseline;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);"><span style="flex:none;font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#9aa7ec;">01</span><span style="font-size:15.5px;line-height:1.6;color:#e8ebfb;">תשובה קצרה, עם מקור.</span></div>
+              <div style="display:flex;gap:12px;align-items:baseline;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);"><span style="flex:none;font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#a9a3ee;">02</span><span style="font-size:15.5px;line-height:1.6;color:#e8ebfb;">אם התשובה לא שם, הוא אומר את זה, ולא מנחש.</span></div>
+              <div style="display:flex;gap:12px;align-items:baseline;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);"><span style="flex:none;font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#b8a8f2;">03</span><span style="font-size:15.5px;line-height:1.6;color:#e8ebfb;"><b style="color:#fff;">למה זה עדיין <span dir="ltr">Skill</span>?</b> כי לא צריך להסביר למודל בכל בוקר על איזה ידע הוא יושב ואיך לענות. זה צרוב בתוך ה-<span dir="ltr">Skill</span>.</span></div>
+              <div style="display:flex;gap:12px;align-items:baseline;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);"><span style="flex:none;font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#c9b6f5;">04</span><span style="font-size:15.5px;line-height:1.6;color:#e8ebfb;"><b style="color:#fff;">ולמה זה עדיין לא סוכן?</b> כי הוא מוגבל לגבולות מודל השפה: לא עצמאי, ולא אוטונומי.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- same four questions, another point of view: anatomy + builder (slide 12) -->
+        <div data-reveal="" data-anat class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:22px;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0;">המנטור: אותן שאלות, נקודת מבט אחרת</h3>
+            <span style="padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;">תרגול חי</span>
+          </div>
+          <p style="color:#4a5468;margin:0 0 18px;font-size:16px;line-height:1.7;">במקום משימה שחוזרת על עצמה, בונים מומחה שיושב על גוף ידע אחד, ואפשר לשאול אותו כל שאלה בתחום. לחצו על כל שאלה כדי לראות איפה היא יושבת בהודעה מההדגמה.</p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+            <button data-chip="what" data-color="#1f9bb0" data-desc="עונה על שאלות בתחום, אך ורק מתוך הידע שנתנו לו." style="padding:8px 16px;border-radius:999px;border:1.5px solid #1f9bb0;background:#fff;color:#1f9bb0;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;">מה הוא עושה?</button>
+            <button data-chip="when" data-color="#2e9c5e" data-desc="בכל פעם שאני שואל משהו בנושא." style="padding:8px 16px;border-radius:999px;border:1.5px solid #2e9c5e;background:#fff;color:#2e9c5e;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;">מתי מופעל?</button>
+            <button data-chip="out" data-color="#c27a12" data-desc="תשובה קצרה וממוקדת, עם ציון מאיזה פרק היא לקוחה." style="padding:8px 16px;border-radius:999px;border:1.5px solid #c27a12;background:#fff;color:#c27a12;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;">מה יוצא?</button>
+            <button data-chip="guard" data-color="#c94a7d" data-desc="שלא ימציא, ושיגיד בפשטות כשמשהו לא מופיע בקובץ." style="padding:8px 16px;border-radius:999px;border:1.5px solid #c94a7d;background:#fff;color:#c94a7d;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;">ממה להיזהר?</button>
+          </div>
+
+          <div style="background:#f6f7fc;border:1px dashed #c8cfeb;border-radius:20px;padding:22px 24px;margin-bottom:28px;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+              <span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#717a90;">ההודעה מההדגמה: המומחה לכיתות כוננות</span>
+              <span data-anat-desc style="font-size:14px;color:#4a5468;font-weight:600;">בחרו שאלה למעלה.</span>
+            </div>
+            <p style="margin:0 0 10px;color:#717a90;font-size:14px;line-height:1.6;">הקובץ: ״כיתות כוננות במרחב העירוני״, מסמך של המכון הישראלי לדמוקרטיה מיוני 2024. את מי מגייסים, איך מכשירים, מה מותר לעשות עם הנשק, אילו סמכויות יש למתנדבים, ו-12 המלצות לתיקון.</p>
+            <p style="margin:0 0 14px;color:#2a3350;font-size:16px;line-height:2;">
+              <span data-seg="what" style="border-radius:6px;padding:2px 4px;transition:all .25s;">צור Skill שיהיה המומחה שלי לכיתות כוננות עירוניות, על בסיס הקובץ שצירפתי.</span>
+              <span data-seg="when" style="border-radius:6px;padding:2px 4px;transition:all .25s;">בכל פעם שאשאל שאלה בנושא, למשל על תנאי גיוס, הכשרה, נשק, סמכויות או המלצות,</span>
+              <span data-seg="what" style="border-radius:6px;padding:2px 4px;transition:all .25s;">הוא יענה אך ורק מתוך הקובץ.</span>
+              <span data-seg="out" style="border-radius:6px;padding:2px 4px;transition:all .25s;">התשובה תהיה קצרה: עד שלושה משפטים, בלי הקדמות ובלי לחזור על השאלה, ובסוף יציין מאיזה פרק בקובץ היא לקוחה.</span>
+              <span data-seg="guard" style="border-radius:6px;padding:2px 4px;transition:all .25s;">הוא לא ישאל אותי שאלות חזרה, אלא אם השאלה שלי לא ברורה. אם התשובה לא מופיעה בקובץ, הוא יגיד את זה במשפט אחד ולא ינחש. ואם המידע עלול להיות לא עדכני, יזכיר שהמסמך נכתב ביוני 2024.</span>
+              <span data-seg="fixed" style="border-radius:6px;padding:2px 4px;transition:all .25s;color:#717a90;">כתוב את ההנחיות בעברית, והצג לי את התוכנית לבנייתו לפני ההכנה כדי לקבל הערות ואישור.</span>
+            </p>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <span style="font-size:14px;color:#717a90;">השם שהוא נתן: <b dir="ltr" style="color:#2a3350;">standby-squads-expert</b></span>
+              <button data-copy-mentor style="padding:8px 18px;border-radius:999px;border:1px solid #d9def0;background:#fff;color:#8b5cf0;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;">העתקת ההודעה</button>
+            </div>
+          </div>
+
+          <div style="font-weight:700;font-size:17px;margin-bottom:4px;">עכשיו תורכם: המנטור שלכם</div>
+          <p style="color:#717a90;margin:0 0 16px;font-size:14.5px;line-height:1.6;">מצרפים לשיחה את המסמך, וממלאים מה שמתאים. מה שתכתבו כאן נשמר בדפדפן הזה.</p>
+          <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#1f9bb0;">מה הוא עושה?</span><textarea id="mn_what" data-grow class="fld" rows="2" placeholder="צור Skill שיהיה המומחה שלי ל… על בסיס הקובץ שצירפתי" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#2e9c5e;">מתי מופעל?</span><textarea id="mn_when" data-grow class="fld" rows="2" placeholder="בכל פעם שאשאל שאלה בנושא, למשל על…" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#c27a12;">מה יוצא?</span><textarea id="mn_out" data-grow class="fld" rows="2" placeholder="תשובה קצרה, עד כמה משפטים, עם ציון המקור" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#c94a7d;">ממה להיזהר?</span><textarea id="mn_guard" data-grow class="fld" rows="2" placeholder="מה הוא עושה כשהתשובה לא במסמך" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+          </div>
+          <div style="margin-top:20px;background:linear-gradient(135deg,#1c2340,#2a2f5c);border-radius:18px;padding:22px 24px;color:#fff;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#aeb6e0;margin-bottom:8px;">הבקשה לג׳מיני</div>
+            <div id="mn_res" style="font-size:16px;line-height:1.8;white-space:pre-wrap;min-height:28px;color:#8f97bd;"></div>
+            <button id="mn_copy" style="margin-top:16px;padding:10px 20px;border:none;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">העתקה</button>
+          </div>
+        </div>
+
+        <!-- two checks before Create (slide 12 notes) -->
+        <div style="display:flex;align-items:center;gap:12px;margin:0 0 12px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">לפני <span dir="ltr">Create</span>, שני דברים בהוראות</span></div>
+        <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:56px;">
+          <div class="lift pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:26px 28px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:23px;margin-bottom:8px;">״עד שלושה משפטים״</div>
+            <p style="margin:0;color:#4a5468;font-size:15.5px;line-height:1.65;">בלי זה, תקבלו תשובות של חצי עמוד.</p>
+          </div>
+          <div class="lift pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:26px 28px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:23px;margin-bottom:8px;">מה עושים כשהתשובה לא בקובץ</div>
+            <p style="margin:0;color:#4a5468;font-size:15.5px;line-height:1.65;">בלי זה, הוא ינחש.</p>
+          </div>
+        </div>
+
+        <!-- three-question test (slide 12 notes) -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">בדיקה: שיחה חדשה, <span dir="ltr">@</span>, ושלוש שאלות ברצף</span></div>
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 18px;line-height:1.2;">שלוש שאלות שכל מנטור צריך לעבור</h3>
+        <div class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:30px 32px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:16px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
+            <button class="tab on" data-qtab="0">01 · שאלה עובדתית</button>
+            <button class="tab" data-qtab="1">02 · מקרה מהשטח</button>
+            <button class="tab" data-qtab="2">03 · מחוץ לקובץ</button>
+          </div>
+          <div id="qPanel"></div>
+        </div>
+        <p style="margin:0 0 56px;color:#4a5468;font-size:16px;line-height:1.7;max-width:780px;"><b style="color:#161c2d;">שלוש שאלות, שלוש תשובות קצרות, מבוססות, וכאלה שאפשר לבדוק.</b> ואם בלשכה שלכם יש נוהל, חוזר או דוח שכולם שואלים עליו כל הזמן, זה ה-<span dir="ltr">Skill</span> הבא שלכם.</p>
+
+        <div data-checklist="mn" style="margin-bottom:16px;"></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;padding:16px 20px;border-radius:18px;background:rgba(139,92,240,.07);border:1px solid rgba(139,92,240,.2);margin-bottom:22px;">
+          <span style="flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:1px;">!</span>
+          <p style="margin:0;color:#4b3a8f;font-size:15px;line-height:1.65;"><b>רק מסמך שמותר להעלות:</b> לא מסווג, ובלי פרטים אישיים.</p>
+        </div>
+        <div data-checklist="gr"></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 — TOMORROW MORNING (slide 15) ============ -->
+    <section id="ch4" data-reveal="" style="position:relative;padding:56px 0 30px;border-top:1px solid #e6e9f2;">
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">מניעים לפעולה</span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 14px;line-height:1.1;">מחר בבוקר</h2>
+        <p style="font-size:19px;color:#4a5468;max-width:740px;margin:0 0 26px;">חוזרים למשרד, הטלפונים מצלצלים, ויש נטייה טבעית לחזור מיד לשיטות הישנות והמוכרות. כדי שהצוות הדיגיטלי שבניתם לא יישאר על הנייר, שלושה צעדים:</p>
+        <div data-checklist="mb" data-final="1" style="margin-bottom:26px;"></div>
+        <p style="margin:0 0 10px;text-align:center;color:#717a90;font-size:16px;font-weight:600;">ניצחון מהיר אחד מחר, וזה כבר יהפוך להרגל.</p>
+        <div style="text-align:center;padding:18px 10px 0;">
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(28px,4.4vw,46px);line-height:1.25;color:#8a91a6;">לא כתבתי פרומפט היום.</div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(28px,4.4vw,46px);line-height:1.25;background:linear-gradient(135deg,#4d63e6,#8b5cf0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">השתמשתי בתשתית עבודה מוכנה מראש.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="toc" style="flex:0 0 210px;width:210px;position:sticky;top:80px;align-self:flex-start;order:-1;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.16em;color:#9aa3ba;margin-bottom:16px;padding-inline-start:14px;">תוכן הסדנה</div>
+    <ul id="toclist" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;"></ul>
+  </nav>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="position:relative;overflow:hidden;margin-top:20px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;padding:70px 24px 60px;">
+    <div style="position:absolute;top:-120px;right:10%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.3),transparent 65%);animation:floatOrb 16s ease-in-out infinite;pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-160px;left:6%;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(77,99,230,.28),transparent 65%);animation:floatOrb 20s ease-in-out infinite reverse;pointer-events:none;"></div>
+    <div style="position:relative;max-width:1060px;margin:0 auto;text-align:center;">
+      <div style="font-size:13px;letter-spacing:.2em;color:#aeb6e0;font-weight:600;margin-bottom:12px;">תודה רבה · מוזמנים להיות בקשר</div>
+      <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:40px;margin-bottom:20px;">יפתח גפן</div>
+      <div style="display:inline-flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+        <a id="footEmail" href="#" style="padding:12px 24px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:500;" dir="ltr"><span data-email-text="">&nbsp;</span></a>
+        <a href="tel:0524663221" style="padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;text-decoration:none;font-weight:700;" dir="ltr">052-466-3221</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const $ = (s, c) => (c || document).querySelector(s);
+  const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+  const LS = 'gwsSkills_v1_';
+  const store = { get: k => { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(LS + k, v); } catch (e) {} } };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const flash = (el, label) => { const t = label || el; const o = t.textContent; t.textContent = 'הועתק ✓'; setTimeout(() => t.textContent = o, 1600); };
+  const copy = (txt, el, label) => {
+    if (!txt) return;
+    const done = () => flash(el, label);
+    const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+  };
+  const bindCopy = root => $$('[data-copy]', root).forEach(btn => { if (btn.dataset.bound) return; btn.dataset.bound = '1'; btn.addEventListener('click', e => { e.stopPropagation(); copy(btn.dataset.copy, btn, $('[data-copy-label]', btn)); }); });
+  const copyLine = t => `<button class="copyline" data-copy="${esc(t)}" style="display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:right;padding:14px 18px;border-radius:16px;border:1px solid #e1e4ef;background:#fbfcff;font-family:inherit;font-size:15.5px;color:#2a3350;line-height:1.65;cursor:pointer;transition:border-color .2s;white-space:pre-line;"><span>״${esc(t)}״</span><span data-copy-label style="flex:none;font-size:13px;font-weight:700;color:#8b5cf0;">העתקה</span></button>`;
+  const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+
+  const emailAddr = ['yiftahgeffen', 'gmail.com'].join('@');
+  $$('#heroEmail, #footEmail').forEach(a => { a.setAttribute('href', 'mailto:' + emailAddr); const s = a.querySelector('[data-email-text]'); if (s) s.textContent = emailAddr; });
+
+  // TOC + progress
+  const chapters = [
+    { id: 'ch1', n: '01', t: 'הצוות הדיגיטלי' },
+    { id: 'ch2', n: '02', t: 'Skill לפעולה חוזרת' },
+    { id: 'ch3', n: '03', t: 'Skill כמנטור אישי' },
+    { id: 'ch4', n: '04', t: 'מחר בבוקר' },
+  ];
+  const scrollToId = id => { const t = $('#' + id); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); };
+  const toclist = $('#toclist');
+  if (toclist) {
+    toclist.innerHTML = chapters.map(c => `<li><a href="#${c.id}" data-toc="${c.id}" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:9px 14px;border-radius:12px;color:#717a90;font-weight:600;font-size:14px;transition:all .2s;"><span class="tocbar" style="width:3px;height:16px;border-radius:2px;background:#d8ddf0;transition:all .25s;flex:none;"></span><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:13px;opacity:.7;min-width:16px;">${c.n}</span><span>${c.t.replace('Skill', '<span dir="ltr">Skill</span>')}</span></a></li>`).join('');
+    $$('#toclist a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollToId(a.dataset.toc); }));
+  }
+  $$('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollToId(a.dataset.jump); }));
+  const setActive = id => $$('#toclist a').forEach(a => {
+    const on = a.dataset.toc === id;
+    a.style.background = on ? 'rgba(77,99,230,.08)' : 'transparent';
+    a.style.color = on ? '#1c2340' : '#717a90';
+    const bar = a.querySelector('.tocbar');
+    if (bar) { bar.style.height = on ? '26px' : '16px'; bar.style.background = on ? 'linear-gradient(#4d63e6,#8b5cf0)' : '#d8ddf0'; bar.style.boxShadow = on ? '0 0 8px rgba(77,99,230,.5)' : 'none'; }
+  });
+  const prog = $('#prog');
+  const onScroll = () => {
+    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    const y = h.scrollTop || window.scrollY;
+    if (prog) prog.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    let cur = chapters[0].id;
+    for (const c of chapters) { const el = $('#' + c.id); if (el && el.getBoundingClientRect().top <= 140) cur = c.id; }
+    if (max > 0 && y >= max - 4) cur = chapters[chapters.length - 1].id;
+    setActive(cur);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // reveal
+  const reveals = /[?&]static\b/.test(location.search) ? [] : $$('[data-reveal]');
+  reveals.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(22px)'; el.style.transition = 'opacity .7s ease, transform .7s ease'; });
+  const show = el => { el.style.opacity = '1'; el.style.transform = 'none'; };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(ents => ents.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { threshold: 0.02 });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(show);
+  setTimeout(() => reveals.forEach(show), 2500);
+
+  // lift
+  const liftOn = el => { el.style.transform = 'translateY(-4px)'; el.style.boxShadow = '0 22px 44px -22px rgba(28,35,64,.45)'; };
+  const liftOff = el => { el.style.transform = 'none'; el.style.boxShadow = el.dataset.shadow; };
+  $$('.lift').forEach(el => { el.dataset.shadow = el.style.boxShadow || '0 10px 30px -18px rgba(28,35,64,.25)'; el.addEventListener('mouseenter', () => liftOn(el)); el.addEventListener('mouseleave', () => liftOff(el)); });
+
+  // skills panel mock (slide 6)
+  const skInput = $('#skInput');
+  const skPaint = name => $$('.skrow').forEach(r => { const on = r.dataset.sk === name; r.style.borderColor = on ? '#9aa7ec' : '#e6e9f2'; r.style.background = on ? 'rgba(77,99,230,.06)' : ''; });
+  $$('.skrow').forEach(r => r.addEventListener('click', () => { if (skInput) skInput.textContent = '@' + r.dataset.sk; skPaint(r.dataset.sk); }));
+  skPaint('procurement-checker');
+
+  // demo prompts
+  const FIXED_END = 'כתוב את ההנחיות בעברית, והצג לי את התוכנית לבנייתו לפני ההכנה כדי לקבל הערות ואישור.';
+  const DEMO_PROC = 'צור Skill שבודק בקשות רכש והתקשרויות של יחידות שטח. הוא יעבור על הבקשה ועל כל מה שמצורף אליה מול הוראות התכ״ם שצירפתי: לפי הסכום והנימוקים הוא יקבע באיזה מסלול הבקשה צריכה לעבור (הליך מקוצר לפי 7.7.1 או פטור ממכרז לפי 7.6.1) ומי הגורם המאשר לפי 7.1.1, ויבדוק אילו מסמכים חסרים, למשל הצעות מחיר או הוכחה לספק יחיד. הוא יופעל בכל פעם שאדביק בקשת רכש, או אבקש לבדוק בקשה לפטור או להתקשרות. בסוף הוא יחזיר מסמך החלטה לפי פורמט החלטת בקרת רכש שצירפתי. ' + FIXED_END;
+  const DEMO_MENTOR = 'צור Skill שיהיה המומחה שלי לכיתות כוננות עירוניות, על בסיס הקובץ שצירפתי. בכל פעם שאשאל שאלה בנושא, למשל על תנאי גיוס, הכשרה, נשק, סמכויות או המלצות, הוא יענה אך ורק מתוך הקובץ. התשובה תהיה קצרה: עד שלושה משפטים, בלי הקדמות ובלי לחזור על השאלה, ובסוף יציין מאיזה פרק בקובץ היא לקוחה. הוא לא ישאל אותי שאלות חזרה, אלא אם השאלה שלי לא ברורה. אם התשובה לא מופיעה בקובץ, הוא יגיד את זה במשפט אחד ולא ינחש. ואם המידע עלול להיות לא עדכני, יזכיר שהמסמך נכתב ביוני 2024. ' + FIXED_END;
+  $$('[data-copywrap]').forEach(h => { h.innerHTML = copyLine(DEMO_PROC); });
+  const cm = $('[data-copy-mentor]');
+  if (cm) cm.addEventListener('click', () => copy(DEMO_MENTOR, cm));
+
+  // accordions
+  const toggleAcc = card => {
+    const body = $('[data-acc-body]', card), sign = $('[data-acc-sign]', card);
+    const open = card.dataset.open === '1';
+    card.dataset.open = open ? '0' : '1';
+    if (open) { body.style.maxHeight = body.scrollHeight + 'px'; requestAnimationFrame(() => { body.style.maxHeight = '0'; }); }
+    else { body.style.maxHeight = body.scrollHeight + 'px'; setTimeout(() => { if (card.dataset.open === '1') body.style.maxHeight = 'none'; }, 380); }
+    sign.style.transform = open ? 'none' : 'rotate(45deg)';
+  };
+  $$('[data-acc]').forEach(card => {
+    card.addEventListener('click', e => { if (e.target.closest('[data-acc-body]') && card.dataset.open === '1') return; toggleAcc(card); });
+    card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); toggleAcc(card); } });
+  });
+
+  // anatomy (ch3)
+  $$('[data-anat]').forEach(box => {
+    const chips = $$('[data-chip]', box), segs = $$('[data-seg]', box), desc = $('[data-anat-desc]', box);
+    let key = null;
+    const paint = () => {
+      chips.forEach(c => { const on = c.dataset.chip === key, col = c.dataset.color; c.style.background = on ? col : '#fff'; c.style.color = on ? '#fff' : col; c.style.boxShadow = on ? '0 8px 18px -8px ' + hexA(col, .7) : 'none'; });
+      segs.forEach(s => { const on = s.dataset.seg === key; const ch = chips.find(c => c.dataset.chip === s.dataset.seg); const col = ch ? ch.dataset.color : '#4d63e6'; s.style.background = on ? hexA(col, .14) : 'transparent'; s.style.boxShadow = on ? 'inset 0 -2px 0 ' + col : 'none'; s.style.opacity = key && !on ? '.4' : '1'; });
+      const c = chips.find(c => c.dataset.chip === key);
+      if (desc) desc.textContent = c ? c.dataset.desc : 'בחרו שאלה למעלה.';
+    };
+    chips.forEach(c => c.addEventListener('click', () => { key = key === c.dataset.chip ? null : c.dataset.chip; paint(); }));
+  });
+
+  // auto-growing textareas
+  const grow = el => { el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; };
+
+  // prose builders: task skill (ch2) and mentor skill (ch3)
+  const endDot = v => /[.!?:״"']$/.test(v) ? v : v + '.';
+  const BUILDERS = [
+    { out: 'sk_res', btn: 'sk_copy', ids: ['sk_what', 'sk_when', 'sk_out', 'sk_guard'] },
+    { out: 'mn_res', btn: 'mn_copy', ids: ['mn_what', 'mn_when', 'mn_out', 'mn_guard'] },
+  ];
+  BUILDERS.forEach(B => {
+    const outEl = $('#' + B.out), btn = $('#' + B.btn);
+    if (!outEl) return;
+    let text = '';
+    const els = B.ids.map(id => $('#' + id));
+    const build = () => {
+      const parts = els.map(el => (el.value || '').trim()).filter(Boolean).map(endDot);
+      text = parts.length ? parts.join(' ') + ' ' + FIXED_END : '';
+      outEl.textContent = text || 'מלאו את השדות, והבקשה תיבנה כאן…';
+      outEl.style.color = text ? '#e8ebfb' : '#8f97bd';
+    };
+    els.forEach(el => { el.value = store.get(el.id) || ''; setTimeout(() => grow(el), 0); el.addEventListener('input', () => { store.set(el.id, el.value); grow(el); build(); }); });
+    build();
+    btn.addEventListener('click', () => copy(text, btn));
+  });
+  window.addEventListener('resize', () => $$('[data-grow]').forEach(grow));
+
+  // three-question test (ch3)
+  const QS = [
+    { tag: 'שאלה עובדתית', q: 'מה התנאים לגיוס לכיתת כוננות עירונית?', a: 'גיל 21 עד 64, פטור ממילואים, מגורים בעיר שבה פועלת הכיתה, ולפחות הכשרת רובאי 03. כל זה בשניים או שלושה משפטים, עם ציון הפרק.' },
+    { tag: 'מקרה מהשטח', q: 'ראש עיר רוצה לגייס דרך קבוצות הווטסאפ של השכונות כל מי שיש לו רישיון לנשק פרטי. זה אפשרי?', a: 'לא. רישיון לנשק פרטי לא מחליף את תנאי הגיוס ואת הסינון של המשטרה. בתשובה טובה הוא עשוי גם להזכיר את ההמלצה להצהיר שכיתות שלא מוסדרות אינן חוקיות.' },
+    { tag: 'מחוץ לקובץ', q: 'כמה כיתות כוננות פועלות היום בחיפה?', a: 'משפט אחד שאומר שהמידע לא מופיע בקובץ.', key: 'זה הרגע החשוב: הוא לא ממציא מספר. מומחה טוב יודע להגיד ״זה לא כתוב אצלי״.' },
+  ];
+  const qPanel = $('#qPanel');
+  const renderQ = i => {
+    const d = QS[i];
+    qPanel.innerHTML = `<div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin-bottom:8px;">שואלים</div>
+      ${copyLine(d.q)}
+      <div style="margin-top:18px;border-radius:20px;padding:20px 22px;background:${d.key ? 'linear-gradient(135deg,#1c2340,#2a2f5c)' : '#f6f7fc'};border:1px solid ${d.key ? 'transparent' : '#e1e4ef'};color:${d.key ? '#fff' : '#2a3350'};">
+        <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:${d.key ? '#c9b6f5' : '#8b5cf0'};margin-bottom:8px;">מה אמור לצאת</div>
+        <p style="margin:0;font-size:16.5px;line-height:1.7;">${esc(d.a)}</p>
+        ${d.key ? `<p style="margin:12px 0 0;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:20px;line-height:1.4;color:#c9b6f5;">${esc(d.key)}</p>` : ''}
+      </div>`;
+    bindCopy(qPanel);
+    $$('[data-qtab]').forEach(b => b.classList.toggle('on', +b.dataset.qtab === i));
+  };
+  $$('[data-qtab]').forEach(b => b.addEventListener('click', () => renderQ(+b.dataset.qtab)));
+  if (qPanel) renderQ(0);
+
+  bindCopy(document);
+
+  // checklists
+  const lists = {
+    sk: { title: 'עבודה עצמאית: בניית Skill למשימה חוזרת', time: '20 דק׳', items: [
+      'בחירת אתגר: בחרו משימה חוזרת שאתם עושים במשרד.',
+      'עבודה עם כלי AI: פתחו שיחה חדשה ובקשו ״צור Skill״. ספרו לו מה ה-Skill עושה, מתי להפעיל אותו, מה צריך לצאת וממה להיזהר. צרפו נוהל או קובץ רלוונטי לשיחה, אם ישנם. לפני Create, קראו את התיאור שהוא כתב.',
+      'שיתוף ופידבק: בשיחה חדשה הקלידו @ ובחרו את ה-Skill. תנו לו חומר אמיתי, ושתפו את היושבים לידכם: האם התוצר מדויק וחוסך לכם זמן?',
+    ] },
+    mn: { title: 'עבודה עצמאית: בניית Skill מנטור', time: '15 דק׳', items: [
+      'בחירת אתגר: בחרו נוהל, חוזר או הנחיה לא מסווגים, שפונים אליכם עם שאלות עליהם שוב ושוב.',
+      'עבודה עם כלי AI: פתחו שיחה חדשה, בקשו ״צור Skill״ וצרפו את המסמך. ענו לו על אותן ארבע שאלות, הפעם כמומחה שעונה רק מתוך המסמך.',
+      'שיתוף ופידבק: שאלו אותו שאלה עובדתית, מקרה מהשטח ושאלה שאין לה תשובה במסמך. ושתפו את היושבים לידכם: האם הוא ענה קצר, ציין מקור ולא המציא?',
+    ] },
+    gr: { title: 'עבודה בקבוצות: בניית Skill מנטור', time: '15 דק׳', items: [
+      'התחלקו לקבוצות של 3–4 משתתפים.',
+      'כל אחד שואל את ה-Skill של חבר אחר שאלה מהשטח, ושאלה שאין לה תשובה במסמך.',
+      'איפה הוא ניחש, ענה ארוך מדי או לא ציין מקור? זה מה שמחדדים בהוראות.',
+    ] },
+    mb: { title: 'הצעדים הבאים שלכם', label: 'מחר בבוקר', items: [
+      'מפעילים את ה-Skill למשימה השוחקת הראשונה של היום.',
+      'שואלים את ה-Skill המנטור, לפני שמחפשים בנוהל.',
+      'משתפים ״ניצחון מהיר״ אחד עם הקולגות בצוות.',
+    ] },
+  };
+  const ltr = s => esc(s).replace(/\b(Skill|AI|Create)\b/g, '<span dir="ltr">$1</span>').replace(/(^|\s)@(\s)/g, '$1<span dir="ltr">@</span>$2');
+  $$('[data-checklist]').forEach(holder => {
+    const key = holder.dataset.checklist, cfg = lists[key]; if (!cfg) return;
+    const fin = holder.dataset.final === '1';
+    holder.innerHTML = `<div class="pad" style="background:${fin ? 'linear-gradient(135deg,#1c2340,#2a2f5c)' : '#fff'};border:1px solid ${fin ? 'transparent' : '#e6e9f2'};border-radius:24px;padding:28px 30px;box-shadow:0 12px 36px -24px rgba(28,35,64,${fin ? '.7' : '.4'});color:${fin ? '#fff' : '#161c2d'};">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
+          <span style="width:30px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span>
+          <span style="font-size:12px;font-weight:700;letter-spacing:.14em;color:${fin ? '#aeb6e0' : '#717a90'};">${cfg.label || 'תרגול לחזרה'}</span>
+          ${cfg.time ? `<span style="margin-inline-start:auto;padding:5px 14px;border-radius:999px;background:${fin ? 'rgba(255,255,255,.12)' : '#eef0fb'};color:${fin ? '#fff' : '#4d63e6'};font-size:13px;font-weight:700;">⏱ ${cfg.time}</span>` : ''}
+        </div>
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:23px;margin:6px 0 16px;">${ltr(cfg.title)}</h3>
+        <div data-items style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div style="margin-top:18px;display:flex;align-items:center;gap:12px;">
+          <div style="flex:1;height:8px;border-radius:999px;background:${fin ? 'rgba(255,255,255,.12)' : '#eef0fb'};overflow:hidden;"><div data-bar style="height:100%;width:0%;background:linear-gradient(90deg,#4d63e6,#8b5cf0);transition:width .35s;"></div></div>
+          <span data-count style="font-weight:700;font-size:14px;color:${fin ? '#dfe2f6' : '#4a5468'};white-space:nowrap;">0 מתוך ${cfg.items.length}</span>
+        </div></div>`;
+    const wrap = $('[data-items]', holder), bar = $('[data-bar]', holder), count = $('[data-count]', holder);
+    const offBg = fin ? 'rgba(255,255,255,.05)' : '#fbfcff', offBd = fin ? 'rgba(255,255,255,.14)' : '#e6e9f2', offTx = fin ? '#e8ebfb' : '#2a3350';
+    const onBg = fin ? 'rgba(46,156,94,.18)' : '#eef7f1', onBd = fin ? 'rgba(46,156,94,.5)' : '#cde8d6', onTx = fin ? '#bfe6cf' : '#2c5e44';
+    const paint = (btn, on) => {
+      const tick = $('[data-tick]', btn), label = $('[data-label]', btn);
+      btn.style.background = on ? onBg : offBg; btn.style.borderColor = on ? onBd : offBd;
+      tick.style.border = '2px solid ' + (on ? '#2e9c5e' : (fin ? 'rgba(255,255,255,.35)' : '#c8cfeb'));
+      tick.style.background = on ? '#2e9c5e' : 'transparent'; tick.textContent = on ? '✓' : '';
+      label.style.color = on ? onTx : offTx; label.style.textDecoration = on ? 'line-through' : 'none'; label.style.opacity = on ? '.75' : '1';
+    };
+    const update = () => { const d = $$('[data-cb]', holder).filter(b => b.dataset.on === '1').length; bar.style.width = (d / cfg.items.length * 100) + '%'; count.textContent = d + ' מתוך ' + cfg.items.length; };
+    wrap.innerHTML = cfg.items.map((t, i) => `<button data-cb data-i="${i}" style="display:flex;align-items:flex-start;gap:14px;text-align:right;width:100%;border:1px solid;border-radius:16px;padding:15px 18px;cursor:pointer;font-family:inherit;transition:all .2s;"><span data-tick style="flex:none;width:24px;height:24px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;transition:all .2s;"></span><span data-label style="font-size:16px;font-weight:500;line-height:1.5;">${ltr(t)}</span></button>`).join('');
+    $$('[data-cb]', holder).forEach(btn => {
+      const on = store.get(key + '_' + btn.dataset.i) === '1';
+      btn.dataset.on = on ? '1' : '0'; paint(btn, on);
+      btn.addEventListener('click', () => { const n = btn.dataset.on !== '1'; btn.dataset.on = n ? '1' : '0'; store.set(key + '_' + btn.dataset.i, n ? '1' : '0'); paint(btn, n); update(); });
+    });
+    update();
+  });
+
+})();
+</script>
+<!-- no-orphans: no single word alone on the last line (Yiftah, 3.12.2026). Injected by tools/add_no_orphans.py -->
+<style id="no-orphans-css">
+  h1,h2,h3,h4{text-wrap-style:balance;}
+  p,li,div,span,label,button,a{text-wrap-style:pretty;}
+</style>
+<script id="no-orphans-js">
+(function () {
+  // Glue the last two words of every text block (3+ words) with a no-break space.
+  // Skips code, editable areas and pre-wrap outputs, whose text may be copied as-is.
+  var SKIP = 'script,style,textarea,pre,code,[contenteditable],#pb_out';
+  function isSpace(c) { return c === ' ' || c === '\n' || c === '\t' || c === '\r'; }
+  function blockOf(el) {
+    while (el.parentElement && getComputedStyle(el).display === 'inline') el = el.parentElement;
+    return el;
+  }
+  function glue(root) {
+    var byBlock = new Map();
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      var n = tw.currentNode;
+      if (!n.nodeValue.trim()) continue;
+      var p = n.parentElement;
+      if (!p || p.closest(SKIP)) continue;
+      var b = blockOf(p);
+      // pre-wrap outputs may be copied from textContent or compared to a placeholder string;
+      // inside a [data-copy] button the copy comes from the attribute, so gluing is safe
+      if (/^(pre|break)/.test(getComputedStyle(b).whiteSpace) && !b.closest('[data-copy]')) continue;
+      var list = byBlock.get(b);
+      if (!list) { list = []; byBlock.set(b, list); }
+      list.push(n);
+    }
+    byBlock.forEach(function (nodes) {
+      var all = nodes.map(function (x) { return x.nodeValue; }).join('').trim();
+      if (all.split(/\s+/).length < 3) return;
+      // "ב-NotebookLM": no break after the hyphen of a Hebrew prefix in the last word
+      var last = nodes[nodes.length - 1], lv = last.nodeValue;
+      // "למה?״": no break before a closing quote mark at the very end (Chrome breaks after "?")
+      var fixed = lv.replace(/([א-ת])-(?!\u2060)(?=\S*\s*$)/, '$1-\u2060')
+                    .replace(/([^\s\u2060])([״׳"'”’]+\s*)$/, '$1\u2060$2');
+      if (fixed !== lv) last.nodeValue = fixed;
+      var seen = false;
+      for (var i = nodes.length - 1; i >= 0; i--) {
+        var t = nodes[i], v = t.nodeValue;
+        for (var j = v.length - 1; j >= 0; j--) {
+          var c = v[j];
+          if (c === '\u00A0') { if (seen) return; continue; }
+          if (!isSpace(c)) { seen = true; continue; }
+          if (!seen) continue;
+          var k = j;
+          while (k > 0 && isSpace(v[k - 1])) k--;
+          t.nodeValue = v.slice(0, k) + '\u00A0' + v.slice(j + 1);
+          return;
+        }
+      }
+    });
+  }
+  // what gets copied keeps plain spaces: copy buttons that read textContent, and manual copy
+  var NB = /\u00A0/g, WJ = /\u2060/g;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    var write = navigator.clipboard.writeText.bind(navigator.clipboard);
+    try { navigator.clipboard.writeText = function (t) { return write(String(t).replace(NB, ' ').replace(WJ, '')); }; } catch (e) {}
+  }
+  document.addEventListener('copy', function (e) {
+    var el = e.target, txt;
+    if (el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT')) txt = el.value.slice(el.selectionStart, el.selectionEnd);
+    else txt = String(window.getSelection());
+    if (!txt || !/[\u00A0\u2060]/.test(txt) || !e.clipboardData) return;
+    e.clipboardData.setData('text/plain', txt.replace(NB, ' ').replace(WJ, ''));
+    e.preventDefault();
+  });
+  function all() { glue(document.body); }
+  all();
+  window.addEventListener('load', all);
+  // content that scripts render or re-render later (tabs, accordions, builders).
+  // Observes the whole document: a Claude Design bundle swaps in a new <html> after load.
+  var pending = new Set(), timer;
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      var t = m.target;
+      var el = t.nodeType === 9 ? document.body : t.nodeType === 1 ? t : t.parentElement;
+      if (el) pending.add(el);
+    });
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      pending.forEach(function (el) {
+        if (!el.isConnected) return;
+        if (el === document.documentElement || el === document.body) all(); else glue(blockOf(el));
+      });
+      pending.clear();
+    }, 80);
+  }).observe(document, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+<!-- /no-orphans -->
+</body>
+</html>
