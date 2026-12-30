@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סטוריטלינג והצגת נתונים: סיפור בית הספר במספרים — סיכום סדנה</title>
+<meta name="description" content="סיכום סדנה: סטוריטלינג והצגת נתונים למנהלות בתי ספר. מסר, קהל, סיפור בחמש תחנות, גרף שמספר סיפור, ומצגת עם AI.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="סטוריטלינג והצגת נתונים: סיפור בית הספר במספרים — סיכום סדנה">
+<meta property="og:description" content="מסר, קהל, סיפור בחמש תחנות, גרף שמספר סיפור, ומצגת עם AI. כל הכלים מהסדנה, לחזרה לפני ההצגה הבאה.">
+<meta property="og:url" content="https://yiftahgeffen.github.io/workshops-takeaways/storytelling-data-school-principals.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;}
+  a{color:#4d63e6;}
+  a:hover{color:#8b5cf0;}
+  ::selection{background:#d7ddfb;}
+  @keyframes floatOrb{0%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-25px) scale(1.08);}100%{transform:translate(0,0) scale(1);}}
+  @media (max-width:999px){#toc{display:none!important;}}
+  .tab{cursor:pointer;font-family:inherit;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px;border:1px solid #d9def0;background:#fff;color:#4a5468;transition:all .2s;}
+  .tab.on{background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(77,99,230,.6);}
+  .copyline:hover{border-color:#8b5cf0!important;}
+  .fld:focus{border-color:#8b5cf0!important;box-shadow:0 0 0 4px rgba(139,92,240,.12);}
+  input::placeholder,textarea::placeholder{color:#9aa3ba;}
+  h1,h2,h3,h4{text-wrap:balance;}
+  p,li,div,span,label,button{text-wrap:pretty;}
+  .six{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px 2px;direction:ltr;font-family:'Assistant',sans-serif;}
+  .six span{display:flex;align-items:center;justify-content:center;height:34px;font-size:19px;color:#2a3350;transition:all .35s ease;}
+  .six[data-stage="1"] span.is6{font-weight:800;color:#1c2340;}
+  .six[data-stage="2"] span{color:#c3c9dc;}
+  .six[data-stage="2"] span.is6{color:#d1495b;font-weight:800;font-size:27px;}
+  .arcStep{transition:transform .25s,box-shadow .25s;}
+  @media (max-width:1100px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
+  @media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+  @media (max-width:760px){
+    .g2,.g3,.g4,.g5{grid-template-columns:1fr!important;}
+    .g4 > .br{grid-column:auto!important;}
+    .heroTitle{font-size:44px!important;}
+    .chTitle{font-size:32px!important;}
+    .watermark{font-size:118px!important;}
+    .bigNum{font-size:64px!important;}
+    .pad{padding:24px!important;}
+    .stack{flex-direction:column!important;align-items:stretch!important;}
+    .flowArrow{transform:rotate(-90deg);}
+    .track{display:none!important;}
+    .arc{flex-direction:column!important;}
+    .arc .arcStep{margin-top:0!important;}
+    .six span{height:26px;font-size:14px;}
+    .six[data-stage="2"] span.is6{font-size:19px;}
+    .chartBox{padding:18px 12px!important;}
+    .arc{align-items:stretch!important;}
+    .stack > .fw{width:auto!important;}
+    .vlab{display:none!important;}
+    .gw{display:none;}
+    .gt th,.gt td{padding:9px 3px!important;font-size:12px!important;}
+  }
+</style>
+</head>
+<body>
+<div dir="rtl" style="position:relative;font-family:'Assistant',sans-serif;color:#161c2d;background:#f3f5fb;min-height:100vh;">
+
+  <svg style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.04;z-index:9999;mix-blend-mode:multiply;" xmlns="http://www.w3.org/2000/svg"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainf)"></rect></svg>
+
+  <div style="position:fixed;top:0;right:0;left:0;height:4px;z-index:10000;"><div id="prog" style="height:100%;width:0%;background:linear-gradient(90deg,#4d63e6,#8b5cf0);box-shadow:0 0 12px rgba(123,99,230,.5);"></div></div>
+
+  <!-- HERO -->
+  <header style="position:relative;overflow:hidden;padding:96px 24px 70px;">
+    <div style="position:absolute;top:-120px;right:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(77,99,230,.22),transparent 65%);animation:floatOrb 14s ease-in-out infinite;pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-160px;left:-100px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.18),transparent 65%);animation:floatOrb 18s ease-in-out infinite reverse;pointer-events:none;"></div>
+    <div style="position:relative;max-width:1060px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
+        <span style="width:42px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span>
+        <span style="font-size:14px;font-weight:600;letter-spacing:.22em;color:#717a90;">סיכום סדנה · מנהלות בתי ספר</span>
+      </div>
+      <h1 class="heroTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(48px,7.4vw,80px);line-height:1.08;margin:0 0 14px;padding-left:.08em;background:linear-gradient(135deg,#1c2340 0%,#4d63e6 55%,#8b5cf0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">סטוריטלינג והצגת נתונים</h1>
+      <p style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(22px,3.2vw,30px);font-weight:700;color:#2a3350;margin:0 0 14px;max-width:780px;">סיפור בית הספר במספרים</p>
+      <p style="font-size:clamp(18px,2.4vw,21px);font-weight:500;color:#4a5468;margin:0 0 26px;max-width:780px;line-height:1.65;">למדנו שיטה שלוקחת כל רעיון, יוזמה, הצעה או בקשה, ואת הנתונים שמאחוריהם, והופכת אותם ל<b style="color:#4d63e6;">סיפור</b>. סיפור שמי שיושב מולכן, ברשות, באסיפת ההורים או בחדר המורים, יבין מה רציתן להגיד. ישתכנע. ויעשה משהו.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;">
+        <span style="padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #e6e9f2;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(28,35,64,.04);">משפט אחד שיזכרו</span>
+        <span style="padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #e6e9f2;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(28,35,64,.04);">סיפור בחמש תחנות</span>
+        <span style="padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #e6e9f2;font-weight:600;font-size:14px;box-shadow:0 2px 8px rgba(28,35,64,.04);">גרף ומצגת עם <span dir="ltr">AI</span></span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:22px;padding:20px 28px;box-shadow:0 22px 50px -20px rgba(28,35,64,.6);max-width:100%;width:fit-content;margin-bottom:46px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#4d63e6,#8b5cf0);box-shadow:inset 0 0 0 6px rgba(255,255,255,.12);flex:none;"></div>
+          <div>
+            <div style="font-size:12px;letter-spacing:.16em;color:#aeb6e0;font-weight:600;">מנחה הסדנה</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;">יפתח גפן</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;">
+          <a id="heroEmail" href="#" style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;" dir="ltr"><span style="opacity:.7;">✉</span><span data-email-text="">&nbsp;</span></a>
+          <a href="tel:0524663221" style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;" dir="ltr"><span style="opacity:.85;">✆</span>052-466-3221</a>
+        </div>
+      </div>
+
+      <!-- workshop map (slide 5) -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">חמש תחנות</span></div>
+      <div id="map" class="g5" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;"></div>
+    </div>
+  </header>
+
+
+  <!-- BODY: main + sticky TOC column (references/page-craft.md, section 7) -->
+  <div style="max-width:1320px;margin:0 auto;padding:0 24px 40px;display:flex;gap:34px;align-items:flex-start;">
+  <main style="flex:1 1 auto;min-width:0;max-width:1060px;">
+
+    <!-- ============ 00 — OPENING ============ -->
+    <section id="ch0" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">פתיחה</span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 26px;line-height:1.1;">הכל תלוי איך מספרים</h2>
+
+        <!-- Rita Pierson (slide 2) -->
+        <div class="pad stack" style="position:relative;overflow:hidden;display:flex;align-items:center;gap:28px 40px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:28px;padding:42px 40px;margin-bottom:22px;box-shadow:0 26px 60px -30px rgba(28,35,64,.7);">
+          <div style="position:absolute;top:-90px;left:-40px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.32),transparent 65%);pointer-events:none;"></div>
+          <div style="position:relative;flex:1.3 1 0;min-width:0;">
+            <div style="font-size:13px;font-weight:700;letter-spacing:.16em;color:#aeb6e0;margin-bottom:10px;">ריטה פירסון · כל ילד צריך גיבור · <span dir="ltr">TED, 2013</span></div>
+            <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#dfe2f6;">מורה ומחנכת 40 שנה, שעלתה לבמה כדי לשכנע אולם שלם שכל ילד צריך גיבור. היא יכלה לפתוח במדדים: כמה תלמידים, כמה אחוזים, כמה שיפור. והאולם היה מהנהן בנימוס ובודק וואטסאפים. במקום זה היא בחרה לספר על ילד אחד. מבחן אחד.</p>
+            <p style="margin:0;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:clamp(21px,2.6vw,25px);line-height:1.45;">וגם אצלה יש מספר. אותו מספר בדיוק יכול לשאוב מילד את החיים, או להגיד לו ״צדקת ב-2, אתה בדרך!״ <span style="background:linear-gradient(135deg,#9aa7ec,#c9b6f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">הכל תלוי איך מספרים אותו.</span></p>
+          </div>
+          <div style="position:relative;flex:1 1 0;min-width:0;display:flex;align-items:stretch;gap:12px;">
+            <div style="flex:1 1 0;border-radius:22px;padding:22px 18px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.22);text-align:center;">
+              <div class="bigNum" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:76px;line-height:1;color:#8a91b8;">18</div>
+              <div style="font-size:15px;color:#aeb6e0;margin-top:8px;font-weight:600;">טעויות</div>
+            </div>
+            <div style="flex:1 1 0;border-radius:22px;padding:22px 18px;background:rgba(255,255,255,.1);border:1px solid rgba(154,167,236,.45);box-shadow:0 0 0 4px rgba(139,92,240,.12);text-align:center;">
+              <div class="bigNum" dir="ltr" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:76px;line-height:1;background:linear-gradient(135deg,#9aa7ec,#c9b6f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">+2</div>
+              <div style="font-size:15px;color:#fff;margin-top:8px;font-weight:600;">צדקת ב-2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- the message from the authority (slide 4) -->
+        <div class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0;">הודעה חדשה מהרשות</h3>
+            <span style="padding:5px 14px;border-radius:999px;background:#eef0fb;color:#4d63e6;font-size:13px;font-weight:700;">⏱ 3 דקות</span>
+          </div>
+          <p style="color:#4a5468;margin:0 0 22px;font-size:16px;line-height:1.7;max-width:760px;">בדיוק נחתה לכן הודעה בוואטסאפ, ומצורפת לה טבלת הנוכחות של בית הספר לפי שכבות, בשתי התקופות האחרונות. בלי מחשב ובלי טלפון: רק הראש, הטבלה, ומה הייתן עונות.</p>
+          <div class="stack" style="display:flex;align-items:flex-start;gap:20px 26px;">
+            <div class="fw" style="flex:none;width:300px;max-width:100%;border-radius:22px;padding:18px;background:#eef2ec;border:1px solid #dde5d8;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#5d7356;margin-bottom:10px;">וואטסאפ</div>
+              <div style="background:#fff;border-radius:4px 14px 14px 14px;padding:11px 14px;box-shadow:0 1px 2px rgba(0,0,0,.06);">
+                <div style="font-size:12.5px;font-weight:700;color:#3a7d5c;margin-bottom:3px;">ראש מחלקת החינוך</div>
+                <div style="font-size:15.5px;line-height:1.55;color:#2a3350;">היי, ישיבת תקציב בעוד שעה. תשלחי לי 3 שורות: למה בית הספר צריך עוד שעות ייעוץ?</div>
+                <div style="font-size:11.5px;color:#9aa3ba;text-align:left;margin-top:4px;" dir="ltr">10:42</div>
+              </div>
+            </div>
+            <div style="flex:1 1 0;min-width:0;">
+              <div style="overflow-x:auto;border-radius:18px;border:1px solid #e6e9f2;">
+                <table id="gradeTable" class="gt" style="width:100%;border-collapse:collapse;font-size:15px;text-align:center;"></table>
+              </div>
+              <div style="font-size:13px;color:#9aa3ba;margin-top:8px;">הנתונים בדיוניים, להדגמה בלבד</div>
+            </div>
+          </div>
+          <div style="margin-top:24px;">
+            <label style="display:block;"><span style="display:block;font-weight:700;font-size:17px;margin-bottom:4px;">מה הייתן עונות? שלוש שורות</span><span style="display:block;color:#717a90;font-size:14.5px;margin-bottom:10px;">מה שתכתבו כאן נשמר בדפדפן הזה, ונחזור אליו בסוף הדף.</span><textarea id="open_reply" data-grow class="fld" rows="3" placeholder="התשובה שלכן לראש מחלקת החינוך…" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15.5px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+          </div>
+          <div class="stack" style="display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:16px;padding:14px 18px;border-radius:16px;background:#f6f7fc;border:1px solid #e1e4ef;">
+            <p style="margin:0;color:#4a5468;font-size:15px;line-height:1.65;">מה בדרך כלל עולה? או שמעבירים את הטבלה הלאה כמו שהיא (״מצורפים הנתונים, תודה״), או שכותבים בקשה חמה ומשכנעת בלי אף מספר.</p>
+            <a href="#reply" data-jump="reply" style="flex:none;font-weight:700;font-size:14.5px;text-decoration:none;">ומה כדאי לענות ←</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01 — THE MESSAGE ============ -->
+    <section id="ch1" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
+      <div class="watermark" style="position:absolute;top:8px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:190px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(77,99,230,.12);pointer-events:none;z-index:0;">01</div>
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">המסר</span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 14px;line-height:1.1;">מה אני רוצה שיזכרו?</h2>
+        <p style="font-size:19px;color:#4a5468;max-width:740px;margin:0 0 30px;">לפני שבוחרים גרף, לפני שבוחרים צבע, לפני שפותחים מצגת: שאלה אחת. לא כל מה שאני רוצה להגיד, אלא המשפט האחד שיזכרו שעתיים אחרי.</p>
+
+        <!-- one sentence (slide 7) -->
+        <div class="pad stack" style="display:flex;align-items:stretch;gap:22px 28px;background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;margin-bottom:22px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);">
+          <div style="flex:1.4 1 0;min-width:0;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin-bottom:8px;">משפט אחד, לפני שפותחים מצגת</div>
+            <label for="m_sentence" style="display:block;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:clamp(24px,3vw,30px);margin-bottom:12px;">ביציאה מהחדר, הם יגידו:</label>
+            <input id="m_sentence" class="fld" type="text" placeholder="המשפט האחד שתרצו שיזכרו…" style="width:100%;padding:12px 4px;border:0;border-bottom:2px solid #c8cfeb;font-family:'Frank Ruhl Libre',serif;font-size:22px;font-weight:700;color:#4d63e6;background:transparent;outline:none;transition:border-color .2s;">
+            <p style="margin:14px 0 0;color:#717a90;font-size:14.5px;line-height:1.6;">קחו את ההצגה הבאה שלכן: ערב הורים, ישיבת צוות, פגישה ברשות. מה שהכי קרוב ביומן. מה שתכתבו כאן נשמר בדפדפן הזה.</p>
+          </div>
+          <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;border-radius:22px;padding:24px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;">
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:23px;line-height:1.4;margin-bottom:10px;">״יותר ממסר אחד, ואני מפצל את הקהל.״</div>
+            <p style="margin:0;color:#c9cde6;font-size:15.5px;line-height:1.65;">ואם יצאו לכן שלושה משפטים? זה הרגע לבחור אחד.</p>
+          </div>
+        </div>
+
+        <!-- anemic vs sharp (slide 8) -->
+        <div class="stack" style="display:flex;align-items:stretch;gap:14px;margin-bottom:56px;">
+          <div style="flex:1 1 0;min-width:0;border-radius:24px;padding:24px 26px;background:#fff;border:1px dashed #cfd5e6;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#9aa3ba;margin-bottom:8px;">המסר האנמי</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;color:#8a91a6;margin-bottom:10px;">״הרשות תתעדכן במצב הנוכחות״</div>
+            <p style="margin:0;color:#717a90;font-size:15px;line-height:1.65;">נשמע בסדר. אבל אחרי שהם יתעדכנו, מה בדיוק קרה? כלום. הם מעודכנים. (מזל טוב.)</p>
+          </div>
+          <div class="flowArrow" style="flex:none;align-self:center;font-size:28px;color:#9aa7ec;text-align:center;">←</div>
+          <div style="flex:1.2 1 0;min-width:0;border-radius:24px;padding:24px 26px;background:#fff;border:1.5px solid #9aa7ec;box-shadow:0 18px 40px -22px rgba(77,99,230,.55);">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#4d63e6;margin-bottom:8px;">המסר החד</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:24px;line-height:1.35;color:#1c2340;">״שעות ייעוץ מחזירות ילדים לבית הספר. <span style="white-space:nowrap;">ב-ו׳</span> זה עבד, <span style="white-space:nowrap;">ב-ה׳</span> זה חסר.״</div>
+          </div>
+        </div>
+
+        <!-- do, feel, think, know (slide 8) -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">איך יודעים שהמשפט חד? בודקים מהסוף להתחלה</span></div>
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(28px,3.6vw,38px);margin:0 0 20px;line-height:1.2;">יעשו. ירגישו. יחשבו. ידעו.</h3>
+        <div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;">
+          <div class="lift" style="border-radius:22px;padding:22px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;transition:transform .25s,box-shadow .25s;box-shadow:0 18px 40px -22px rgba(28,35,64,.6);">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;"><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:26px;">יעשו</span><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#9aa7ec;">01</span></div>
+            <div style="font-size:13px;color:#aeb6e0;margin-bottom:6px;">מה אני רוצה שהם יעשו?</div>
+            <div style="font-size:16px;line-height:1.55;font-weight:600;">יאשרו 6 שעות ייעוץ לשכבה ה׳</div>
+          </div>
+          <div class="lift" style="border-radius:22px;padding:22px;background:#fff;border:1px solid #e6e9f2;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;"><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:26px;">ירגישו</span><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#a9a3ee;">02</span></div>
+            <div style="font-size:13px;color:#717a90;margin-bottom:6px;">מה צריך להרגיש כדי לעשות את זה?</div>
+            <div style="font-size:16px;line-height:1.55;font-weight:600;color:#2a3350;">שזו השקעה בטוחה, כי זה כבר עבד</div>
+          </div>
+          <div class="lift" style="border-radius:22px;padding:22px;background:#fff;border:1px solid #e6e9f2;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;"><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:26px;">יחשבו</span><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#b8a8f2;">03</span></div>
+            <div style="font-size:13px;color:#717a90;margin-bottom:6px;">מה צריך לחשוב כדי להרגיש את זה?</div>
+            <div style="font-size:16px;line-height:1.55;font-weight:600;color:#2a3350;">ייעוץ מחזיר ילדים לבית הספר</div>
+          </div>
+          <div class="lift" style="border-radius:22px;padding:22px;background:#fff;border:1px solid #e6e9f2;transition:transform .25s,box-shadow .25s;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;"><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:26px;">ידעו</span><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;color:#c9b6f5;">04</span></div>
+            <div style="font-size:13px;color:#717a90;margin-bottom:6px;">מה צריך לדעת כדי לחשוב את זה?</div>
+            <div style="font-size:16px;line-height:1.55;font-weight:600;color:#2a3350;">ו׳ עם ייעוץ: <span dir="ltr">95%</span>. ה׳ בלי: <span dir="ltr">86%</span></div>
+          </div>
+          <div class="br" style="grid-column:1 / 2;border-top:2px solid #1c2340;padding-top:10px;font-size:14.5px;font-weight:700;color:#1c2340;">זו הבקשה, שתבוא בסוף</div>
+          <div class="br" style="grid-column:3 / 5;border-top:2px solid #8b5cf0;padding-top:10px;font-size:14.5px;font-weight:700;color:#5a3fb8;">״יחשבו״ ו״ידעו״ ביחד: זה המסר</div>
+        </div>
+
+        <!-- builder: back to front -->
+        <div data-reveal="" class="pad" style="margin-top:28px;background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:28px;margin:0;">עכשיו תורכן: המסר שלכן, מהסוף להתחלה</h3>
+            <span style="padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;">תרגול חי</span>
+          </div>
+          <p style="color:#717a90;margin:0 0 18px;font-size:14.5px;line-height:1.6;">מתחילים ממה שאתן רוצות שיעשו, וחוזרים אחורה. לא חייבים למלא הכול. מה שתכתבו כאן נשמר בדפדפן הזה, וממשיך איתכן להנחיה של המצגת בפרק 05.</p>
+          <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#1c2340;">יעשו</span><textarea id="m_do" data-grow class="fld" rows="2" placeholder="מה אני רוצה שהם יעשו?" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#6b5ad8;">ירגישו</span><textarea id="m_feel" data-grow class="fld" rows="2" placeholder="מה הם צריכים להרגיש כדי לעשות את זה?" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#7d58e6;">יחשבו</span><textarea id="m_think" data-grow class="fld" rows="2" placeholder="מה הם צריכים לחשוב כדי להרגיש את זה?" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#8b5cf0;">ידעו</span><textarea id="m_know" data-grow class="fld" rows="2" placeholder="מה הם צריכים לדעת כדי לחשוב את זה? אילו נתונים תומכים?" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+          </div>
+          <div style="margin-top:20px;background:linear-gradient(135deg,#1c2340,#2a2f5c);border-radius:18px;padding:22px 24px;color:#fff;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#aeb6e0;margin-bottom:8px;">המסר שלכן</div>
+            <div id="m_res" style="font-size:16px;line-height:1.8;white-space:pre-wrap;min-height:28px;color:#8f97bd;"></div>
+            <button id="m_copy" style="margin-top:16px;padding:10px 20px;border:none;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">העתקה</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 — THE AUDIENCE ============ -->
+    <section id="ch2" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
+      <div class="watermark" style="position:absolute;top:8px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:190px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(96,90,228,.13);pointer-events:none;z-index:0;">02</div>
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">הקהל</span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 14px;line-height:1.1;">למי מספרים?</h2>
+        <p style="font-size:19px;color:#4a5468;max-width:740px;margin:0 0 30px;">מנהלת בית ספר היא אולי מי שמציגה להכי הרבה קהלים שונים. ברבעון אחד, ולפעמים באותו שבוע: לרשות, להורים, לצוות ולפיקוח. וכל אחד מהם בא לשמוע משהו אחר.</p>
+
+        <!-- four audiences (slide 11) -->
+        <div class="g4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px;">
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:24px;margin-bottom:10px;">הרשות</div><div style="font-size:12.5px;font-weight:700;letter-spacing:.1em;color:#9aa3ba;margin-bottom:4px;">באו לשמוע</div><div style="font-size:16px;line-height:1.55;color:#2a3350;">למה זו ההשקעה הנכונה, ומה היא תחזיר</div></div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:24px;margin-bottom:10px;">ההורים</div><div style="font-size:12.5px;font-weight:700;letter-spacing:.1em;color:#9aa3ba;margin-bottom:4px;">באו לשמוע</div><div style="font-size:16px;line-height:1.55;color:#2a3350;">מה זה אומר על הילד שלי</div></div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:24px;margin-bottom:10px;">הצוות</div><div style="font-size:12.5px;font-weight:700;letter-spacing:.1em;color:#9aa3ba;margin-bottom:4px;">באו לשמוע</div><div style="font-size:16px;line-height:1.55;color:#2a3350;">איפה אנחנו עומדים, ומה התפקיד שלי</div></div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:24px;margin-bottom:10px;">הפיקוח</div><div style="font-size:12.5px;font-weight:700;letter-spacing:.1em;color:#9aa3ba;margin-bottom:4px;">באו לשמוע</div><div style="font-size:16px;line-height:1.55;color:#2a3350;">מה המדדים, ומה התוכנית</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:14px 20px;border-radius:18px;background:#fff;border:1px solid #e6e9f2;margin-bottom:56px;">
+          <span style="font-weight:700;color:#2a3350;font-size:15px;">ולכל קהל גם עמדה:</span>
+          <span style="padding:6px 14px;border-radius:999px;background:#eef7f1;color:#2c6e4c;font-weight:700;font-size:14px;">תומכים</span>
+          <span style="padding:6px 14px;border-radius:999px;background:#fdf0f4;color:#a3365f;font-weight:700;font-size:14px;">ספקנים</span>
+          <span style="padding:6px 14px;border-radius:999px;background:#f3effd;color:#5a3fb8;font-weight:700;font-size:14px;">כאלה שלא מכירים בכלל</span>
+        </div>
+
+        <!-- same data, three ways (slide 12) -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">אותו נתון, קהל אחר</span></div>
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 20px;line-height:1.2;">אותו נתון, שלוש דרכים לעבוד איתו</h3>
+        <div class="pad" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:28px;padding:36px;margin-bottom:14px;">
+          <div style="position:absolute;bottom:-110px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(77,99,230,.4),transparent 65%);pointer-events:none;"></div>
+          <div style="position:relative;font-size:12px;font-weight:700;letter-spacing:.16em;color:#aeb6e0;margin-bottom:10px;">הנתון</div>
+          <div style="position:relative;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:clamp(21px,2.8vw,27px);line-height:1.45;max-width:860px;">״עם 6 שעות ייעוץ בשבוע, הנוכחות בשכבה ו׳ עלתה ל-<span dir="ltr">95%</span>. בשכבה ה׳, בלי ייעוץ, היא ירדה ל-<span dir="ltr">86%</span>.״</div>
+        </div>
+        <div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px;">
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px 26px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#4d63e6;margin-bottom:8px;">לרשות</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:19px;line-height:1.45;margin-bottom:12px;">הנתון כמו שהוא, עם ההשוואה.</div>
+            <p style="margin:0;color:#4a5468;font-size:15px;line-height:1.65;">הם צריכים להחליט על משאבים, וההשוואה בין ו׳ <span style="white-space:nowrap;">ל-ה׳</span> היא מה שמבסס את הבקשה.</p>
+          </div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px 26px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#c94a7d;margin-bottom:8px;">להורים</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:19px;line-height:1.45;margin-bottom:12px;">״בחורף ילדי שכבה ה׳ הגיעו פחות לבית הספר. אנחנו יודעים למה, ויש לנו תוכנית.״</div>
+            <p style="margin:0;color:#4a5468;font-size:15px;line-height:1.65;">לא נכנסים בכלל לאחוזים. הורה לא שואל מה אחוז הנוכחות.</p>
+          </div>
+          <div class="lift" style="background:#fff;border:1px solid #e6e9f2;border-radius:24px;padding:24px 26px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#2e9c5e;margin-bottom:8px;">לצוות</div>
+            <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:19px;line-height:1.45;margin-bottom:12px;">״בשכבה ו׳ עשינו משהו שעובד. עכשיו לוקחים את זה לשכבה ה׳, ביחד.״</div>
+            <p style="margin:0;color:#4a5468;font-size:15px;line-height:1.65;">מדברים ב״אנחנו״.</p>
+          </div>
+        </div>
+        <div class="stack" style="display:flex;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:56px;padding:0 4px;">
+          <p style="margin:0;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:21px;color:#4d63e6;">אותו נתון. שלוש דרכים. ואף אחת מהן לא משקרת.</p>
+          <p style="margin:0;color:#4a5468;font-size:15.5px;">לפני כל הצגה: <b style="color:#161c2d;">מי יושב מולי, ומה הוא בא לשמוע?</b></p>
+        </div>
+
+        <!-- let Copilot be the audience (slide 13) -->
+        <div data-reveal="" class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0;">תנו ל-<span dir="ltr">Copilot</span> להיות הקהל</h3>
+            <span style="padding:5px 14px;border-radius:999px;background:#eef0fb;color:#4d63e6;font-size:12px;font-weight:700;letter-spacing:.06em;">הדגמה</span>
+          </div>
+          <p style="color:#4a5468;margin:0 0 20px;font-size:16px;line-height:1.7;max-width:780px;">את השאלה הקשה עדיף לשמוע מ-<span dir="ltr">Copilot</span>, ולא באמצע הישיבה. יש לכן במחשב מישהו שישמח להיות הקהל, בלי להתעייף ובלי להיעלב, ויעזור לנסח את מה שאתן רוצות להציג כך שיתאים למי שיושב מולכן.</p>
+          <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin-bottom:8px;">ההנחיה</div>
+          <div data-copyslot="aud1" style="margin-bottom:10px;"></div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin:16px 0 8px;">ובאותה שיחה, הודעת המשך</div>
+          <div data-copyslot="aud2"></div>
+          <div data-acc role="button" tabindex="0" style="cursor:pointer;margin-top:20px;border-radius:20px;background:#f6f7fc;border:1px dashed #c8cfeb;padding:16px 22px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+              <span style="font-weight:700;font-size:16px;">כך זה נראה בהדגמה</span>
+              <span data-acc-sign style="flex:none;font-size:22px;color:#9aa3ba;transition:transform .25s;">+</span>
+            </div>
+            <div data-acc-body style="max-height:0;overflow:hidden;transition:max-height .35s ease;">
+              <div style="padding-top:14px;">
+                <div data-copyslot="aud1demo" style="margin-bottom:10px;"></div>
+                <div data-copyslot="aud2demo"></div>
+                <p style="margin:12px 0 0;color:#4a5468;font-size:15px;line-height:1.65;"><b style="color:#161c2d;">מה לחפש בתשובה:</b> משפט בלי מספרים, בגובה העיניים של הורה. ואחרי הודעת ההמשך: אותו נתון, שני משפטים שונים לגמרי.</p>
+              </div>
+            </div>
+          </div>
+          <div class="stack" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-top:18px;">
+            <span style="font-size:14.5px;color:#4a5468;">עובד גם ב-<span dir="ltr">Gemini</span> וב-<span dir="ltr">ChatGPT</span>, גם בגרסאות החינמיות.</span>
+            <span style="display:flex;flex-wrap:wrap;gap:6px;"><span style="padding:5px 12px;border-radius:999px;background:rgba(139,92,240,.08);color:#5a3fb8;font-size:13px;font-weight:700;">רק נתונים מצרפיים</span><span style="padding:5px 12px;border-radius:999px;background:rgba(139,92,240,.08);color:#5a3fb8;font-size:13px;font-weight:700;">בלי שמות</span><span style="padding:5px 12px;border-radius:999px;background:rgba(139,92,240,.08);color:#5a3fb8;font-size:13px;font-weight:700;">בלי פרטים מזהים</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 — THE STORY ============ -->
+    <section id="ch3" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
+      <div class="watermark" style="position:absolute;top:8px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:190px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(117,84,227,.13);pointer-events:none;z-index:0;">03</div>
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">הסיפור</span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 14px;line-height:1.1;">איך בונים סיפור?</h2>
+        <p style="font-size:19px;color:#4a5468;max-width:740px;margin:0 0 30px;">סיפור הוא לא קישוט. זה הסדר שבו המוח שלנו מוכן לקבל מידע. כל סיפור טוב, מאגדה לפני השינה ועד הצגה של תוכנית עבודה מול הפיקוח, מונח על שרשרת אירועים. גם סיפור של נתונים.</p>
+
+        <!-- five stations (slides 16-17) -->
+        <div class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:22px;">
+          <div class="stack" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;margin-bottom:26px;">
+            <div>
+              <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0 0 4px;">סיפור בחמש תחנות</h3>
+              <p style="margin:0;color:#717a90;font-size:15.5px;">אם שום דבר לא השתנה, אין סיפור.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="tab on" data-arctab="0">השיטה</button>
+              <button class="tab" data-arctab="1">אצלנו בבית הספר</button>
+            </div>
+          </div>
+          <div class="arc" id="arc" style="display:flex;align-items:flex-start;gap:12px;"></div>
+          <div id="arcNote" style="margin-top:22px;"></div>
+        </div>
+
+        <!-- builder: your story in five stations -->
+        <div data-reveal="" class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:28px;margin:0;">עכשיו תורכן: הסיפור שלכן בחמש תחנות</h3>
+            <span style="padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;">תרגול חי</span>
+          </div>
+          <p style="color:#717a90;margin:0 0 18px;font-size:14.5px;line-height:1.6;">מה הנתון שהכי הפתיע אתכן השנה בבית הספר? כל נתון כזה הוא פתיחה של סיפור. לא חייבים למלא הכול, וגם כאן הכול נשמר וממשיך להנחיה של המצגת.</p>
+          <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#4d63e6;">01 · רקע</span><textarea id="s_bg" data-grow class="fld" rows="2" placeholder="המצב הקיים, ומה הקהל חייב לדעת כדי להבין את ההמשך" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#5f5ae6;">02 · מה השתנה</span><textarea id="s_change" data-grow class="fld" rows="2" placeholder="ההוק: השינוי שהזניק את הסיפור" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#6b57e4;">03 · מה גילינו</span><textarea id="s_found" data-grow class="fld" rows="2" placeholder="שרשרת התובנות שבונה את המתח" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#7d58e6;">04 · אה-הא!</span><textarea id="s_aha" data-grow class="fld" rows="2" placeholder="התובנה העיקרית. הרגע שבו האסימון נופל" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;grid-column:1 / -1;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#8b5cf0;">05 · מה עושים <span style="font-weight:500;color:#9aa3ba;font-size:13.5px;">(מתמלא לבד מ״יעשו״ בפרק 01)</span></span><textarea id="s_do" data-grow data-from="do" class="fld" rows="2" placeholder="ההנעה לפעולה: מה אני רוצה שיעשו" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+          </div>
+          <div style="margin-top:20px;background:linear-gradient(135deg,#1c2340,#2a2f5c);border-radius:18px;padding:22px 24px;color:#fff;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#aeb6e0;margin-bottom:8px;">הסיפור שלכן</div>
+            <div id="s_res" style="font-size:16px;line-height:1.8;white-space:pre-wrap;min-height:28px;color:#8f97bd;"></div>
+            <button id="s_copy" style="margin-top:16px;padding:10px 20px;border:none;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">העתקה</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 — THE GRAPH ============ -->
+    <section id="ch4" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
+      <div class="watermark" style="position:absolute;top:8px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:190px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(130,90,235,.13);pointer-events:none;z-index:0;">04</div>
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">הגרף</span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 14px;line-height:1.1;">ויזואליזציה של נתונים</h2>
+        <p style="font-size:19px;color:#4a5468;max-width:740px;margin:0 0 30px;">אחד מעמודי היסוד של ויזואליזציה: לא מטילים על הקהל את מטלת הבנת הנתונים. העבודה שכבר עשינו צריכה להיות מסוכמת באופן חזותי, כך שהקהל לא יעשה עבודה מיותרת.</p>
+
+        <!-- count the sixes (slides 20-27) -->
+        <div class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:22px;">
+          <div class="stack" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;margin-bottom:22px;">
+            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0;">כמה פעמים מופיעה הספרה ״6״?</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="tab on" data-sixtab="0">01 · כמו שהם</button>
+              <button class="tab" data-sixtab="1">02 · מודגשים</button>
+              <button class="tab" data-sixtab="2">03 · צבע ורקע</button>
+              <button class="tab" data-sixtab="3">04 · גרף</button>
+            </div>
+          </div>
+          <div style="border-radius:22px;background:#fbfaf6;border:1px solid #ece8dc;padding:24px 20px;min-height:268px;display:flex;flex-direction:column;justify-content:center;">
+            <div id="sixGrid" class="six" data-stage="0"></div>
+            <div id="sixChart" style="display:none;"></div>
+          </div>
+          <p id="sixCap" style="margin:16px 0 0;color:#4a5468;font-size:16px;line-height:1.7;min-height:28px;"></p>
+        </div>
+
+        <!-- before / after (slides 28-29) -->
+        <div class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:56px;">
+          <div class="stack" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;margin-bottom:8px;">
+            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0;">מה הסיפור כאן?</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="tab on" data-charttab="0">לפני</button>
+              <button class="tab" data-charttab="1">אחרי</button>
+            </div>
+          </div>
+          <p id="chartLead" style="margin:0 0 20px;color:#717a90;font-size:15.5px;line-height:1.6;"></p>
+          <div id="chartBox" class="chartBox" style="border-radius:22px;background:#fbfcff;border:1px solid #e6e9f2;padding:24px 26px;"></div>
+          <div id="chartNote" style="margin-top:20px;"></div>
+        </div>
+
+        <!-- what I asked Copilot (slide 30) -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">הגרף, עם <span dir="ltr">AI</span></span></div>
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 8px;line-height:1.2;">לא צריך לדעת לבנות גרף. צריך לדעת מה רוצים שיראו.</h3>
+        <p style="color:#4a5468;margin:0 0 20px;font-size:16.5px;line-height:1.7;max-width:780px;">פעם זה היה שעה של עבודה ידנית על גרף אחד. היום מתארים במילים פשוטות למי מראים ומה הוא צריך להבין במבט אחד, ואת הבנייה עושה ה-<span dir="ltr">AI</span>. והחלק שלכן עבר מקום: מעיצוב לעריכה.</p>
+        <div data-reveal="" class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:22px;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;">01 · מבקשים גרף</div>
+          </div>
+          <div data-copyslot="chart1" style="margin-bottom:12px;"></div>
+          <p style="margin:0 0 6px;color:#4a5468;font-size:15px;line-height:1.65;">אין פה אף מונח של סוגי גרפים. רק למי אני מראה, ומה הוא צריך להבין במבט אחד.</p>
+          <p style="margin:0 0 22px;color:#9aa3ba;font-size:14px;line-height:1.65;">בהדגמה: ״מצורפת טבלת נוכחות לפי שכבות, בשתי תקופות. בנה גרף על פי הנתונים, אני מראה את הגרף לראש מחלקת החינוך, ומה שהוא צריך להבין במבט אחד: בשכבה ו׳ הנוכחות עלתה, ובשכבה ה׳ היא ירדה. שיהיה פשוט ונקי.״</p>
+
+          <div style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#717a90;margin-bottom:6px;">02 · מהטיוטה לגרף: עורכים במילים</div>
+          <p style="margin:0 0 14px;color:#4a5468;font-size:15px;line-height:1.65;">לא מחפשים בתפריטים. מסתכלים על הטיוטה בעיניים של הקהל, ואומרים לו מה מפריע. הודעות המשך, באותה שיחה:</p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="stack" style="display:flex;align-items:center;gap:10px 16px;"><div class="fw" style="flex:none;width:220px;font-size:14.5px;line-height:1.5;color:#2a3350;"><b>מה מראים</b><br><span style="color:#717a90;">אם צריך לחשב בראש כדי לראות מה השתנה</span></div><div style="flex:1 1 0;min-width:0;" data-copyslot="ed1"></div></div>
+            <div class="stack" style="display:flex;align-items:center;gap:10px 16px;"><div class="fw" style="flex:none;width:220px;font-size:14.5px;line-height:1.5;color:#2a3350;"><b>מה בולט</b><br><span style="color:#717a90;">אם הכול נראה אותו דבר</span></div><div style="flex:1 1 0;min-width:0;" data-copyslot="ed2"></div></div>
+            <div class="stack" style="display:flex;align-items:center;gap:10px 16px;"><div class="fw" style="flex:none;width:220px;font-size:14.5px;line-height:1.5;color:#2a3350;"><b>כותרת</b><br><span style="color:#717a90;">אם הכותרת אומרת רק מה הנושא, ולא מה רואים</span></div><div style="flex:1 1 0;min-width:0;" data-copyslot="ed3"></div></div>
+          </div>
+          <div class="stack" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-top:20px;padding-top:18px;border-top:1px solid #eef0f6;">
+            <span style="font-size:15px;color:#2a3350;"><b>תיקון אחד בכל הודעה.</b> שולחים רק את מה שמפריע. מה שהגרף כבר עושה טוב, משאירים.</span>
+            <span style="display:flex;flex-wrap:wrap;gap:6px;"><span style="padding:5px 12px;border-radius:999px;background:rgba(139,92,240,.08);color:#5a3fb8;font-size:13px;font-weight:700;">רק נתונים מצרפיים</span><span style="padding:5px 12px;border-radius:999px;background:rgba(139,92,240,.08);color:#5a3fb8;font-size:13px;font-weight:700;">בלי שמות</span><span style="padding:5px 12px;border-radius:999px;background:rgba(139,92,240,.08);color:#5a3fb8;font-size:13px;font-weight:700;">בלי פרטים מזהים</span></span>
+          </div>
+        </div>
+        <div class="stack" style="display:flex;align-items:center;gap:16px 24px;padding:22px 26px;border-radius:22px;background:rgba(77,99,230,.06);border:1px solid rgba(77,99,230,.16);">
+          <div style="flex:none;font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:21px;color:#4d63e6;">אנליסט אישי</div>
+          <p style="margin:0;color:#2a3350;font-size:15.5px;line-height:1.7;">לא צריך להיות מומחית לאקסל. <span dir="ltr">Copilot</span> באקסל, בחשבון הארגוני, לוקח נתונים ובונה מהם צורה חזותית שמספרת סיפור, ואפשר גם להתייעץ איתו על הנתונים כמו עם אנליסט. בלי <span dir="ltr">Copilot</span>: <span dir="ltr">Gemini</span> או <span dir="ltr">ChatGPT</span> בגרסה החינמית, ומעלים את הקובץ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 — THE PRESENTATION ============ -->
+    <section id="ch5" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
+      <div class="watermark" style="position:absolute;top:8px;left:0;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:190px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(139,92,240,.13);pointer-events:none;z-index:0;">05</div>
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">המצגת</span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 14px;line-height:1.1;">מהקבצים למצגת</h2>
+        <p style="font-size:19px;color:#4a5468;max-width:740px;margin:0 0 30px;">יצא לכן לבקש מ-<span dir="ltr">AI</span> מצגת, ולקבל משהו גנרי? שקפים יפים שלא אומרים כלום? יש לזה אפילו שם: <b style="color:#161c2d;" dir="ltr">AI Slop</b>. בעברית פשוטה, זבל של <span dir="ltr">AI</span>.</p>
+
+        <!-- AI slop starts with a one-line prompt (slide 36 notes) -->
+        <div class="pad" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:28px;padding:40px;margin-bottom:22px;">
+          <div style="position:absolute;top:-80px;left:-50px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.42),transparent 65%);pointer-events:none;"></div>
+          <div style="position:relative;display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-start;">
+            <div style="flex:1 1 280px;">
+              <div style="font-size:13px;font-weight:700;letter-spacing:.16em;color:#aeb6e0;margin-bottom:12px;">למה זה קורה?</div>
+              <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1.2;margin-bottom:16px;"><span dir="ltr">AI Slop</span> <span style="background:linear-gradient(135deg,#9aa7ec,#c9b6f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">מתחיל בהנחיה של שורה אחת.</span></div>
+              <div style="border-radius:16px;padding:14px 18px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);font-size:16px;line-height:1.6;color:#dfe2f6;">״תכין לי מצגת לפיקוח, שאני רוצה עוד 6 שעות ייעוץ.״</div>
+            </div>
+            <div style="flex:1.2 1 320px;min-width:0;">
+              <div style="font-size:13px;font-weight:700;letter-spacing:.16em;color:#aeb6e0;margin-bottom:12px;">מעצב גרפי היה חוזר אליכן עם מיליון שאלות</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:15.5px;color:#e8ebfb;">מה המצב הקיים?</div>
+                <div style="padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:15.5px;color:#e8ebfb;">מה את יודעת על הפיקוח? מי הולך לשבת שם?</div>
+                <div style="padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:15.5px;color:#e8ebfb;">יש מסגרת טכנית? אורך מסוים, זמן שהוקצב לך?</div>
+                <div style="padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:15.5px;color:#e8ebfb;">יש מצגות קודמות שאפשר לראות, בשביל הסגנון?</div>
+                <div style="padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:15.5px;color:#e8ebfb;">יש לך בראש מהלך שהיית רוצה שהמצגת תלך לפיו?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- what you'd send a graphic designer: anatomy + builder (slide 36) -->
+        <div data-reveal="" data-anat class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:22px;">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
+            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0;">מה הייתם שולחים למעצב גרפי?</h3>
+            <span style="padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;">תרגול חי</span>
+          </div>
+          <p style="color:#4a5468;margin:0 0 18px;font-size:16px;line-height:1.7;">מה שהייתם שולחים למעצב, שולחים גם ל-<span dir="ltr">AI</span>: כל התוכן, כל חומרי הבסיס וכל הפירוט. את כל השאלות שלו אפשר לסדר בחמישה חלקים. לחצו על חלק כדי לראות איפה הוא יושב בהנחיה מההדגמה.</p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+            <button data-chip="ctx" data-color="#1f9bb0" data-desc="מי אני, באיזו מסגרת, ומי יושב מולי?" style="padding:8px 16px;border-radius:999px;border:1.5px solid #1f9bb0;background:#fff;color:#1f9bb0;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;">הקשר וקהל</button>
+            <button data-chip="msg" data-color="#4d63e6" data-desc="עם מה אני רוצה שיישארו?" style="padding:8px 16px;border-radius:999px;border:1.5px solid #4d63e6;background:#fff;color:#4d63e6;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;">מסר</button>
+            <button data-chip="arc" data-color="#8b5cf0" data-desc="מה ידוע לי על המהלך? איך נפתח, לאן מגיעים?" style="padding:8px 16px;border-radius:999px;border:1.5px solid #8b5cf0;background:#fff;color:#8b5cf0;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;">מבנה</button>
+            <button data-chip="raw" data-color="#c27a12" data-desc="על מה המצגת נשענת? נתונים, דוחות." style="padding:8px 16px;border-radius:999px;border:1.5px solid #c27a12;background:#fff;color:#c27a12;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;">חומר גולמי</button>
+            <button data-chip="style" data-color="#c94a7d" data-desc="איך זה צריך להיראות?" style="padding:8px 16px;border-radius:999px;border:1.5px solid #c94a7d;background:#fff;color:#c94a7d;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;">סגנון</button>
+          </div>
+
+          <div style="background:#f6f7fc;border:1px dashed #c8cfeb;border-radius:20px;padding:22px 24px;margin-bottom:28px;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#717a90;">ההנחיה מההדגמה</span>
+              <span data-anat-desc style="font-size:14px;color:#4a5468;font-weight:600;">בחרו חלק למעלה.</span>
+            </div>
+            <div style="color:#2a3350;font-size:15.5px;line-height:1.95;">
+              <p style="margin:0 0 10px;"><span data-seg="ctx" style="border-radius:6px;padding:2px 4px;transition:all .25s;">אני מנהלת בית ספר יסודי, ואני רוצה להכין מצגת קצרה לראש מחלקת החינוך ברשות, לקראת ישיבת התקציב. הוא צריך להחליט איך לחלק שעות ייעוץ בין בתי הספר, ובא לשמוע למה ההשקעה נכונה ומה היא תחזיר. הוא לא נגדנו, אבל ספקן: כל בית ספר מבקש שעות.</span></p>
+              <p style="margin:0 0 10px;"><span data-seg="msg" style="border-radius:6px;padding:2px 4px;transition:all .25s;">המסר: שעות ייעוץ מחזירות ילדים לבית הספר. בשכבה ו׳ זה עבד, בשכבה ה׳ זה חסר. ובסוף, מה שאני רוצה שהרשות תעשה: לאשר 6 שעות ייעוץ שבועיות לשכבה ה׳.</span></p>
+              <p style="margin:0 0 10px;"><span data-seg="arc" style="border-radius:6px;padding:2px 4px;transition:all .25s;">המבנה: בנה את הסיפור בהשראת חמש התחנות: רקע: בית ספר יציב, נוכחות של 94% בכל השכבות. מה השתנה: בחורף, הנוכחות בשכבה ה׳ צנחה ל-86%. מה גילינו: באותה שכבה היו גם הכי הרבה אירועים חריגים. אה-הא: בשכבה ו׳ הנוכחות דווקא עלתה, ל-95%. שם רצה התוכנית של היועצת. מה עושים: להרחיב את התוכנית לשכבה ה׳. הבקשה: 6 שעות ייעוץ שבועיות. זה הכיוון לסיפור. כמה שקפים ומה נכנס לכל אחד, תחליט אתה.</span></p>
+              <p style="margin:0 0 10px;"><span data-seg="raw" style="border-radius:6px;padding:2px 4px;transition:all .25s;">החומר הגולמי: צירפתי את קובץ האקסל של הנוכחות (הגרף שבנינו נמצא בלשונית ״נוכחות״), דוח של היועצת על התוכנית בשכבה ו׳, וסיכום שיחות עם הורים בשכבה ה׳. בנה את המצגת על בסיסם, ואל תמציא נתונים שלא מופיעים בהם.</span></p>
+              <p style="margin:0;"><span data-seg="style" style="border-radius:6px;padding:2px 4px;transition:all .25s;">סגנון עיצוב נקי ונעים, עם שפה ויזואלית איורית ואלגנטית, ונראות הרמונית ומקצועית. שילוב של תמונות ריאליסטיות או נתונים כשזה מתאים, ובלי תמונות של ילדים. שים לב שהשקפים לא עמוסים מדי. אני רוצה שימוש בנתונים לאורך המצגת, אבל לא רק. הזרימה של השקפים צריכה להתאים לעברית, מימין לשמאל.</span></p>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+              <button data-copy-demo style="padding:8px 18px;border-radius:999px;border:1px solid #d9def0;background:#fff;color:#8b5cf0;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;">העתקת ההנחיה</button>
+            </div>
+          </div>
+
+          <div style="font-weight:700;font-size:17px;margin-bottom:4px;">עכשיו תורכן: ההנחיה למצגת הבאה שלכן</div>
+          <p style="color:#717a90;margin:0 0 16px;font-size:14.5px;line-height:1.6;">המסר והמבנה מתמלאים לבד ממה שכתבתן בפרקים 01 ו-03, ואפשר לשנות. לא חייבים למלא הכול. מצרפים לשיחה את הקבצים.</p>
+          <div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#1f9bb0;">הקשר וקהל</span><textarea id="bd_ctx" data-grow class="fld" rows="3" placeholder="מי אני, ובאיזו מסגרת המצגת תוצג? מי יושב מולי, מה מעניין אותם ומה נקודת המבט שלהם?" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#4d63e6;">מסר</span><textarea id="bd_msg" data-grow data-from="msg" class="fld" rows="3" placeholder="עם מה אני רוצה שיישארו? ומה אני רוצה שיעשו בסוף?" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#8b5cf0;">מבנה</span><textarea id="bd_arc" data-grow data-from="arc" class="fld" rows="3" placeholder="איך המצגת נפתחת, ולאן היא מגיעה? חמש התחנות, כהשראה" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#c27a12;">חומר גולמי</span><textarea id="bd_raw" data-grow class="fld" rows="3" placeholder="על מה המצגת נשענת? נתונים, דוחות, סיכומים, מצגות קודמות" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+            <label style="display:block;grid-column:1 / -1;"><span style="display:block;font-weight:700;margin-bottom:6px;color:#c94a7d;">סגנון</span><textarea id="bd_style" data-grow class="fld" rows="2" placeholder="איך זה צריך להיראות? נקי, לא עמוס, מימין לשמאל…" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
+          </div>
+          <div style="margin-top:20px;background:linear-gradient(135deg,#1c2340,#2a2f5c);border-radius:18px;padding:22px 24px;color:#fff;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#aeb6e0;margin-bottom:8px;">ההנחיה שלכן</div>
+            <div id="bd_res" style="font-size:16px;line-height:1.8;white-space:pre-wrap;min-height:28px;color:#8f97bd;"></div>
+            <button id="bd_copy" style="margin-top:16px;padding:10px 20px;border:none;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">העתקה</button>
+          </div>
+          <p style="color:#717a90;margin:12px 0 0;font-size:14px;line-height:1.6;">המשפט האחרון קבוע: ״אל תמציא נתונים״ נכנס לכל הנחיה.</p>
+        </div>
+        <div class="stack" style="display:flex;align-items:center;gap:12px 24px;padding:18px 24px;border-radius:20px;background:#fff;border:1px solid #e6e9f2;">
+          <span style="flex:none;font-weight:700;color:#2a3350;font-size:15.5px;">איפה מדביקים?</span>
+          <span style="color:#4a5468;font-size:15px;line-height:1.65;">ב-<span dir="ltr">Notebook</span> של <span dir="ltr">Gemini</span>, ב-<span dir="ltr">Copilot</span> בתוך <span dir="ltr">PowerPoint</span>, ובכל כלי שפה. בלי <span dir="ltr">Copilot</span> בתוך <span dir="ltr">PowerPoint</span>: הסוכן של <span dir="ltr">PowerPoint</span> בתוך <span dir="ltr">Copilot Chat</span>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 — TOMORROW MORNING ============ -->
+    <section id="ch6" data-reveal="" style="position:relative;padding:56px 0 30px;border-top:1px solid #e6e9f2;">
+      <div style="position:relative;z-index:1;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">סוגרים מעגל</span></div>
+        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 26px;line-height:1.1;">מחר בבוקר</h2>
+
+        <!-- back to the message (slide 39) -->
+        <div id="reply" class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:26px;">
+          <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0 0 4px;">נחזור להודעה מהרשות</h3>
+          <p style="color:#717a90;margin:0 0 22px;font-size:15.5px;">אותן חמש תחנות, בשלוש שורות. ופותחים באה-הא.</p>
+          <div class="stack" style="display:flex;align-items:stretch;gap:18px;">
+            <div style="flex:1 1 0;min-width:0;border-radius:22px;padding:20px 22px;background:#f6f7fc;border:1px dashed #c8cfeb;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#717a90;margin-bottom:10px;">מה כתבתן בפתיחה</div>
+              <div id="replyMine" style="font-size:15.5px;line-height:1.7;color:#2a3350;white-space:pre-wrap;"></div>
+            </div>
+            <div style="flex:1.3 1 0;min-width:0;border-radius:22px;padding:18px;background:#eef2ec;border:1px solid #dde5d8;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#5d7356;margin-bottom:10px;">תשובה אפשרית</div>
+              <div style="margin-right:auto;max-width:96%;background:#dcf3d4;border-radius:14px 4px 14px 14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.06);">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div><span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#fff;color:#7d58e6;font-size:12px;font-weight:700;margin-bottom:3px;">אה-הא!</span><div style="font-size:15.5px;line-height:1.55;color:#1f2a24;">בשכבה ו׳, עם 6 שעות ייעוץ בשבוע, הנוכחות עלתה בחורף ל-95 אחוז.</div></div>
+                  <div><span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#fff;color:#5f5ae6;font-size:12px;font-weight:700;margin-bottom:3px;">מה השתנה · מה גילינו</span><div style="font-size:15.5px;line-height:1.55;color:#1f2a24;">בשכבה ה׳, בלי ייעוץ, היא צנחה ל-86 אחוז, ושם גם הכי הרבה אירועים חריגים.</div></div>
+                  <div><span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#fff;color:#8b5cf0;font-size:12px;font-weight:700;margin-bottom:3px;">מה עושים</span><div style="font-size:15.5px;line-height:1.55;color:#1f2a24;">מבקשת 6 שעות ייעוץ לשכבה ה׳, כדי לעשות שם את מה שכבר עבד <span style="white-space:nowrap;">ב-ו׳</span>. מצרפת גרף.</div></div>
+                </div>
+                <div style="font-size:11.5px;color:#6f8a6a;text-align:left;margin-top:6px;" dir="ltr">10:44 ✓✓</div>
+              </div>
+            </div>
+          </div>
+          <p style="margin:18px 0 0;color:#4a5468;font-size:15.5px;line-height:1.7;">לא כל חמש התחנות חייבות להופיע בכל סיפור. זה תלוי בפורמט ובקהל. ראש מחלקת החינוך מכיר את בית הספר, ולכן בהודעת וואטסאפ אליו אין צורך ברקע.</p>
+        </div>
+
+        <div data-checklist="mb" data-final="1" style="margin-bottom:16px;"></div>
+        <p style="margin:0 0 40px;text-align:center;color:#717a90;font-size:15.5px;font-weight:600;line-height:1.6;">לא צריך את כל החמישה בכל פעם. בחרו לפי כמה משמעותית ואסטרטגית ההצגה.</p>
+
+        <div style="text-align:center;padding:10px 10px 0;max-width:860px;margin:0 auto;">
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(26px,3.8vw,40px);line-height:1.3;color:#1c2340;margin-bottom:18px;">סיפורים, כמו פרזנטציות, הם על בני אדם, לא על מספרים.</div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.35;color:#8a91a6;">הטבלה לא תדבר בשבילם. הגרף לא ידבר בשבילם.</div>
+          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.3;background:linear-gradient(135deg,#4d63e6,#8b5cf0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">אתן תדברנה.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="toc" style="flex:0 0 210px;width:210px;position:sticky;top:80px;align-self:flex-start;order:-1;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.16em;color:#9aa3ba;margin-bottom:16px;padding-inline-start:14px;">תוכן הסדנה</div>
+    <ul id="toclist" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;"></ul>
+  </nav>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="position:relative;overflow:hidden;margin-top:20px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;padding:70px 24px 60px;">
+    <div style="position:absolute;top:-120px;right:10%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.3),transparent 65%);animation:floatOrb 16s ease-in-out infinite;pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-160px;left:6%;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(77,99,230,.28),transparent 65%);animation:floatOrb 20s ease-in-out infinite reverse;pointer-events:none;"></div>
+    <div style="position:relative;max-width:1060px;margin:0 auto;text-align:center;">
+      <div style="font-size:13px;letter-spacing:.2em;color:#aeb6e0;font-weight:600;margin-bottom:12px;">תודה רבה · מוזמנות להיות בקשר</div>
+      <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:40px;margin-bottom:20px;">יפתח גפן</div>
+      <div style="display:inline-flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+        <a id="footEmail" href="#" style="padding:12px 24px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:500;" dir="ltr"><span data-email-text="">&nbsp;</span></a>
+        <a href="tel:0524663221" style="padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);color:#fff;text-decoration:none;font-weight:700;" dir="ltr">052-466-3221</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const $ = (s, c) => (c || document).querySelector(s);
+  const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+  const LS = 'storyPrincipals_v1_';
+  const store = { get: k => { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(LS + k, v); } catch (e) {} } };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const flash = (el, label) => { const t = label || el; const o = t.textContent; t.textContent = 'הועתק ✓'; setTimeout(() => t.textContent = o, 1600); };
+  const copy = (txt, el, label) => {
+    if (!txt) return;
+    const done = () => flash(el, label);
+    const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+  };
+  const bindCopy = root => $$('[data-copy]', root).forEach(btn => { if (btn.dataset.bound) return; btn.dataset.bound = '1'; btn.addEventListener('click', e => { e.stopPropagation(); copy(btn.dataset.copy, btn, $('[data-copy-label]', btn)); }); });
+  const ltrize = s => esc(s).replace(/\b(Copilot|Gemini|ChatGPT|AI)\b/g, '<span dir="ltr">$1</span>');
+  const copyLine = t => `<button class="copyline" data-copy="${esc(t)}" style="display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:right;padding:14px 18px;border-radius:16px;border:1px solid #e1e4ef;background:#fbfcff;font-family:inherit;font-size:15.5px;color:#2a3350;line-height:1.65;cursor:pointer;transition:border-color .2s;white-space:pre-line;"><span>״${ltrize(t)}״</span><span data-copy-label style="flex:none;font-size:13px;font-weight:700;color:#8b5cf0;">העתקה</span></button>`;
+  const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+
+  const emailAddr = ['yiftahgeffen', 'gmail.com'].join('@');
+  $$('#heroEmail, #footEmail').forEach(a => { a.setAttribute('href', 'mailto:' + emailAddr); const s = a.querySelector('[data-email-text]'); if (s) s.textContent = emailAddr; });
+
+  // workshop map (slide 5)
+  const MAP = [
+    { id: 'ch1', n: '01', t: 'המסר', d: 'המשפט האחד שאני רוצה שיזכרו.' },
+    { id: 'ch2', n: '02', t: 'הקהל', d: 'למי אני מספרת, ומה הוא בא לשמוע.' },
+    { id: 'ch3', n: '03', t: 'הסיפור', d: 'איך בונים את זה כך שיישארו איתי.' },
+    { id: 'ch4', n: '04', t: 'הגרף', d: 'גרף שמי שמולי מבין מה הוא אמור להעביר.' },
+    { id: 'ch5', n: '05', t: 'המצגת', d: 'איך הופכים את כל זה למצגת שלמה, עם AI.' },
+  ];
+  const grads = ['#4d63e6,#5a5fe6', '#5a5fe6,#6a58e4', '#6a58e4,#7a55e3', '#7a55e3,#8358e8', '#8358e8,#8b5cf0'];
+  $('#map').innerHTML = MAP.map((m, i) => `<a href="#${m.id}" data-jump="${m.id}" class="lift" style="display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:20px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:32px;line-height:1;margin-bottom:10px;background:linear-gradient(135deg,${grads[i]});-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.05em;">${m.n}</div><div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:21px;line-height:1.25;margin-bottom:6px;">${m.t}</div><p style="margin:0;color:#4a5468;font-size:14.5px;line-height:1.6;">${ltrize(m.d)}</p></a>`).join('');
+
+  // opening table (slide 4)
+  const GR = [
+    { g: 'א', n: 78, a: 94, b: 93, ev: 3, h: 0 },
+    { g: 'ב', n: 81, a: 95, b: 94, ev: 2, h: 0 },
+    { g: 'ג', n: 74, a: 93, b: 92, ev: 4, h: 0 },
+    { g: 'ד', n: 79, a: 94, b: 92, ev: 5, h: 0 },
+    { g: 'ה', n: 83, a: 95, b: 86, ev: 11, h: 0 },
+    { g: 'ו', n: 76, a: 92, b: 95, ev: 2, h: 6 },
+  ];
+  const th = 'padding:12px 8px;font-size:12.5px;font-weight:700;color:#717a90;background:#f6f7fc;border-bottom:1px solid #e6e9f2;line-height:1.35;';
+  const td = 'padding:11px 8px;border-bottom:1px solid #f0f2f8;color:#2a3350;';
+  $('#gradeTable').innerHTML = `<thead><tr><th style="${th}">שכבה</th><th style="${th}">תלמידים</th><th style="${th}">נוכחות<br>ספט׳–דצמ׳</th><th style="${th}">נוכחות<br>ינו׳–מרץ</th><th style="${th}">אירועים<br>חריגים</th><th style="${th}">שעות<br>ייעוץ&nbsp;בשבוע</th></tr></thead><tbody>` +
+    GR.map(r => `<tr><td style="${td}font-weight:700;">${r.g}</td><td style="${td}">${r.n}</td><td style="${td}" dir="ltr">${r.a}%</td><td style="${td}" dir="ltr">${r.b}%</td><td style="${td}">${r.ev}</td><td style="${td}">${r.h}</td></tr>`).join('') + '</tbody>';
+
+  // TOC + progress
+  const chapters = [
+    { id: 'ch0', n: '00', t: 'פתיחה' },
+    { id: 'ch1', n: '01', t: 'המסר' },
+    { id: 'ch2', n: '02', t: 'הקהל' },
+    { id: 'ch3', n: '03', t: 'הסיפור' },
+    { id: 'ch4', n: '04', t: 'הגרף' },
+    { id: 'ch5', n: '05', t: 'המצגת' },
+    { id: 'ch6', n: '06', t: 'מחר בבוקר' },
+  ];
+  const scrollToId = id => { const t = $('#' + id); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); };
+  const toclist = $('#toclist');
+  if (toclist) {
+    toclist.innerHTML = chapters.map(c => `<li><a href="#${c.id}" data-toc="${c.id}" style="display:flex;align-items:center;gap:10px;text-decoration:none;padding:9px 14px;border-radius:12px;color:#717a90;font-weight:600;font-size:14px;transition:all .2s;"><span class="tocbar" style="width:3px;height:16px;border-radius:2px;background:#d8ddf0;transition:all .25s;flex:none;"></span><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:13px;opacity:.7;min-width:16px;">${c.n}</span><span>${c.t}</span></a></li>`).join('');
+    $$('#toclist a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollToId(a.dataset.toc); }));
+  }
+  $$('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollToId(a.dataset.jump); }));
+  const setActive = id => $$('#toclist a').forEach(a => {
+    const on = a.dataset.toc === id;
+    a.style.background = on ? 'rgba(77,99,230,.08)' : 'transparent';
+    a.style.color = on ? '#1c2340' : '#717a90';
+    const bar = a.querySelector('.tocbar');
+    if (bar) { bar.style.height = on ? '26px' : '16px'; bar.style.background = on ? 'linear-gradient(#4d63e6,#8b5cf0)' : '#d8ddf0'; bar.style.boxShadow = on ? '0 0 8px rgba(77,99,230,.5)' : 'none'; }
+  });
+  const prog = $('#prog');
+  const onScroll = () => {
+    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    const y = h.scrollTop || window.scrollY;
+    if (prog) prog.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    let cur = chapters[0].id;
+    for (const c of chapters) { const el = $('#' + c.id); if (el && el.getBoundingClientRect().top <= 140) cur = c.id; }
+    if (max > 0 && y >= max - 4) cur = chapters[chapters.length - 1].id;
+    setActive(cur);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // reveal
+  const reveals = /[?&]static\b/.test(location.search) ? [] : $$('[data-reveal]');
+  reveals.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(22px)'; el.style.transition = 'opacity .7s ease, transform .7s ease'; });
+  const show = el => { el.style.opacity = '1'; el.style.transform = 'none'; };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(ents => ents.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { threshold: 0.02 });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(show);
+  setTimeout(() => reveals.forEach(show), 2500);
+
+  // lift
+  const liftOn = el => { el.style.transform = 'translateY(-4px)'; el.style.boxShadow = '0 22px 44px -22px rgba(28,35,64,.45)'; };
+  const liftOff = el => { el.style.transform = 'none'; el.style.boxShadow = el.dataset.shadow; };
+  $$('.lift').forEach(el => { el.dataset.shadow = el.style.boxShadow || '0 10px 30px -18px rgba(28,35,64,.25)'; el.addEventListener('mouseenter', () => liftOn(el)); el.addEventListener('mouseleave', () => liftOff(el)); });
+
+  // copyable prompts (slides 13, 30, 31)
+  const COPIES = {
+    aud1: 'הנתון: [הנתון, במשפט אחד]. הקהל: [מי יושב מולכן, ובאיזו מסגרת]. בתור [התפקיד שלכן] שעומדת להציג [על מה], נסח לי משפט פתיחה אחד בשבילם.',
+    aud2: 'ועכשיו אותו נתון, ל[קהל אחר]. משפט אחד.',
+    aud1demo: 'הנתון: עם ייעוץ, שכבה ו׳ עלתה ל-95 אחוז נוכחות. בלי ייעוץ, שכבה ה׳ ירדה ל-86 אחוז. הקהל: הורי שכבה ה׳, בערב הורים. בתור מנהלת בית הספר שעומדת להציג פרזנטציה על תוכנית הייעוץ החדשה, נסח לי משפט פתיחה אחד בשבילם, בלי אחוזים ומספרים.',
+    aud2demo: 'ועכשיו אותו נתון, לישיבת צוות. משפט אחד.',
+    chart1: 'מצורפת [איזו טבלה, ועל מה]. בנה גרף על פי הנתונים. אני מראה את הגרף ל[מי], ומה שהוא צריך להבין במבט אחד: [מה רוצים שיראו]. שיהיה פשוט ונקי.',
+    ed1: 'הראה לכל [קבוצה] בכמה השתנה הנתון, בעמודה אחת: למעלה אם עלה, למטה אם ירד.',
+    ed2: '[מה שחשוב] צריך לבלוט, וכל השאר רק ברקע.',
+    ed3: 'תן לגרף כותרת שאומרת במשפט אחד מה רואים.',
+  };
+  $$('[data-copyslot]').forEach(h => { const t = COPIES[h.dataset.copyslot]; if (t) h.innerHTML = copyLine(t); });
+
+  // accordions
+  const toggleAcc = card => {
+    const body = $('[data-acc-body]', card), sign = $('[data-acc-sign]', card);
+    const open = card.dataset.open === '1';
+    card.dataset.open = open ? '0' : '1';
+    if (open) { body.style.maxHeight = body.scrollHeight + 'px'; requestAnimationFrame(() => { body.style.maxHeight = '0'; }); }
+    else { body.style.maxHeight = body.scrollHeight + 'px'; setTimeout(() => { if (card.dataset.open === '1') body.style.maxHeight = 'none'; }, 380); }
+    sign.style.transform = open ? 'none' : 'rotate(45deg)';
+  };
+  $$('[data-acc]').forEach(card => {
+    card.addEventListener('click', e => { if (e.target.closest('[data-acc-body]') && card.dataset.open === '1') return; toggleAcc(card); });
+    card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); toggleAcc(card); } });
+  });
+
+  // five stations (slides 16-17)
+  const ARC = [
+    { t: 'רקע', a: 'המצב הקיים, ומה הקהל חייב לדעת כדי להבין את ההמשך', b: 'בית ספר יציב. נוכחות של 94% בכל השכבות', off: 64 },
+    { t: 'מה השתנה', a: 'ההוק. השינוי שהזניק את הסיפור', b: 'בחורף שכבה ה׳ צנחה ל-86%', off: 44 },
+    { t: 'מה גילינו', a: 'שרשרת התובנות שבונה את המתח', b: 'באותה שכבה, הכי הרבה אירועים חריגים', off: 22 },
+    { t: 'אה-הא!', a: 'התובנה העיקרית. הרגע שבו האסימון נופל', b: 'בשכבה ו׳ הנוכחות דווקא עלתה. שם רצה התוכנית של שעות הייעוץ', off: 0, peak: 1 },
+    { t: 'מה עושים', a: 'ההנעה לפעולה. מה אני רוצה שיעשו', b: 'להרחיב את התוכנית לשכבה ה׳', off: 34 },
+  ];
+  const ARCNOTE = [
+    '<p style="margin:0;color:#4a5468;font-size:15.5px;line-height:1.7;">יש הרבה שיטות לבנות סיפור נתונים. זו אחת מהן, חזקה ופשוטה. <b style="color:#161c2d;">״מה עושים״</b> הוא ה״יעשו״ מפרק 01. וגם כשזה לא משהו שהם יעשו, זה עם איזו תפיסה ואיזה מסר אתן רוצות שייצאו.</p>',
+    '<div class="stack" style="display:flex;align-items:center;gap:12px 22px;padding:18px 22px;border-radius:18px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;"><div style="flex:none;font-family:\'Frank Ruhl Libre\',serif;font-weight:800;font-size:20px;line-height:1.35;">הירידה של ה׳ היא רק ההוק.<br>העלייה של ו׳ היא האה-הא.</div><p style="margin:0;color:#c9cde6;font-size:15px;line-height:1.65;">אותן חמש תחנות, אבל הקהל קובע מה נכנס לכל אחת. מול ההורים, ״מה השתנה״ הוא ״בחורף הילדים הגיעו פחות״, בלי 86%.</p></div>',
+  ];
+  const arcEl = $('#arc'), arcNote = $('#arcNote');
+  const renderArc = k => {
+    arcEl.innerHTML = ARC.map((s, i) => {
+      const dark = s.peak;
+      return `<div class="arcStep" style="flex:1 1 0;min-width:0;margin-top:${s.off}px;border-radius:20px;padding:18px 18px 20px;background:${dark ? 'linear-gradient(135deg,#1c2340,#2a2f5c)' : '#f6f7fc'};border:1px solid ${dark ? 'transparent' : '#e1e4ef'};color:${dark ? '#fff' : '#161c2d'};box-shadow:${dark ? '0 18px 40px -22px rgba(28,35,64,.6)' : 'none'};">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:13px;background:${dark ? 'linear-gradient(135deg,#4d63e6,#8b5cf0)' : '#fff'};color:${dark ? '#fff' : '#4d63e6'};border:${dark ? '0' : '1px solid #d9def0'};">0${i + 1}</span><span style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:19px;">${s.t}</span></div>
+        <div style="font-size:14.5px;line-height:1.6;color:${dark ? '#dfe2f6' : '#4a5468'};">${esc(k ? s.b : s.a)}</div></div>`;
+    }).join('');
+    arcNote.innerHTML = ARCNOTE[k];
+    $$('[data-arctab]').forEach(b => b.classList.toggle('on', +b.dataset.arctab === k));
+  };
+  $$('[data-arctab]').forEach(b => b.addEventListener('click', () => renderArc(+b.dataset.arctab)));
+  renderArc(0);
+
+  // count the sixes (slides 20-27)
+  const DIG = '158604291338123918264366582694820246714036914658769216269838457041399942447694'.split('');
+  const sixGrid = $('#sixGrid'), sixChart = $('#sixChart'), sixCap = $('#sixCap');
+  sixGrid.innerHTML = DIG.map(d => `<span class="${d === '6' ? 'is6' : ''}">${d}</span>`).join('');
+  const counts = Array.from({ length: 10 }, (_, d) => DIG.filter(x => +x === d).length);
+  const maxC = Math.max(...counts);
+  sixChart.innerHTML = `<div style="display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,16px);height:190px;direction:ltr;">` +
+    counts.map((c, d) => `<div style="flex:1 1 0;max-width:46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+      <div style="font-size:${d === 6 ? '22px' : '13px'};font-weight:800;color:${d === 6 ? '#1c2340' : '#9aa3ba'};margin-bottom:4px;font-family:${d === 6 ? "'Frank Ruhl Libre',serif" : 'inherit'};">${c}</div>
+      <div style="width:100%;height:${Math.round(c / maxC * 140)}px;border-radius:8px 8px 3px 3px;background:${d === 6 ? 'linear-gradient(180deg,#4d63e6,#1c2340)' : '#d5ddf5'};"></div>
+      <div style="font-size:14px;font-weight:700;color:${d === 6 ? '#1c2340' : '#717a90'};margin-top:6px;">${d}</div></div>`).join('') + `</div>
+    <div style="text-align:center;font-size:13px;color:#9aa3ba;margin-top:8px;">כמה פעמים מופיעה כל ספרה</div>`;
+  const SIXCAP = [
+    'יש לכן חמש שניות. מתחילות.',
+    'איך עכשיו? כשמדגישים דברים באופן מסוים, הם הופכים קלים יותר למעקב.',
+    'וכשמציגים אותם באופן חזותי, זה קל עוד יותר. ככה בדיוק נראית טבלה שנשלחת לקהל: משאירים לו לחפש את ה-6 לבד.',
+    'אם השקעתם יותר משנייה במחשבה על כך, זה כבר בזבוז זמן.',
+  ];
+  const renderSix = k => {
+    const chart = k === 3;
+    sixGrid.style.display = chart ? 'none' : '';
+    sixChart.style.display = chart ? '' : 'none';
+    sixGrid.dataset.stage = String(Math.min(k, 2));
+    sixCap.innerHTML = esc(SIXCAP[k]);
+    $$('[data-sixtab]').forEach(b => b.classList.toggle('on', +b.dataset.sixtab === k));
+  };
+  $$('[data-sixtab]').forEach(b => b.addEventListener('click', () => renderSix(+b.dataset.sixtab)));
+  renderSix(0);
+
+  // before / after chart (slides 28-29)
+  const GRADES = GR.map(r => ({ g: r.g, a: r.a, b: r.b, d: r.b - r.a }));
+  const XL1 = '#4472c4', XL2 = '#ed7d31', PROB = '#d1495b', SOL = '#2a8f86', CTX = '#d5ddf0';
+  const beforeChart = () => {
+    const H = 200;
+    const grid = [100, 80, 60, 40, 20, 0].map(v => `<div style="position:absolute;right:0;left:34px;top:${H - v / 100 * H}px;border-top:1px solid #e3e6ee;"><span style="position:absolute;left:-34px;top:-9px;font-size:11px;color:#9aa3ba;" dir="ltr">${v}%</span></div>`).join('');
+    const groups = GRADES.map(r => `<div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center;min-width:0;">
+        <div style="display:flex;align-items:flex-end;gap:3px;height:${H}px;">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;"><span class="vlab" style="font-size:10.5px;color:#4a5468;margin-bottom:2px;" dir="ltr">${r.a}%</span><div style="width:clamp(10px,2.4vw,22px);height:${r.a / 100 * H}px;background:${XL1};"></div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;"><span class="vlab" style="font-size:10.5px;color:#4a5468;margin-bottom:2px;" dir="ltr">${r.b}%</span><div style="width:clamp(10px,2.4vw,22px);height:${r.b / 100 * H}px;background:${XL2};"></div></div>
+        </div>
+        <div style="font-size:12.5px;line-height:1.3;text-align:center;color:#4a5468;margin-top:8px;"><span class="gw">שכבה </span>${r.g}</div></div>`).join('');
+    return `<div style="text-align:center;font-size:15px;font-weight:600;color:#4a5468;margin-bottom:14px;">נוכחות לפי שכבה ותקופה</div>
+      <div style="position:relative;padding-left:34px;">
+        <div style="position:absolute;inset:0 0 auto 0;height:${H}px;">${grid}</div>
+        <div style="position:relative;display:flex;gap:4px;">${groups}</div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:12.5px;color:#4a5468;"><span style="display:flex;align-items:center;gap:6px;"><i style="width:12px;height:12px;background:${XL1};display:inline-block;"></i>ספט׳–דצמ׳</span><span style="display:flex;align-items:center;gap:6px;"><i style="width:12px;height:12px;background:${XL2};display:inline-block;"></i>ינו׳–מרץ</span></div>`;
+  };
+  const afterChart = () => {
+    const U = 15, UP = 3 * U + 54, DN = 9 * U + 34;
+    const cols = GRADES.map(r => {
+      const col = r.g === 'ה' ? PROB : r.g === 'ו' ? SOL : CTX;
+      const strong = r.g === 'ה' || r.g === 'ו';
+      const lbl = `<span dir="ltr" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:${strong ? '20px' : '14px'};color:${strong ? col : '#9aa3ba'};">${r.d > 0 ? '+' + r.d : '\u2212' + (-r.d)}</span>`;
+      const up = r.d > 0 ? `${r.g === 'ו' ? `<span style="font-size:11.5px;font-weight:700;color:${SOL};text-align:center;line-height:1.3;margin-bottom:4px;">6 שעות<br>ייעוץ&nbsp;בשבוע</span>` : ''}${lbl}<div style="width:70%;max-width:56px;height:${r.d * U}px;background:${col};border-radius:6px 6px 0 0;margin-top:4px;"></div>` : '';
+      const dn = r.d < 0 ? `<div style="width:70%;max-width:56px;height:${-r.d * U}px;background:${col};border-radius:0 0 6px 6px;"></div><div style="margin-top:4px;">${lbl}</div>` : '';
+      return `<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;">
+        <div style="height:${UP}px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;">${up}</div>
+        <div style="height:${DN}px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border-top:2px solid #1c2340;">${dn}</div>
+        <div style="font-size:12.5px;line-height:1.3;text-align:center;padding:0 2px;font-weight:${strong ? 800 : 500};color:${strong ? '#1c2340' : '#9aa3ba'};margin-top:6px;"><span class="gw">שכבה </span>${r.g}</div></div>`;
+    }).join('');
+    return `<div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(20px,2.6vw,26px);color:#1c2340;margin-bottom:4px;">שכבה ה׳ צנחה. שכבה ו׳, עם הייעוץ, עלתה.</div>
+      <div style="font-size:13.5px;color:#717a90;margin-bottom:16px;">שינוי בנוכחות לפי שכבה, ינואר–מרץ לעומת ספטמבר–דצמבר (נקודות אחוז)</div>
+      <div style="display:flex;">${cols}</div>
+      <div style="font-size:12px;color:#9aa3ba;margin-top:10px;">נתונים בדיוניים, להדגמה</div>`;
+  };
+  const CHART = [
+    { lead: 'זוכרות את הטבלה מההודעה? הנה היא כגרף, בדיוק כמו שאקסל נותן בלחיצה אחת. תנו לעצמכן 9 שניות: מה הסיפור כאן?', make: beforeChart,
+      note: '<p style="margin:0;color:#4a5468;font-size:15.5px;line-height:1.7;">קשה, נכון? הכל נראה אותו דבר. 12 עמודות, כולן סביב ה-90%, וציר שמתחיל באפס ומבזבז שלושה רבעים מהגרף על כלום. וזה לא שהגרף ״לא נכון״: כל מספר בו נכון. <b style="color:#161c2d;">הוא פשוט לא מספר כלום.</b></p>' },
+    { lead: 'אותם נתונים בדיוק. מה השתנה?', make: afterChart,
+      note: '<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">' + [
+        ['כותרת שאומרת מה הגרף מוכיח', 'ולא מה יש בו. מי שיקרא רק אותה, כבר יודע את הסיפור.'],
+        ['מציגים את השינוי, לא את הנוכחות', 'וככה הירידה של ה׳ והעלייה של ו׳ קופצות לעין.'],
+        ['צבע אחד לבעיה, צבע אחד לפתרון', 'וכל השאר חלש. החלש הזה הוא לא ״לא חשוב״. הוא ההקשר.'],
+        ['התובנה מסומנת על הגרף', 'בלי קווי רשת, בלי מקרא, בלי רעש. האה-הא מסמן לקהל: לכאן להסתכל.'],
+      ].map(([h, p]) => `<div style="border-radius:16px;padding:14px 18px;background:#f6f7fc;border:1px solid #e1e4ef;"><div style="font-weight:700;font-size:15.5px;color:#1c2340;margin-bottom:3px;">${h}</div><div style="font-size:14.5px;line-height:1.6;color:#4a5468;">${p}</div></div>`).join('') + '</div>' },
+  ];
+  const renderChart = k => {
+    $('#chartLead').textContent = CHART[k].lead;
+    $('#chartBox').innerHTML = CHART[k].make();
+    $('#chartNote').innerHTML = CHART[k].note;
+    $$('[data-charttab]').forEach(b => b.classList.toggle('on', +b.dataset.charttab === k));
+  };
+  $$('[data-charttab]').forEach(b => b.addEventListener('click', () => renderChart(+b.dataset.charttab)));
+  renderChart(0);
+
+  // anatomy (ch5)
+  $$('[data-anat]').forEach(box => {
+    const chips = $$('[data-chip]', box), segs = $$('[data-seg]', box), desc = $('[data-anat-desc]', box);
+    let key = null;
+    const paint = () => {
+      chips.forEach(c => { const on = c.dataset.chip === key, col = c.dataset.color; c.style.background = on ? col : '#fff'; c.style.color = on ? '#fff' : col; c.style.boxShadow = on ? '0 8px 18px -8px ' + hexA(col, .7) : 'none'; });
+      segs.forEach(s => { const on = s.dataset.seg === key; const ch = chips.find(c => c.dataset.chip === s.dataset.seg); const col = ch ? ch.dataset.color : '#4d63e6'; s.style.background = on ? hexA(col, .14) : 'transparent'; s.style.boxShadow = on ? 'inset 0 -2px 0 ' + col : 'none'; s.style.opacity = key && !on ? '.4' : '1'; });
+      const c = chips.find(c => c.dataset.chip === key);
+      if (desc) desc.textContent = c ? c.dataset.desc : 'בחרו חלק למעלה.';
+    };
+    chips.forEach(c => c.addEventListener('click', () => { key = key === c.dataset.chip ? null : c.dataset.chip; paint(); }));
+  });
+  const demoBtn = $('[data-copy-demo]');
+  if (demoBtn) demoBtn.addEventListener('click', () => copy($$('[data-anat] [data-seg]').map(s => s.textContent.trim()).join('\n\n'), demoBtn));
+
+  // auto-growing textareas
+  const grow = el => { if (el.tagName !== 'TEXTAREA') return; el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; };
+
+  // simple saved fields
+  ['open_reply', 'm_sentence'].forEach(id => { const el = $('#' + id); if (!el) return; el.value = store.get(id) || ''; setTimeout(() => grow(el), 0); el.addEventListener('input', () => { store.set(id, el.value); grow(el); paintReply(); }); });
+  const paintReply = () => { const v = (store.get('open_reply') || '').trim(); const el = $('#replyMine'); if (!el) return; el.textContent = v || 'לא כתבתן תשובה בפתיחה? אפשר לחזור לשם ולנסות עכשיו.'; el.style.color = v ? '#2a3350' : '#9aa3ba'; };
+  paintReply();
+
+  // builders, chained: 01 (message) -> 03 (story) -> 05 (presentation prompt)
+  const endDot = v => /[.!?:״"']$/.test(v) ? v : v + '.';
+  const val = id => (($('#' + id) || {}).value || '').trim();
+  const FIXED_END = 'אל תמציא נתונים שלא מופיעים בקבצים\u00A0שצירפתי.';
+  const MIRROR = {};
+  const BUILDERS = [
+    { out: 'm_res', btn: 'm_copy', ids: ['m_do', 'm_feel', 'm_think', 'm_know'], empty: 'מלאו את השדות, והמסר ייבנה כאן…',
+      make: () => {
+        const msg = [val('m_think'), val('m_know')].filter(Boolean).map(endDot).join(' ');
+        const lines = [];
+        if (msg) lines.push('המסר: ' + msg);
+        if (val('m_feel')) lines.push('מה הם צריכים להרגיש: ' + endDot(val('m_feel')));
+        if (val('m_do')) lines.push('הבקשה בסוף: ' + endDot(val('m_do')));
+        MIRROR.do = val('m_do');
+        MIRROR.msg = [msg, val('m_do') ? 'ובסוף, מה שאני רוצה שיעשו: ' + endDot(val('m_do')) : ''].filter(Boolean).join(' ');
+        return lines.join('\n');
+      } },
+    { out: 's_res', btn: 's_copy', ids: ['s_bg', 's_change', 's_found', 's_aha', 's_do'], empty: 'מלאו את התחנות, והסיפור ייבנה כאן…',
+      make: () => {
+        const L = [['רקע', 's_bg'], ['מה השתנה', 's_change'], ['מה גילינו', 's_found'], ['אה-הא', 's_aha'], ['מה עושים', 's_do']].filter(([, id]) => val(id)).map(([t, id]) => t + ': ' + endDot(val(id)));
+        MIRROR.arc = L.length ? 'בנה את הסיפור בהשראת חמש התחנות: ' + L.join(' ') + ' זה הכיוון לסיפור. כמה שקפים ומה נכנס לכל אחד, תחליט אתה.' : '';
+        return L.join('\n');
+      } },
+    { out: 'bd_res', btn: 'bd_copy', ids: ['bd_ctx', 'bd_msg', 'bd_arc', 'bd_raw', 'bd_style'], empty: 'מלאו את החלקים, וההנחיה תיבנה כאן…',
+      make: () => {
+        const pre = (p, v) => v ? (v.startsWith(p) ? v : p + ' ' + v) : '';
+        const parts = [val('bd_ctx'), pre('המסר:', val('bd_msg')), pre('המבנה:', val('bd_arc')), pre('החומר הגולמי:', val('bd_raw')), pre('הסגנון:', val('bd_style'))].filter(Boolean).map(endDot);
+        return parts.length ? parts.join('\n\n') + '\n\n' + FIXED_END : '';
+      } },
+  ];
+  const outText = {};
+  const runAll = () => {
+    BUILDERS.forEach(B => {
+      B.ids.forEach(id => {
+        const el = $('#' + id), from = el && el.dataset.from;
+        if (from && store.get(id + '_touched') !== '1') { const v = MIRROR[from] || ''; if (el.value !== v) { el.value = v; grow(el); } }
+      });
+      const text = B.make();
+      outText[B.out] = text;
+      const outEl = $('#' + B.out);
+      outEl.textContent = text || B.empty;
+      outEl.style.color = text ? '#e8ebfb' : '#8f97bd';
+    });
+  };
+  BUILDERS.forEach(B => {
+    B.ids.forEach(id => {
+      const el = $('#' + id);
+      if (!el) return;
+      if (!el.dataset.from || store.get(id + '_touched') === '1') el.value = store.get(id) || '';
+      setTimeout(() => grow(el), 0);
+      el.addEventListener('input', () => { store.set(id, el.value); if (el.dataset.from) store.set(id + '_touched', '1'); grow(el); runAll(); });
+    });
+    const btn = $('#' + B.btn);
+    if (btn) btn.addEventListener('click', () => copy(outText[B.out], btn));
+  });
+  runAll();
+  window.addEventListener('resize', () => $$('[data-grow]').forEach(grow));
+
+  bindCopy(document);
+
+  // checklist (slide 42 notes)
+  const lists = {
+    mb: { title: 'ההצגה הבאה שלכן, חמישה צעדים', label: 'מחר בבוקר', intro: 'קחו את ההצגה הבאה ביומן: ערב הורים, ישיבת צוות, פגישה ברשות. ועברו איתה על אלה:', items: [
+      'מסר: המשפט שאתן רוצות שיזכרו, ובדיקה מהסוף להתחלה.',
+      'קהל: מי יושב מולכן, ו-Copilot שיעזור לדייק ולחדד את המסר לפי הקהל.',
+      'סיפור: חמש התחנות, עם הנתונים שלכן.',
+      'גרף: בקשה במילים פשוטות, בלי לדעת מילה באקסל.',
+      'מצגת: הנחיה בחמשת החלקים, ואתן העורכות.',
+    ] },
+  };
+  $$('[data-checklist]').forEach(holder => {
+    const key = holder.dataset.checklist, cfg = lists[key]; if (!cfg) return;
+    const fin = holder.dataset.final === '1';
+    holder.innerHTML = `<div class="pad" style="background:${fin ? 'linear-gradient(135deg,#1c2340,#2a2f5c)' : '#fff'};border:1px solid ${fin ? 'transparent' : '#e6e9f2'};border-radius:24px;padding:28px 30px;box-shadow:0 12px 36px -24px rgba(28,35,64,${fin ? '.7' : '.4'});color:${fin ? '#fff' : '#161c2d'};">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:4px;">
+          <span style="width:30px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span>
+          <span style="font-size:12px;font-weight:700;letter-spacing:.14em;color:${fin ? '#aeb6e0' : '#717a90'};">${cfg.label || 'תרגול לחזרה'}</span>
+        </div>
+        <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:23px;margin:6px 0 6px;">${ltrize(cfg.title)}</h3>
+        ${cfg.intro ? `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:${fin ? '#c9cde6' : '#4a5468'};">${ltrize(cfg.intro)}</p>` : ''}
+        <div data-items style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div style="margin-top:18px;display:flex;align-items:center;gap:12px;">
+          <div style="flex:1;height:8px;border-radius:999px;background:${fin ? 'rgba(255,255,255,.12)' : '#eef0fb'};overflow:hidden;"><div data-bar style="height:100%;width:0%;background:linear-gradient(90deg,#4d63e6,#8b5cf0);transition:width .35s;"></div></div>
+          <span data-count style="font-weight:700;font-size:14px;color:${fin ? '#dfe2f6' : '#4a5468'};white-space:nowrap;">0 מתוך ${cfg.items.length}</span>
+        </div></div>`;
+    const wrap = $('[data-items]', holder), bar = $('[data-bar]', holder), count = $('[data-count]', holder);
+    const offBg = fin ? 'rgba(255,255,255,.05)' : '#fbfcff', offBd = fin ? 'rgba(255,255,255,.14)' : '#e6e9f2', offTx = fin ? '#e8ebfb' : '#2a3350';
+    const onBg = fin ? 'rgba(46,156,94,.18)' : '#eef7f1', onBd = fin ? 'rgba(46,156,94,.5)' : '#cde8d6', onTx = fin ? '#bfe6cf' : '#2c5e44';
+    const paint = (btn, on) => {
+      const tick = $('[data-tick]', btn), label = $('[data-label]', btn);
+      btn.style.background = on ? onBg : offBg; btn.style.borderColor = on ? onBd : offBd;
+      tick.style.border = '2px solid ' + (on ? '#2e9c5e' : (fin ? 'rgba(255,255,255,.35)' : '#c8cfeb'));
+      tick.style.background = on ? '#2e9c5e' : 'transparent'; tick.textContent = on ? '✓' : '';
+      label.style.color = on ? onTx : offTx; label.style.textDecoration = on ? 'line-through' : 'none'; label.style.opacity = on ? '.75' : '1';
+    };
+    const update = () => { const d = $$('[data-cb]', holder).filter(b => b.dataset.on === '1').length; bar.style.width = (d / cfg.items.length * 100) + '%'; count.textContent = d + ' מתוך ' + cfg.items.length; };
+    wrap.innerHTML = cfg.items.map((t, i) => `<button data-cb data-i="${i}" style="display:flex;align-items:flex-start;gap:14px;text-align:right;width:100%;border:1px solid;border-radius:16px;padding:15px 18px;cursor:pointer;font-family:inherit;transition:all .2s;"><span data-tick style="flex:none;width:24px;height:24px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;transition:all .2s;"></span><span data-label style="font-size:16px;font-weight:500;line-height:1.5;">${ltrize(t)}</span></button>`).join('');
+    $$('[data-cb]', holder).forEach(btn => {
+      const on = store.get(key + '_' + btn.dataset.i) === '1';
+      btn.dataset.on = on ? '1' : '0'; paint(btn, on);
+      btn.addEventListener('click', () => { const n = btn.dataset.on !== '1'; btn.dataset.on = n ? '1' : '0'; store.set(key + '_' + btn.dataset.i, n ? '1' : '0'); paint(btn, n); update(); });
+    });
+    update();
+  });
+
+})();
+</script>
+<!-- no-orphans: no single word alone on the last line (Yiftah, 3.12.2026). Injected by tools/add_no_orphans.py -->
+<style id="no-orphans-css">
+  h1,h2,h3,h4{text-wrap-style:balance;}
+  p,li,div,span,label,button,a{text-wrap-style:pretty;}
+</style>
+<script id="no-orphans-js">
+(function () {
+  // Glue the last two words of every text block (3+ words) with a no-break space.
+  // Skips code, editable areas and pre-wrap outputs, whose text may be copied as-is.
+  var SKIP = 'script,style,textarea,pre,code,[contenteditable],#pb_out';
+  function isSpace(c) { return c === ' ' || c === '\n' || c === '\t' || c === '\r'; }
+  function blockOf(el) {
+    while (el.parentElement && getComputedStyle(el).display === 'inline') el = el.parentElement;
+    return el;
+  }
+  function glue(root) {
+    var byBlock = new Map();
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      var n = tw.currentNode;
+      if (!n.nodeValue.trim()) continue;
+      var p = n.parentElement;
+      if (!p || p.closest(SKIP)) continue;
+      var b = blockOf(p);
+      // pre-wrap outputs may be copied from textContent or compared to a placeholder string;
+      // inside a [data-copy] button the copy comes from the attribute, so gluing is safe
+      if (/^(pre|break)/.test(getComputedStyle(b).whiteSpace) && !b.closest('[data-copy]')) continue;
+      var list = byBlock.get(b);
+      if (!list) { list = []; byBlock.set(b, list); }
+      list.push(n);
+    }
+    byBlock.forEach(function (nodes) {
+      var all = nodes.map(function (x) { return x.nodeValue; }).join('').trim();
+      if (all.split(/\s+/).length < 3) return;
+      // "ב-NotebookLM": no break after the hyphen of a Hebrew prefix in the last word
+      var last = nodes[nodes.length - 1], lv = last.nodeValue;
+      // "למה?״": no break before a closing quote mark at the very end (Chrome breaks after "?")
+      var fixed = lv.replace(/([א-ת])-(?!\u2060)(?=\S*\s*$)/, '$1-\u2060')
+                    .replace(/([^\s\u2060])([״׳"'”’]+\s*)$/, '$1\u2060$2');
+      if (fixed !== lv) last.nodeValue = fixed;
+      var seen = false;
+      for (var i = nodes.length - 1; i >= 0; i--) {
+        var t = nodes[i], v = t.nodeValue;
+        for (var j = v.length - 1; j >= 0; j--) {
+          var c = v[j];
+          if (c === '\u00A0') { if (seen) return; continue; }
+          if (!isSpace(c)) { seen = true; continue; }
+          if (!seen) continue;
+          var k = j;
+          while (k > 0 && isSpace(v[k - 1])) k--;
+          t.nodeValue = v.slice(0, k) + '\u00A0' + v.slice(j + 1);
+          return;
+        }
+      }
+    });
+  }
+  // what gets copied keeps plain spaces: copy buttons that read textContent, and manual copy
+  var NB = /\u00A0/g, WJ = /\u2060/g;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    var write = navigator.clipboard.writeText.bind(navigator.clipboard);
+    try { navigator.clipboard.writeText = function (t) { return write(String(t).replace(NB, ' ').replace(WJ, '')); }; } catch (e) {}
+  }
+  document.addEventListener('copy', function (e) {
+    var el = e.target, txt;
+    if (el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT')) txt = el.value.slice(el.selectionStart, el.selectionEnd);
+    else txt = String(window.getSelection());
+    if (!txt || !/[\u00A0\u2060]/.test(txt) || !e.clipboardData) return;
+    e.clipboardData.setData('text/plain', txt.replace(NB, ' ').replace(WJ, ''));
+    e.preventDefault();
+  });
+  function all() { glue(document.body); }
+  all();
+  window.addEventListener('load', all);
+  // content that scripts render or re-render later (tabs, accordions, builders).
+  // Observes the whole document: a Claude Design bundle swaps in a new <html> after load.
+  var pending = new Set(), timer;
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      var t = m.target;
+      var el = t.nodeType === 9 ? document.body : t.nodeType === 1 ? t : t.parentElement;
+      if (el) pending.add(el);
+    });
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      pending.forEach(function (el) {
+        if (!el.isConnected) return;
+        if (el === document.documentElement || el === document.body) all(); else glue(blockOf(el));
+      });
+      pending.clear();
+    }, 80);
+  }).observe(document, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+<!-- /no-orphans -->
+</body>
+</html>
