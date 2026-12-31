@@ -29,11 +29,6 @@
   input::placeholder,textarea::placeholder{color:#9aa3ba;}
   h1,h2,h3,h4{text-wrap:balance;}
   p,li,div,span,label,button{text-wrap:pretty;}
-  .six{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px 2px;direction:ltr;font-family:'Assistant',sans-serif;}
-  .six span{display:flex;align-items:center;justify-content:center;height:34px;font-size:19px;color:#2a3350;transition:all .35s ease;}
-  .six[data-stage="1"] span.is6{font-weight:800;color:#1c2340;}
-  .six[data-stage="2"] span{color:#c3c9dc;}
-  .six[data-stage="2"] span.is6{color:#d1495b;font-weight:800;font-size:27px;}
   .arcStep{transition:transform .25s,box-shadow .25s;}
   @media (max-width:1100px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
   @media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
@@ -50,14 +45,11 @@
     .track{display:none!important;}
     .arc{flex-direction:column!important;}
     .arc .arcStep{margin-top:0!important;}
-    .six span{height:26px;font-size:14px;}
-    .six[data-stage="2"] span.is6{font-size:19px;}
     .chartBox{padding:18px 12px!important;}
     .arc{align-items:stretch!important;}
     .stack > .fw{width:auto!important;}
     .vlab{display:none!important;}
     .gw{display:none;}
-    .gt th,.gt td{padding:9px 3px!important;font-size:12px!important;}
   }
 </style>
 </head>
@@ -109,66 +101,6 @@
   <!-- BODY: main + sticky TOC column (references/page-craft.md, section 7) -->
   <div style="max-width:1320px;margin:0 auto;padding:0 24px 40px;display:flex;gap:34px;align-items:flex-start;">
   <main style="flex:1 1 auto;min-width:0;max-width:1060px;">
-
-    <!-- ============ 00 — OPENING ============ -->
-    <section id="ch0" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
-      <div style="position:relative;z-index:1;">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">פתיחה</span></div>
-        <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 26px;line-height:1.1;">הכל תלוי איך מספרים</h2>
-
-        <!-- Rita Pierson (slide 2) -->
-        <div class="pad stack" style="position:relative;overflow:hidden;display:flex;align-items:center;gap:28px 40px;background:linear-gradient(135deg,#1c2340,#2a2f5c);color:#fff;border-radius:28px;padding:42px 40px;margin-bottom:22px;box-shadow:0 26px 60px -30px rgba(28,35,64,.7);">
-          <div style="position:absolute;top:-90px;left:-40px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,240,.32),transparent 65%);pointer-events:none;"></div>
-          <div style="position:relative;flex:1.3 1 0;min-width:0;">
-            <div style="font-size:13px;font-weight:700;letter-spacing:.16em;color:#aeb6e0;margin-bottom:10px;">ריטה פירסון · כל ילד צריך גיבור · <span dir="ltr">TED, 2013</span></div>
-            <p style="margin:0 0 14px;font-size:17px;line-height:1.75;color:#dfe2f6;">מורה ומחנכת 40 שנה, שעלתה לבמה כדי לשכנע אולם שלם שכל ילד צריך גיבור. היא יכלה לפתוח במדדים: כמה תלמידים, כמה אחוזים, כמה שיפור. והאולם היה מהנהן בנימוס ובודק וואטסאפים. במקום זה היא בחרה לספר על ילד אחד. מבחן אחד.</p>
-            <p style="margin:0;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:clamp(21px,2.6vw,25px);line-height:1.45;">וגם אצלה יש מספר. אותו מספר בדיוק יכול לשאוב מילד את החיים, או להגיד לו ״צדקת ב-2, אתה בדרך!״ <span style="background:linear-gradient(135deg,#9aa7ec,#c9b6f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">הכל תלוי איך מספרים אותו.</span></p>
-          </div>
-          <div style="position:relative;flex:1 1 0;min-width:0;display:flex;align-items:stretch;gap:12px;">
-            <div style="flex:1 1 0;border-radius:22px;padding:22px 18px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.22);text-align:center;">
-              <div class="bigNum" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:76px;line-height:1;color:#8a91b8;">18</div>
-              <div style="font-size:15px;color:#aeb6e0;margin-top:8px;font-weight:600;">טעויות</div>
-            </div>
-            <div style="flex:1 1 0;border-radius:22px;padding:22px 18px;background:rgba(255,255,255,.1);border:1px solid rgba(154,167,236,.45);box-shadow:0 0 0 4px rgba(139,92,240,.12);text-align:center;">
-              <div class="bigNum" dir="ltr" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:76px;line-height:1;background:linear-gradient(135deg,#9aa7ec,#c9b6f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">+2</div>
-              <div style="font-size:15px;color:#fff;margin-top:8px;font-weight:600;">צדקת ב-2</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- the message from the authority (slide 4) -->
-        <div class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);">
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
-            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0;">הודעה חדשה מהרשות</h3>
-            <span style="padding:5px 14px;border-radius:999px;background:#eef0fb;color:#4d63e6;font-size:13px;font-weight:700;">⏱ 3 דקות</span>
-          </div>
-          <p style="color:#4a5468;margin:0 0 22px;font-size:16px;line-height:1.7;max-width:760px;">בדיוק נחתה לכן הודעה בוואטסאפ, ומצורפת לה טבלת הנוכחות של בית הספר לפי שכבות, בשתי התקופות האחרונות. בלי מחשב ובלי טלפון: רק הראש, הטבלה, ומה הייתן עונות.</p>
-          <div class="stack" style="display:flex;align-items:flex-start;gap:20px 26px;">
-            <div class="fw" style="flex:none;width:300px;max-width:100%;border-radius:22px;padding:18px;background:#eef2ec;border:1px solid #dde5d8;">
-              <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#5d7356;margin-bottom:10px;">וואטסאפ</div>
-              <div style="background:#fff;border-radius:4px 14px 14px 14px;padding:11px 14px;box-shadow:0 1px 2px rgba(0,0,0,.06);">
-                <div style="font-size:12.5px;font-weight:700;color:#3a7d5c;margin-bottom:3px;">ראש מחלקת החינוך</div>
-                <div style="font-size:15.5px;line-height:1.55;color:#2a3350;">היי, ישיבת תקציב בעוד שעה. תשלחי לי 3 שורות: למה בית הספר צריך עוד שעות ייעוץ?</div>
-                <div style="font-size:11.5px;color:#9aa3ba;text-align:left;margin-top:4px;" dir="ltr">10:42</div>
-              </div>
-            </div>
-            <div style="flex:1 1 0;min-width:0;">
-              <div style="overflow-x:auto;border-radius:18px;border:1px solid #e6e9f2;">
-                <table id="gradeTable" class="gt" style="width:100%;border-collapse:collapse;font-size:15px;text-align:center;"></table>
-              </div>
-              <div style="font-size:13px;color:#9aa3ba;margin-top:8px;">הנתונים בדיוניים, להדגמה בלבד</div>
-            </div>
-          </div>
-          <div style="margin-top:24px;">
-            <label style="display:block;"><span style="display:block;font-weight:700;font-size:17px;margin-bottom:4px;">מה הייתן עונות? שלוש שורות</span><span style="display:block;color:#717a90;font-size:14.5px;margin-bottom:10px;">מה שתכתבו כאן נשמר בדפדפן הזה, ונחזור אליו בסוף הדף.</span><textarea id="open_reply" data-grow class="fld" rows="3" placeholder="התשובה שלכן לראש מחלקת החינוך…" style="width:100%;padding:12px 14px;border:1px solid #e6e9f2;border-radius:14px;font-family:inherit;font-size:15.5px;line-height:1.6;background:#fbfcff;outline:none;resize:none;transition:all .2s;"></textarea></label>
-          </div>
-          <div class="stack" style="display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:16px;padding:14px 18px;border-radius:16px;background:#f6f7fc;border:1px solid #e1e4ef;">
-            <p style="margin:0;color:#4a5468;font-size:15px;line-height:1.65;">מה בדרך כלל עולה? או שמעבירים את הטבלה הלאה כמו שהיא (״מצורפים הנתונים, תודה״), או שכותבים בקשה חמה ומשכנעת בלי אף מספר.</p>
-            <a href="#reply" data-jump="reply" style="flex:none;font-weight:700;font-size:14.5px;text-decoration:none;">ומה כדאי לענות ←</a>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ============ 01 — THE MESSAGE ============ -->
     <section id="ch1" data-reveal="" style="position:relative;padding:56px 0 70px;border-top:1px solid #e6e9f2;">
@@ -395,24 +327,6 @@
         <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 14px;line-height:1.1;">ויזואליזציה של נתונים</h2>
         <p style="font-size:19px;color:#4a5468;max-width:740px;margin:0 0 30px;">אחד מעמודי היסוד של ויזואליזציה: לא מטילים על הקהל את מטלת הבנת הנתונים. העבודה שכבר עשינו צריכה להיות מסוכמת באופן חזותי, כך שהקהל לא יעשה עבודה מיותרת.</p>
 
-        <!-- count the sixes (slides 20-27) -->
-        <div class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:22px;">
-          <div class="stack" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;margin-bottom:22px;">
-            <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0;">כמה פעמים מופיעה הספרה ״6״?</h3>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button class="tab on" data-sixtab="0">01 · כמו שהם</button>
-              <button class="tab" data-sixtab="1">02 · מודגשים</button>
-              <button class="tab" data-sixtab="2">03 · צבע ורקע</button>
-              <button class="tab" data-sixtab="3">04 · גרף</button>
-            </div>
-          </div>
-          <div style="border-radius:22px;background:#fbfaf6;border:1px solid #ece8dc;padding:24px 20px;min-height:268px;display:flex;flex-direction:column;justify-content:center;">
-            <div id="sixGrid" class="six" data-stage="0"></div>
-            <div id="sixChart" style="display:none;"></div>
-          </div>
-          <p id="sixCap" style="margin:16px 0 0;color:#4a5468;font-size:16px;line-height:1.7;min-height:28px;"></p>
-        </div>
-
         <!-- before / after (slides 28-29) -->
         <div class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:56px;">
           <div class="stack" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;margin-bottom:8px;">
@@ -547,41 +461,12 @@
     <!-- ============ 06 — TOMORROW MORNING ============ -->
     <section id="ch6" data-reveal="" style="position:relative;padding:56px 0 30px;border-top:1px solid #e6e9f2;">
       <div style="position:relative;z-index:1;">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">סוגרים מעגל</span></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><span style="width:32px;height:3px;border-radius:2px;background:linear-gradient(135deg,#4d63e6,#8b5cf0);"></span><span style="font-size:13px;font-weight:600;letter-spacing:.2em;color:#717a90;">מניעים לפעולה</span></div>
         <h2 class="chTitle" style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(34px,5vw,52px);margin:0 0 26px;line-height:1.1;">מחר בבוקר</h2>
 
-        <!-- back to the message (slide 39) -->
-        <div id="reply" class="pad" style="background:#fff;border:1px solid #e6e9f2;border-radius:28px;padding:34px;box-shadow:0 16px 44px -26px rgba(28,35,64,.4);margin-bottom:26px;">
-          <h3 style="font-family:'Frank Ruhl Libre',serif;font-size:30px;margin:0 0 4px;">נחזור להודעה מהרשות</h3>
-          <p style="color:#717a90;margin:0 0 22px;font-size:15.5px;">אותן חמש תחנות, בשלוש שורות. ופותחים באה-הא.</p>
-          <div class="stack" style="display:flex;align-items:stretch;gap:18px;">
-            <div style="flex:1 1 0;min-width:0;border-radius:22px;padding:20px 22px;background:#f6f7fc;border:1px dashed #c8cfeb;">
-              <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#717a90;margin-bottom:10px;">מה כתבתן בפתיחה</div>
-              <div id="replyMine" style="font-size:15.5px;line-height:1.7;color:#2a3350;white-space:pre-wrap;"></div>
-            </div>
-            <div style="flex:1.3 1 0;min-width:0;border-radius:22px;padding:18px;background:#eef2ec;border:1px solid #dde5d8;">
-              <div style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#5d7356;margin-bottom:10px;">תשובה אפשרית</div>
-              <div style="margin-right:auto;max-width:96%;background:#dcf3d4;border-radius:14px 4px 14px 14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.06);">
-                <div style="display:flex;flex-direction:column;gap:10px;">
-                  <div><span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#fff;color:#7d58e6;font-size:12px;font-weight:700;margin-bottom:3px;">אה-הא!</span><div style="font-size:15.5px;line-height:1.55;color:#1f2a24;">בשכבה ו׳, עם 6 שעות ייעוץ בשבוע, הנוכחות עלתה בחורף ל-95 אחוז.</div></div>
-                  <div><span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#fff;color:#5f5ae6;font-size:12px;font-weight:700;margin-bottom:3px;">מה השתנה · מה גילינו</span><div style="font-size:15.5px;line-height:1.55;color:#1f2a24;">בשכבה ה׳, בלי ייעוץ, היא צנחה ל-86 אחוז, ושם גם הכי הרבה אירועים חריגים.</div></div>
-                  <div><span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#fff;color:#8b5cf0;font-size:12px;font-weight:700;margin-bottom:3px;">מה עושים</span><div style="font-size:15.5px;line-height:1.55;color:#1f2a24;">מבקשת 6 שעות ייעוץ לשכבה ה׳, כדי לעשות שם את מה שכבר עבד <span style="white-space:nowrap;">ב-ו׳</span>. מצרפת גרף.</div></div>
-                </div>
-                <div style="font-size:11.5px;color:#6f8a6a;text-align:left;margin-top:6px;" dir="ltr">10:44 ✓✓</div>
-              </div>
-            </div>
-          </div>
-          <p style="margin:18px 0 0;color:#4a5468;font-size:15.5px;line-height:1.7;">לא כל חמש התחנות חייבות להופיע בכל סיפור. זה תלוי בפורמט ובקהל. ראש מחלקת החינוך מכיר את בית הספר, ולכן בהודעת וואטסאפ אליו אין צורך ברקע.</p>
-        </div>
-
         <div data-checklist="mb" data-final="1" style="margin-bottom:16px;"></div>
-        <p style="margin:0 0 40px;text-align:center;color:#717a90;font-size:15.5px;font-weight:600;line-height:1.6;">לא צריך את כל החמישה בכל פעם. בחרו לפי כמה משמעותית ואסטרטגית ההצגה.</p>
+        <p style="margin:0 0 10px;text-align:center;color:#717a90;font-size:15.5px;font-weight:600;line-height:1.6;">לא צריך את כל החמישה בכל פעם. בחרו לפי כמה משמעותית ואסטרטגית ההצגה.</p>
 
-        <div style="text-align:center;padding:10px 10px 0;max-width:860px;margin:0 auto;">
-          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(26px,3.8vw,40px);line-height:1.3;color:#1c2340;margin-bottom:18px;">סיפורים, כמו פרזנטציות, הם על בני אדם, לא על מספרים.</div>
-          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.35;color:#8a91a6;">הטבלה לא תדבר בשבילם. הגרף לא ידבר בשבילם.</div>
-          <div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.3;background:linear-gradient(135deg,#4d63e6,#8b5cf0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.06em;">אתן תדברנה.</div>
-        </div>
       </div>
     </section>
   </main>
@@ -640,7 +525,7 @@
   const grads = ['#4d63e6,#5a5fe6', '#5a5fe6,#6a58e4', '#6a58e4,#7a55e3', '#7a55e3,#8358e8', '#8358e8,#8b5cf0'];
   $('#map').innerHTML = MAP.map((m, i) => `<a href="#${m.id}" data-jump="${m.id}" class="lift" style="display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e6e9f2;border-radius:22px;padding:20px;box-shadow:0 10px 30px -18px rgba(28,35,64,.25);transition:transform .25s,box-shadow .25s;"><div style="font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:32px;line-height:1;margin-bottom:10px;background:linear-gradient(135deg,${grads[i]});-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-left:.05em;">${m.n}</div><div style="font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:21px;line-height:1.25;margin-bottom:6px;">${m.t}</div><p style="margin:0;color:#4a5468;font-size:14.5px;line-height:1.6;">${ltrize(m.d)}</p></a>`).join('');
 
-  // opening table (slide 4)
+  // attendance data (slides 4, 28-29)
   const GR = [
     { g: 'א', n: 78, a: 94, b: 93, ev: 3, h: 0 },
     { g: 'ב', n: 81, a: 95, b: 94, ev: 2, h: 0 },
@@ -649,14 +534,8 @@
     { g: 'ה', n: 83, a: 95, b: 86, ev: 11, h: 0 },
     { g: 'ו', n: 76, a: 92, b: 95, ev: 2, h: 6 },
   ];
-  const th = 'padding:12px 8px;font-size:12.5px;font-weight:700;color:#717a90;background:#f6f7fc;border-bottom:1px solid #e6e9f2;line-height:1.35;';
-  const td = 'padding:11px 8px;border-bottom:1px solid #f0f2f8;color:#2a3350;';
-  $('#gradeTable').innerHTML = `<thead><tr><th style="${th}">שכבה</th><th style="${th}">תלמידים</th><th style="${th}">נוכחות<br>ספט׳–דצמ׳</th><th style="${th}">נוכחות<br>ינו׳–מרץ</th><th style="${th}">אירועים<br>חריגים</th><th style="${th}">שעות<br>ייעוץ&nbsp;בשבוע</th></tr></thead><tbody>` +
-    GR.map(r => `<tr><td style="${td}font-weight:700;">${r.g}</td><td style="${td}">${r.n}</td><td style="${td}" dir="ltr">${r.a}%</td><td style="${td}" dir="ltr">${r.b}%</td><td style="${td}">${r.ev}</td><td style="${td}">${r.h}</td></tr>`).join('') + '</tbody>';
-
   // TOC + progress
   const chapters = [
-    { id: 'ch0', n: '00', t: 'פתיחה' },
     { id: 'ch1', n: '01', t: 'המסר' },
     { id: 'ch2', n: '02', t: 'הקהל' },
     { id: 'ch3', n: '03', t: 'הסיפור' },
@@ -759,35 +638,6 @@
   $$('[data-arctab]').forEach(b => b.addEventListener('click', () => renderArc(+b.dataset.arctab)));
   renderArc(0);
 
-  // count the sixes (slides 20-27)
-  const DIG = '158604291338123918264366582694820246714036914658769216269838457041399942447694'.split('');
-  const sixGrid = $('#sixGrid'), sixChart = $('#sixChart'), sixCap = $('#sixCap');
-  sixGrid.innerHTML = DIG.map(d => `<span class="${d === '6' ? 'is6' : ''}">${d}</span>`).join('');
-  const counts = Array.from({ length: 10 }, (_, d) => DIG.filter(x => +x === d).length);
-  const maxC = Math.max(...counts);
-  sixChart.innerHTML = `<div style="display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,16px);height:190px;direction:ltr;">` +
-    counts.map((c, d) => `<div style="flex:1 1 0;max-width:46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
-      <div style="font-size:${d === 6 ? '22px' : '13px'};font-weight:800;color:${d === 6 ? '#1c2340' : '#9aa3ba'};margin-bottom:4px;font-family:${d === 6 ? "'Frank Ruhl Libre',serif" : 'inherit'};">${c}</div>
-      <div style="width:100%;height:${Math.round(c / maxC * 140)}px;border-radius:8px 8px 3px 3px;background:${d === 6 ? 'linear-gradient(180deg,#4d63e6,#1c2340)' : '#d5ddf5'};"></div>
-      <div style="font-size:14px;font-weight:700;color:${d === 6 ? '#1c2340' : '#717a90'};margin-top:6px;">${d}</div></div>`).join('') + `</div>
-    <div style="text-align:center;font-size:13px;color:#9aa3ba;margin-top:8px;">כמה פעמים מופיעה כל ספרה</div>`;
-  const SIXCAP = [
-    'יש לכן חמש שניות. מתחילות.',
-    'איך עכשיו? כשמדגישים דברים באופן מסוים, הם הופכים קלים יותר למעקב.',
-    'וכשמציגים אותם באופן חזותי, זה קל עוד יותר. ככה בדיוק נראית טבלה שנשלחת לקהל: משאירים לו לחפש את ה-6 לבד.',
-    'אם השקעתם יותר משנייה במחשבה על כך, זה כבר בזבוז זמן.',
-  ];
-  const renderSix = k => {
-    const chart = k === 3;
-    sixGrid.style.display = chart ? 'none' : '';
-    sixChart.style.display = chart ? '' : 'none';
-    sixGrid.dataset.stage = String(Math.min(k, 2));
-    sixCap.innerHTML = esc(SIXCAP[k]);
-    $$('[data-sixtab]').forEach(b => b.classList.toggle('on', +b.dataset.sixtab === k));
-  };
-  $$('[data-sixtab]').forEach(b => b.addEventListener('click', () => renderSix(+b.dataset.sixtab)));
-  renderSix(0);
-
   // before / after chart (slides 28-29)
   const GRADES = GR.map(r => ({ g: r.g, a: r.a, b: r.b, d: r.b - r.a }));
   const XL1 = '#4472c4', XL2 = '#ed7d31', PROB = '#d1495b', SOL = '#2a8f86', CTX = '#d5ddf0';
@@ -826,7 +676,7 @@
       <div style="font-size:12px;color:#9aa3ba;margin-top:10px;">נתונים בדיוניים, להדגמה</div>`;
   };
   const CHART = [
-    { lead: 'זוכרות את הטבלה מההודעה? הנה היא כגרף, בדיוק כמו שאקסל נותן בלחיצה אחת. תנו לעצמכן 9 שניות: מה הסיפור כאן?', make: beforeChart,
+    { lead: 'טבלת הנוכחות לפי שכבות, כגרף, בדיוק כמו שאקסל נותן בלחיצה אחת. תנו לעצמכן 9 שניות: מה הסיפור כאן?', make: beforeChart,
       note: '<p style="margin:0;color:#4a5468;font-size:15.5px;line-height:1.7;">קשה, נכון? הכל נראה אותו דבר. 12 עמודות, כולן סביב ה-90%, וציר שמתחיל באפס ומבזבז שלושה רבעים מהגרף על כלום. וזה לא שהגרף ״לא נכון״: כל מספר בו נכון. <b style="color:#161c2d;">הוא פשוט לא מספר כלום.</b></p>' },
     { lead: 'אותם נתונים בדיוק. מה השתנה?', make: afterChart,
       note: '<div class="g2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">' + [
@@ -864,9 +714,7 @@
   const grow = el => { if (el.tagName !== 'TEXTAREA') return; el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; };
 
   // simple saved fields
-  ['open_reply', 'm_sentence'].forEach(id => { const el = $('#' + id); if (!el) return; el.value = store.get(id) || ''; setTimeout(() => grow(el), 0); el.addEventListener('input', () => { store.set(id, el.value); grow(el); paintReply(); }); });
-  const paintReply = () => { const v = (store.get('open_reply') || '').trim(); const el = $('#replyMine'); if (!el) return; el.textContent = v || 'לא כתבתן תשובה בפתיחה? אפשר לחזור לשם ולנסות עכשיו.'; el.style.color = v ? '#2a3350' : '#9aa3ba'; };
-  paintReply();
+  ['m_sentence'].forEach(id => { const el = $('#' + id); if (!el) return; el.value = store.get(id) || ''; el.addEventListener('input', () => store.set(id, el.value)); });
 
   // builders, chained: 01 (message) -> 03 (story) -> 05 (presentation prompt)
   const endDot = v => /[.!?:״"']$/.test(v) ? v : v + '.';
